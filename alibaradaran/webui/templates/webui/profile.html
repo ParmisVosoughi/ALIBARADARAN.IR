@@ -1,0 +1,65 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>پروفایل من | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'profile.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="profile" %}
+<main class="container pf">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<section class="pf-hero" aria-label="خلاصهٔ پروفایل">
+<div class="pf-cover" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pf-hero-body">
+<div class="pf-avatar-col">
+<form class="pf-avatar-form" id="pf-avatar-form" method="post" action="/profile" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="avatar">
+<div class="pf-avatar-wrap"><div class="pf-avatar" id="pf-avatar">{% if avatar_url %}<img src="{{ avatar_url }}" alt="عکس پروفایل {{ request.user.name }}" width="128" height="128">{% else %}<span aria-hidden="true">{{ request.user.name|slice:":1" }}</span>{% endif %}</div>
+<label class="pf-cam" for="pf-file" title="انتخاب عکس" aria-label="انتخاب عکس پروفایل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.1-1.6A1.5 1.5 0 0 1 10 3.8h4a1.5 1.5 0 0 1 1.2.6L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></label>
+<input class="pf-file" id="pf-file" type="file" name="avatar" accept="image/jpeg,image/png,image/webp"></div>
+<div class="pf-photo-actions" id="pf-photo-actions"><button class="primary sm" type="submit">ذخیرهٔ عکس</button><button class="sm" type="button" id="pf-photo-cancel">انصراف</button></div>
+<noscript><button class="primary sm" type="submit">ذخیرهٔ عکس انتخاب‌شده</button></noscript>
+</form>
+{% if avatar_url %}<form method="post" action="/profile" class="pf-remove"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="avatar_remove"><button class="pf-link-danger" type="submit">حذف عکس</button></form>{% endif %}
+</div>
+<div class="pf-id">
+<span class="pf-role">{{ request.user.get_role_display }}</span>
+<h1>{{ request.user.name }}</h1>
+<p class="pf-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg><bdi dir="ltr">{{ request.user.email }}</bdi></p>
+{% if is_student and student.grade_level or is_student and student.school_or_center %}<p class="pf-sub">{{ student.grade_level }}{% if student.grade_level and student.school_or_center %} · {% endif %}{{ student.school_or_center }}</p>{% endif %}
+{% if is_student and extra.goal %}<p class="pf-goal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>{{ extra.goal }}</p>{% endif %}
+</div>
+<div class="pf-meter" role="group" aria-label="میزان تکمیل پروفایل"><div class="pf-ring pf-ring--{{ progress.ring }}"><b>{{ progress.percent|fa_num }}٪</b></div><div class="pf-meter-text"><strong>تکمیل پروفایل</strong>{% if progress.missing %}<span>مانده: {{ progress.missing|join:"، " }}</span>{% else %}<span class="ok">همه‌چیز کامل است 🎉</span>{% endif %}</div></div>
+</div>
+</section>
+
+<div class="pf-grid">
+<section class="panel pf-card" aria-labelledby="pf-info-title">
+<form method="post" action="/profile" class="stack" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="info">
+<div class="pf-card-head"><span class="pf-ico tone-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h2 id="pf-info-title">اطلاعات شخصی</h2><p class="muted">نامی که در سامانه و برای مشاورتان نمایش داده می‌شود.</p></div></div>
+<div class="field-row">
+<label for="id_first_name"><span>نام <span class="required" aria-hidden="true">*</span></span><input id="id_first_name" name="first_name" maxlength="80" autocomplete="given-name" value="{{ form.first_name }}" required{% if errors.first_name %} aria-invalid="true"{% endif %}>{% if errors.first_name %}<span class="pf-err">{{ errors.first_name }}</span>{% endif %}</label>
+<label for="id_last_name">نام خانوادگی<input id="id_last_name" name="last_name" maxlength="80" autocomplete="family-name" value="{{ form.last_name }}"{% if errors.last_name %} aria-invalid="true"{% endif %}>{% if errors.last_name %}<span class="pf-err">{{ errors.last_name }}</span>{% endif %}</label>
+</div>
+<label for="id_login">شمارهٔ موبایل ورود<span class="pf-locked"><input id="id_login" value="{{ request.user.email }}" dir="ltr" readonly tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span class="helper">این مورد را فقط مدیر سامانه می‌تواند تغییر دهد.</span></label>
+{% if is_student %}
+<div class="pf-divider"><span>اطلاعات تحصیلی</span></div>
+<div class="field-row">
+<label for="id_grade_level">مقطع تحصیلی<select id="id_grade_level" name="grade_level"><option value="">انتخاب کنید</option>{% for g in grades %}<option value="{{ g }}"{% if form.grade_level == g %} selected{% endif %}>{{ g }}</option>{% endfor %}</select>{% if errors.grade_level %}<span class="pf-err">{{ errors.grade_level }}</span>{% endif %}</label>
+<label for="id_field_of_study">رشتهٔ تحصیلی<select id="id_field_of_study" name="field_of_study"><option value="">انتخاب کنید</option>{% for f in fields %}<option value="{{ f }}"{% if form.field_of_study == f %} selected{% endif %}>{{ f }}</option>{% endfor %}</select>{% if errors.field_of_study %}<span class="pf-err">{{ errors.field_of_study }}</span>{% endif %}</label>
+<label for="id_school">مدرسه / مرکز آموزشی<input id="id_school" name="school_or_center" maxlength="200" placeholder="مثلاً دبیرستان فرزانگان" value="{{ form.school_or_center }}">{% if errors.school_or_center %}<span class="pf-err">{{ errors.school_or_center }}</span>{% endif %}</label>
+</div>
+<label for="id_goal">هدف من<textarea id="id_goal" name="goal" rows="3" maxlength="{{ goal_max }}" placeholder="مثلاً: قبولی در رشتهٔ پزشکی دانشگاه تهران">{{ form.goal }}</textarea><span class="helper pf-count"><span id="pf-goal-count">{{ form.goal|length|fa_num }}</span> از {{ goal_max|fa_num }}</span>{% if errors.goal %}<span class="pf-err">{{ errors.goal }}</span>{% endif %}</label>
+{% endif %}
+<div class="actions"><button class="primary" type="submit">ذخیرهٔ تغییرات</button></div>
+</form>
+</section>
+
+<section class="panel pf-card" aria-labelledby="pf-pass-title">
+<form method="post" action="/profile" class="stack" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="password">
+<div class="pf-card-head"><span class="pf-ico tone-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></svg></span><div><h2 id="pf-pass-title">رمز عبور</h2><p class="muted">برای امنیت بیشتر، رمز فعلی را هم وارد کنید.</p></div></div>
+<label for="id_current_password"><span>رمز فعلی</span><input id="id_current_password" name="current_password" type="password" autocomplete="current-password" required{% if errors.current_password %} aria-invalid="true"{% endif %}>{% if errors.current_password %}<span class="pf-err">{{ errors.current_password }}</span>{% endif %}</label>
+<label for="id_new_password">رمز جدید<input id="id_new_password" name="new_password" type="password" autocomplete="new-password" minlength="{{ min_password }}" required{% if errors.new_password %} aria-invalid="true"{% endif %}><span class="helper">حداقل {{ min_password|fa_num }} کاراکتر.</span>{% if errors.new_password %}<span class="pf-err">{{ errors.new_password }}</span>{% endif %}</label>
+<label for="id_confirm_password">تکرار رمز جدید<input id="id_confirm_password" name="confirm_password" type="password" autocomplete="new-password" required{% if errors.confirm_password %} aria-invalid="true"{% endif %}>{% if errors.confirm_password %}<span class="pf-err">{{ errors.confirm_password }}</span>{% endif %}</label>
+<div class="actions"><button class="primary" type="submit">تغییر رمز عبور</button></div>
+</form>
+</section>
+</div>
+</main>
+<script src="{% static 'js/profile.js' %}" defer></script>
+{% include "webui/_footer.html" %}

@@ -1,0 +1,41 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>پنل پیامک | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'sms.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="sms" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{% if is_admin %}مدیریت پیامک{% else %}فضای کاری مشاور{% endif %}</span><h1>پنل پیامک</h1><p>متن پیامک را بنویسید و برای دانش‌آموزان ارسال کنید.</p></div><div class="actions actions--end"><a class="button" href="/sms/history">سابقهٔ ارسال‌ها</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if not provider.ready %}<div class="flash warning" role="status">ارسال پیامک غیرفعال است: {{ provider.error }}</div>{% elif provider.simulated %}<div class="flash info" role="status">سرویس پیامک در حالت آزمایشی است؛ پیامک واقعی برای دانش‌آموزان ارسال نمی‌شود.</div>{% endif %}
+{% if needs_approval %}<div class="flash info" role="status">پیامک‌های شما ابتدا برای تأیید به مشاور تأییدکننده می‌رود و بعد از تأیید، خودکار ارسال می‌شود.</div>{% endif %}
+<form method="post" action="/sms/send" class="sms-form" data-sms-form data-max-len="{{ max_len }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<div class="sms-grid">
+<section class="panel"><div class="panel-head"><div><h2>متن پیامک</h2></div></div>
+<label for="sms-body">متن پیام <span class="required" aria-hidden="true">*</span>
+<textarea id="sms-body" name="body" rows="7" maxlength="{{ max_len }}" required data-sms-body placeholder="متن پیامی که برای دانش‌آموزان ارسال می‌شود…">{{ values.body }}</textarea></label>
+<div class="sms-meter" aria-live="polite"><span><b data-sms-chars>۰</b> کاراکتر</span><span><b data-sms-parts>۰</b> پیامک (تقریبی)</span></div>
+<p class="helper">در متن فارسی هر پیامک تا ۷۰ کاراکتر جا می‌شود؛ متن بلندتر چند پیامک حساب می‌شود و هزینهٔ ارسال آن چند برابر است. حداکثر {{ max_len|fa_num }} کاراکتر.</p>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>گیرندگان</h2><p class="muted">{{ total_valid|fa_num }} دانش‌آموز شمارهٔ معتبر دارند{% if invalid_count %}؛ {{ invalid_count|fa_num }} نفر شمارهٔ معتبر ندارند و ارسال نمی‌شوند{% endif %}.</p></div></div>
+<div class="sms-audience">
+<label class="sms-option"><input type="radio" name="audience" value="all" data-sms-audience{% if values.audience == 'all' %} checked{% endif %}> همهٔ دانش‌آموزان ({{ total_valid|fa_num }} نفر)</label>
+{% if can_pick_counselor %}<label class="sms-option"><input type="radio" name="audience" value="counselor" data-sms-audience{% if values.audience == 'counselor' %} checked{% endif %}> دانش‌آموزان یک مشاور <select name="counselor_id" data-sms-counselor aria-label="انتخاب مشاور"><option value="">— انتخاب مشاور —</option>{% for c in counselors %}<option value="{{ c.id }}"{% if values.counselor_id == c.id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>{% endif %}
+<label class="sms-option"><input type="radio" name="audience" value="selected" data-sms-audience{% if values.audience == 'selected' %} checked{% endif %}> انتخاب دستی</label>
+</div>
+<div class="sms-pick" data-sms-pick>
+<div class="sms-pick-tools"><input type="search" placeholder="جستجوی نام یا شماره…" data-sms-search aria-label="جستجوی دانش‌آموز"><button type="button" class="button sm" data-sms-select-all>انتخاب همه</button><button type="button" class="button sm" data-sms-clear>پاک کردن</button></div>
+<div class="sms-list" role="group" aria-label="فهرست دانش‌آموزان">
+{% for r in rows %}<label class="sms-student{% if not r.phone %} is-invalid{% endif %}" data-name="{{ r.name }}" data-phone="{{ r.phone|default:r.raw }}" data-counselor="{{ r.counselor_id|default:'' }}" data-valid="{% if r.phone %}1{% else %}0{% endif %}"><input type="checkbox" name="recipients" value="{{ r.id }}"{% if not r.phone %} disabled{% endif %}{% if r.id in values.selected %} checked{% endif %}><span class="sms-student-main"><b>{{ r.name|default:"بدون نام" }}</b><span class="meta">{% if r.phone %}{{ r.phone }}{% else %}شمارهٔ معتبر ندارد{% endif %}{% if can_pick_counselor and r.counselor_name %} · {{ r.counselor_name }}{% endif %}</span></span></label>
+{% empty %}<div class="empty-state"><div class="empty-icon">+</div><h2>دانش‌آموزی وجود ندارد</h2><p>ابتدا دانش‌آموزان را به حساب خود اضافه کنید.</p></div>{% endfor %}
+</div></div>
+</section>
+</div>
+<div class="sms-submit"><span class="sms-summary"><b data-sms-count>۰</b> گیرنده انتخاب شده است</span><button type="submit" class="button primary" data-sms-submit{% if not provider.ready %} disabled{% endif %}>ارسال پیامک</button></div>
+</form>
+{% if recent %}<section class="panel"><div class="panel-head"><div><h2>آخرین ارسال‌ها</h2></div><a class="button sm" href="/sms/history">همهٔ سابقه</a></div>
+<div class="table-wrap"><table><thead><tr><th>زمان</th><th>متن</th><th>گیرندگان</th><th>وضعیت</th><th></th></tr></thead><tbody>
+{% for m in recent %}<tr><td data-label="زمان"><span class="meta">{{ m.created_at|to_jalali:"time" }}</span></td><td data-label="متن">{{ m.body|truncatechars:60 }}</td><td data-label="گیرندگان">{{ m.sent_count|fa_num }} از {{ m.total_count|fa_num }}</td><td data-label="وضعیت"><span class="badge sms-{{ m.status }}">{{ m.status_label }}</span></td><td><a class="button sm" href="/sms/history/{{ m.id }}">جزئیات</a></td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% if is_admin %}<p class="muted">دسترسی مشاوران به پنل پیامک از «<a href="/staff-access">مدیریت مشاوران</a>» تنظیم می‌شود.</p>{% endif %}
+</main>
+<script src="{% static 'js/sms_panel.js' %}"></script>
+{% include "webui/_footer.html" %}

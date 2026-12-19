@@ -1,0 +1,26 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مدیریت مشاوران لندینگ | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="team_manage" %}
+<main class="container">
+{% include "webui/_tabs_landing.html" with tab="team" %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="page-head"><div><span class="eyebrow">مدیریت لندینگ</span><h1>مشاوران صفحهٔ معرفی</h1><p>کارت‌های بخش «تیم مشاوران» لندینگ؛ افزودن، ویرایش و حذف</p></div><div class="actions actions--end"><a class="button" href="/" target="_blank" rel="noopener">مشاهده لندینگ</a></div></div>
+<section class="panel stack"><h2>{% if member %}ویرایش کارت: {{ member.name }}{% else %}افزودن مشاور{% endif %}</h2>
+<form method="post" enctype="multipart/form-data" class="stack" action="{% if member %}/team/{{ member.id }}/edit{% else %}/team/new{% endif %}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label>نام و نام خانوادگی *<input type="text" name="name" maxlength="120" value="{{ form.name }}" required>{% if errors.name %}<span class="sem-err">{{ errors.name }}</span>{% endif %}</label>
+<label>سمت / نقش<input type="text" name="role" maxlength="160" value="{{ form.role }}" placeholder="مثلاً: مشاور تحصیلی و انگیزشی"></label>
+<label>تحصیلات<input type="text" name="edu" maxlength="200" value="{{ form.edu }}" placeholder="مثلاً: دانشجوی پزشکی، علوم پزشکی اصفهان"></label>
+<label>سوابق و توضیحات <span class="helper">هر خط یک مورد</span><textarea name="extra" rows="4">{{ form.extra }}</textarea></label>
+<label>عکس مشاور {% if not member %}*{% endif %} <span class="helper">JPG / PNG / WebP، حداکثر ۸ مگابایت؛ به‌صورت خودکار هم‌اندازهٔ کارت‌ها برش می‌خورد{% if member %} — برای تعویض، عکس جدید انتخاب کنید{% endif %}</span><input type="file" name="photo" accept="image/*"{% if not member %} required{% endif %}>{% if errors.photo %}<span class="sem-err">{{ errors.photo }}</span>{% endif %}</label>
+<div class="actions"><button type="submit" class="button primary">{% if member %}ذخیره تغییرات{% else %}افزودن به لندینگ{% endif %}</button>{% if member %}<a class="button" href="/team">انصراف</a>{% endif %}</div></form></section>
+<section class="panel"><div class="panel-head"><div><h2>کارت‌های فعلی ({{ members|length }})</h2><p class="muted">ترتیب نمایش در لندینگ همین ترتیب است.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>عکس</th><th>نام</th><th>سمت</th><th>تحصیلات</th><th>عملیات</th></tr></thead><tbody>
+{% for m in members %}<tr><td data-label="عکس"><img src="{% if m.photo|slice:':4' == 'img/' %}{% static m.photo %}{% else %}/team/photo/{{ m.id }}{% endif %}" width="48" height="64" alt="" loading="lazy"></td><td data-label="نام">{{ m.name }}</td><td data-label="سمت">{{ m.role }}</td><td data-label="تحصیلات">{{ m.edu }}</td>
+<td data-label="عملیات"><a class="button sm" href="/team/{{ m.id }}/edit">ویرایش</a>
+<form method="post" action="/team/{{ m.id }}/move" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="dir" value="up"><button class="button sm" type="submit" title="بالا" aria-label="بالا">↑</button></form>
+<form method="post" action="/team/{{ m.id }}/move" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="dir" value="down"><button class="button sm" type="submit" title="پایین" aria-label="پایین">↓</button></form>
+<form method="post" action="/team/{{ m.id }}/delete" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit" data-confirm="این کارت از لندینگ حذف شود؟">حذف</button></form></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+<script src="{% static 'js/course_manage.js' %}" defer></script>
+{% include "webui/_footer.html" %}

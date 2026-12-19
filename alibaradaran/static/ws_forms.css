@@ -1,0 +1,66 @@
+/* صفحه‌های سمینار/عمومی: کارت و فرم هماهنگ با تم روشن و تیره */
+body.ws .ws-card h1,body.ws .ws-card h2,body.ws .ws-card h3,body.ws .ws-card legend,body.ws .ws-card label{color:var(--l-ink)}
+body.ws .ws-card h1{font-weight:900}
+body.ws .ws-card p,body.ws .ws-card li,body.ws .ws-card dd,body.ws .ws-card dt+dd{color:var(--l-ink2,var(--l-ink))}
+body.ws .ws-card :is(.helper,small){color:var(--l-ink2,var(--muted))}
+/* کادرهای متن */
+body.ws .ws-card :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),textarea,select){
+ width:100%;box-sizing:border-box;min-height:50px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--l-line);
+ background:var(--l-wash);color:var(--l-ink);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s,background .2s}
+body.ws .ws-card textarea{min-height:104px;resize:vertical;line-height:1.9}
+body.ws .ws-card :is(input,textarea,select)::placeholder{color:color-mix(in srgb,var(--l-ink2,#8088b0) 75%,transparent);opacity:1}
+body.ws .ws-card :is(input,textarea,select):hover{border-color:color-mix(in srgb,var(--l-a) 55%,var(--l-line))}
+body.ws .ws-card :is(input,textarea,select):focus{outline:none;border-color:var(--l-a);background:var(--l-card);box-shadow:0 0 0 4px color-mix(in srgb,var(--l-a) 22%,transparent)}
+body.ws .ws-card input[type=file]{width:100%;padding:12px;border-radius:14px;border:1.5px dashed var(--l-line);background:var(--l-wash);color:var(--l-ink)}
+body.ws .ws-card :is(.ws-prod,.option,label.inline){background:var(--l-wash);border:1.5px solid var(--l-line);border-radius:14px;color:var(--l-ink)}
+body.ws .ws-card :is(.ws-prod,label.inline):has(input:checked){border-color:var(--l-a);background:color-mix(in srgb,var(--l-a) 14%,var(--l-card))}
+/* اطلاعات سمینار */
+body.ws .ws-card :is(.sem-info,.ws-info,dl){color:var(--l-ink)}
+body.ws .ws-card dt{color:var(--text-y);font-weight:800}
+body.ws .lp-sem-card{background:var(--l-card);border:1px solid var(--l-line);color:var(--l-ink)}
+body.ws .lp-sem-card h3{color:var(--l-ink)}
+body.ws .lp-sem-desc{color:var(--l-ink2,var(--l-ink))}
+body.ws .ws-form{display:grid;gap:14px}
+body.ws .ws-form label:not(.gfc):not(.inline):not(.ws-prod){display:grid;gap:8px;font-weight:700;font-size:14px}
+body.ws .ws-form .ws-submit{width:100%;justify-content:center}
+
+/* ================= فرم‌های زیبا (ثبت‌نام و نظرسنجی) ================= */
+body.ws .ws-form{counter-reset:q;gap:16px}
+/* کارت هر سؤال */
+body.ws .ws-form>label,body.ws .ws-form .gf-q{position:relative;display:grid;gap:12px;padding:20px 22px 22px;border-radius:22px;border:1.5px solid var(--l-line);background:var(--l-card);box-shadow:0 10px 26px -20px rgba(40,30,120,.45);transition:border-color .25s,box-shadow .25s,transform .25s}
+body.ws .ws-form>label:hover,body.ws .ws-form .gf-q:hover{border-color:color-mix(in srgb,var(--l-a) 50%,var(--l-line))}
+body.ws .ws-form>label:focus-within,body.ws .ws-form .gf-q:focus-within{border-color:var(--l-a);border-inline-start:1.5px solid var(--l-a);box-shadow:0 0 0 4px color-mix(in srgb,var(--l-a) 16%,transparent),0 16px 34px -18px color-mix(in srgb,var(--l-a) 60%,transparent);transform:translateY(-2px)}
+body.ws .ws-form .gf-q::before{counter-increment:q;content:"سؤال " counter(q,persian);justify-self:start;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;color:var(--l-a);background:color-mix(in srgb,var(--l-a) 13%,transparent)}
+body.ws .ws-form .gf-q.is-err{border-color:var(--danger,#e5484d);box-shadow:0 0 0 4px color-mix(in srgb,var(--danger,#e5484d) 16%,transparent);animation:wsShake .4s}
+@keyframes wsShake{20%{transform:translateX(6px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-3px)}}
+body.ws .ws-form .gf-title{font-size:16.5px;font-weight:800;line-height:1.9}
+body.ws .ws-form .gf-help{font-size:13px;color:var(--l-ink2)}
+body.ws .ws-form .gf-star,body.ws .ws-form .required{color:#1c3071;font-weight:900}
+/* کادر متن */
+body.ws .ws-form .gf-input,body.ws .ws-form>label>input{width:100%;box-sizing:border-box;min-height:54px;padding:13px 18px;border:1.5px solid var(--l-line);border-bottom-width:1.5px;border-radius:16px;background:var(--l-wash);color:var(--l-ink);font:inherit;font-size:15.5px;box-shadow:none;transition:border-color .2s,box-shadow .2s,background .2s}
+body.ws .ws-form textarea.gf-input{min-height:118px;line-height:1.95;resize:vertical}
+body.ws .ws-form .gf-input:focus,body.ws .ws-form>label>input:focus{border-color:var(--l-a);background:var(--l-card);box-shadow:0 0 0 4px color-mix(in srgb,var(--l-a) 20%,transparent)}
+body.ws .ws-form .gf-select{appearance:none;-webkit-appearance:none;padding-inline-end:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center;cursor:pointer}
+/* گزینه‌ها */
+body.ws .ws-form .gfc-list{gap:10px}
+body.ws .ws-form .gfc{padding:13px 16px;border:1.5px solid var(--l-line);border-radius:16px;background:var(--l-wash);gap:12px;font-weight:600;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+body.ws .ws-form .gfc:hover{transform:translateX(-3px);border-color:var(--l-a)}
+body.ws .ws-form .gfc-badge{width:32px;height:32px;border:2px solid color-mix(in srgb,var(--l-a) 55%,var(--l-line));color:var(--text-y);background:transparent;transition:all .2s}
+body.ws .ws-form .gfc:has(input:checked){border-color:var(--l-a);background:linear-gradient(135deg,color-mix(in srgb,var(--l-a) 16%,var(--l-card)),color-mix(in srgb,#24387b 9%,var(--l-card)));box-shadow:0 10px 22px -14px var(--l-a)}
+body.ws .ws-form .gfc input:checked+.gfc-badge{background:linear-gradient(135deg,var(--l-a),#ffbf00);border-color:transparent;color:#14204d;transform:scale(1.1)}
+body.ws .ws-form .gfc input:checked~.gfc-text{font-weight:800}
+body.ws .ws-form .gf-why{border-radius:16px}
+body.ws .ws-form .gf-clear{color:var(--text-y);text-decoration:none;font-weight:700}
+/* دکمهٔ ثبت */
+body.ws .ws-form .ws-submit{position:relative;overflow:hidden;min-height:58px;border-radius:18px;font-size:17px;font-weight:900;letter-spacing:.2px;border:0;color:#14204d;background:linear-gradient(135deg,#d6a000,#ffbf00);box-shadow:0 18px 34px -16px #efb300;transition:transform .2s,box-shadow .2s}
+body.ws .ws-form .ws-submit:hover{transform:translateY(-3px);box-shadow:0 24px 40px -16px #efb300}
+body.ws .ws-form .ws-submit::after{content:"";position:absolute;inset-block:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);animation:wsShine 3.6s ease-in-out infinite}
+@keyframes wsShine{0%,60%{left:-60%}100%{left:130%}}
+/* نوار پیشرفت */
+.ws-prog{position:sticky;top:78px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:color-mix(in srgb,var(--l-card) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--l-line);box-shadow:0 10px 24px -16px rgba(40,30,120,.5);font-size:13px;font-weight:800;color:var(--l-ink2)}
+.ws-prog-bar{flex:1;height:8px;border-radius:8px;background:var(--l-wash);overflow:hidden}
+.ws-prog-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#efb300,#ffbf00,#24387b);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.ws-prog b{color:var(--l-ink);min-width:3.2em;text-align:end}
+@media (prefers-reduced-motion:reduce){body.ws .ws-form .ws-submit::after,body.ws .ws-form .gf-q.is-err{animation:none}}
+@media (max-width:480px){body.ws .ws-form>label,body.ws .ws-form .gf-q{padding:16px 16px 18px;border-radius:18px}}
+body.ws .ws-form .ws-submit{text-shadow:0 1px 2px rgba(0,0,0,.35)}

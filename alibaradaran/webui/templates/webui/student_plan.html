@@ -1,0 +1,16 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>برنامه مطالعاتی {{ student.user.name }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">برنامه مطالعاتی (فقط‌خواندنی)</span><h1>{{ student.user.name }}</h1><p>انجام‌شده: <span class="plan-progress">{{ done_count }} از {{ total_count }}</span> · گزارش‌های دانش‌آموز همین‌جا نمایش داده می‌شود.</p></div><div class="actions actions--end"><a class="button" href="/students/{{ student.id }}">بازگشت به پرونده</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>تقویم برنامه‌ها</h2></div></div>{% include "webui/_plan_calendar.html" %}<details class="ws-details"><summary>نمایش فهرست کامل با جزئیات</summary>
+<section class="panel"><div class="panel-head"><div><h2>امروز و روزهای آینده</h2></div></div>
+{% include "webui/_plan_items.html" with items=upcoming counselor_view=True %}</section>
+<section class="panel"><div class="panel-head"><div><h2>روزهای گذشته</h2></div></div>
+{% include "webui/_plan_items.html" with items=past counselor_view=True %}</section>
+</details></section>
+<section class="panel"><div class="panel-head"><div><h2>گزارش پیشرفت</h2></div></div>
+{% include "webui/_plan_progress.html" with audience="counselor" %}</section>
+</main>
+{% include "webui/_footer.html" %}

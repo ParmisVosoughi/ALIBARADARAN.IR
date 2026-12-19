@@ -1,0 +1,77 @@
+/* تم جدید «زمردی»: سبز زمردی + طلایی، پس‌زمینهٔ ثابت و بدون لکه‌های رنگی متحرک.
+   آخرین استایل بارگذاری‌شده است (از _theme_boot) و فقط توکن‌ها و پس‌زمینه‌ها را بازتعریف می‌کند. */
+:root{
+  --bg:#f7f6f4;--bg-deep:#0e1427;--panel:#fff;--panel-soft:#f5f4f1;--panel-alt:#f0ede7;
+  --text:#111523;--text-2:#393e51;--muted:#5f6989;--border:#e9e6df;--border-strong:#dbd6c7;
+  --primary:#efb300;--primary-dark:#d6a000;--primary-soft:#fff5d5;--primary-ring:rgba(239,179,0,.3);
+  --accent:#24387b;--accent-soft:#e7ebf8;--violet:#efb300;--violet-soft:#fff5d5;
+  --c-indigo:#efb300;--c-violet:#e1a900;--c-blue:#ffc108;--c-sky:#ffc003;--c-pink:#1c3071;--c-orange:#263c83;--c-teal:#ffc20a;
+  --grad-main:linear-gradient(135deg,#d6a000 0%,#ffbf00 100%);--grad-blue:linear-gradient(135deg,#e1a900,#ffc003);
+  --grad-sun:linear-gradient(135deg,#253a80,#24387b);--grad-mint:linear-gradient(135deg,#ffc20a,#ffc515);
+}
+body:has(.theme-toggle-input:checked){
+  --bg:#090b10;--panel:#0f121c;--panel-soft:#131723;--panel-alt:#191d2d;
+  --text:#f6f3ed;--text-2:#c2c6d4;--muted:#868fab;--border:#1e2438;--border-strong:#2c3349;
+  --primary:#ffc928;--primary-dark:#ffe68c;--primary-soft:#13192f;--primary-ring:rgba(255,201,40,.35);
+  --accent:#b1c0ef;--accent-soft:#0f162e;--violet:#ffc928;--violet-soft:#13192f;
+  --c-indigo:#ffc928;--c-violet:#ffc824;--c-blue:#ffc824;--c-sky:#ffc822;--c-pink:#a6b8f2;
+}
+/* پس‌زمینهٔ ثابت: بدون گرادیان و لکه */
+body,body:has(.theme-toggle-input:checked),body.cd-body,body.cd-body:has(.theme-toggle-input:checked){background:var(--bg)!important}
+.auth-aurora,.lp-orb,.lp-hero::after,.lp-glow,.lp-dots{display:none!important}
+/* هدر و دکمه‌ها */
+.topbar{background:linear-gradient(180deg,#0e1323,#0a0e1a)!important}
+button.primary,.primary.button,body:has(.theme-toggle-input:checked) button.primary,body:has(.theme-toggle-input:checked) .primary.button{background:linear-gradient(180deg,#ffc003,#e1a900);border-color:#e1a900;color:#14204d}
+.app-dock a.is-active{box-shadow:0 6px 16px rgba(239,179,0,.4)}
+body:has(.theme-toggle-input:checked) .app-dock{background:rgba(15,18,28,.88)}
+body:has(.theme-toggle-input:checked) footer{background:rgba(9,11,16,.9)}
+body:has(.theme-toggle-input:checked) :is(.assess-progress,.sticky-actions){background:rgba(12,14,22,.94)}
+/* لندینگ و صفحه‌های عمومی */
+.lp{--l-bg:#fcfcfb;--l-wash:#f6f5f1;--l-card:#fff;--l-ink:#101422;--l-ink2:#40475c;--l-line:#e9e6de;--l-a:#efb300;--l-b:#d7a100;--l-grad:linear-gradient(135deg,#e1a900 0%,#ffc003 100%);--l-shadow:0 10px 30px rgba(16,25,54,.12)}
+body.lp:has(.theme-toggle-input:checked){--l-bg:#090b10;--l-wash:#0d0f18;--l-card:#11141f;--l-ink:#f6f3ed;--l-ink2:#a4aabf;--l-line:#1e2438;--l-a:#ffc928;--l-b:#ffde67;--l-grad:linear-gradient(135deg,#e1a900 0%,#ffc003 100%);--l-shadow:0 12px 32px rgba(0,0,0,.5)}
+.lp{--pro-a:#efb300;--pro-b:#ffbf00;--pro-c:#24387b}
+body.lp:has(.theme-toggle-input:checked){--pro-a:#ffc928;--pro-b:#ffc824;--pro-c:#b1c0ef}
+.t-purple{--tc:#efb300;--on:#14204d}.t-blue{--tc:#ffc108;--on:#14204d}.t-pink{--tc:#24387b;--on:#ffffff}.t-yellow{--tc:#233677;--on:#ffffff}.t-green{--tc:#ffc001;--on:#14204d}.t-teal{--tc:#ffbf00;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-purple{--tc:#ffc928;--on:#14204d}body.lp:has(.theme-toggle-input:checked) .t-blue{--tc:#ffc824;--on:#14204d}body.lp:has(.theme-toggle-input:checked) .t-pink{--tc:#b1c0ef;--on:#14204d}
+.lp-hero,body.lp:has(.theme-toggle-input:checked) .lp-hero,.lp-section,.lp-cta-band{background:var(--l-bg)!important}
+.lp-section--tint{background:var(--l-wash)!important}
+.lp-ticker{background:var(--l-wash)}
+.lp-cta-band{animation:none!important}
+.lp-cta-in{background:var(--l-grad)}
+.lp-grad{background:linear-gradient(90deg,var(--l-a),var(--pro-c));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+body.lp:has(.theme-toggle-input:checked) .lp-btn--white{background:#f5f3ee;color:#131e41}
+body.lp:has(.theme-toggle-input:checked) .lp-stage .lp-founder-cap{background:rgba(17,20,31,.85);border-color:#1e2438}
+.lp-ring{opacity:.75}
+.lp-founder-cap{background:var(--l-card)!important;border-color:var(--l-line)!important}
+.lp-founder-cap span{color:var(--text-y)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.lp-founder-cap b{color:var(--l-ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.lp:has(.theme-toggle-input:checked) .lp-header{background:color-mix(in srgb,var(--l-card) 90%,transparent)}
+.lp-btn--grad{box-shadow:0 10px 22px -10px rgba(239,179,0,.7)}
+.lp .lp-hero h1 .lp-grad,.lp .lp-hero h1 .lp-grad.lp-w{background-image:linear-gradient(90deg,var(--l-a),var(--pro-c),var(--l-a))!important;background-size:200% 100%}
+button.primary,.primary.button,.nav-toggle-btn,.cd-fab,.app-dock a.is-active{box-shadow:0 8px 18px -8px rgba(239,179,0,.65)}
+.app-dock a:not(.is-active){color:var(--muted)}
+
+/* دکمهٔ شناور پشتیبانی: همیشه سبز با آیکون سفید (در حالت تیره هم دیده شود) */
+body .sw-fab,body:has(.theme-toggle-input:checked) .sw-fab{background:linear-gradient(135deg,#d6a000,#ffbf00)!important;color:#14204d;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 10px 26px rgba(239,179,0,.45)!important}
+body .sw-fab svg,body .sw-fab svg *{stroke:#fff!important;opacity:1!important}
+body .sw-fab svg circle{fill:#fff!important}
+
+/* ===== رنگ‌بندی جدید: زرد (به‌جای سبز) + سرمه‌ای (به‌جای طلایی) =====
+   متن روی زمینهٔ زرد سرمه‌ای است تا خوانا بماند. */
+:root{--on-primary:#14204d;--text-y:#8c6000;--navy:#1b2e6c;--navy-dark:#101a44}
+.notif-ico.tone-violet,.notif-ico.tone-blue,.notif-ico.tone-green,.pf-ico,.rh-sh-check,.wk-strip-day.is-active small{color:var(--on-primary)}
+.lp-btn--grad,.lp .lp-btn--grad:hover,.lp-cta-in,.lp-cta-in *,.cd-hero,.cd-hero--link,.cd-hero summary,.hero-card,.hero-card h2,.hero-card p,.lp-cta-band h2,.lp-cta-band p{color:var(--on-primary)}
+.app-dock a.is-active,.nav-toggle-btn,.sw-fab,.sw-fab svg,.sw-fab svg *{color:var(--on-primary)!important;stroke:var(--on-primary)!important}
+.sw-fab svg circle{fill:var(--on-primary)!important}
+body:has(.theme-toggle-input:checked){--text-y:#ffd54a}
+/* حالت تیره: متن دکمه‌ها و هیروهای زرد هم سرمه‌ای بماند */
+body:has(.theme-toggle-input:checked) :is(button.primary,.primary.button,.cd-btn--sm,.pd-btn-primary){color:var(--on-primary)!important}
+:is(.cd-hero,.hero-card,.lp-cta-in) :is(h1,h2,h3,p,span,a,small,b,strong,summary,li){color:var(--on-primary)!important}
+
+/* لوگوی جدید (شفاف و بدون زمینه): در تم تیره هیچ بک‌گراند، کادر یا حاشیه‌ای دور لوگو نیست */
+body:has(.theme-toggle-input:checked) :is(.lp-logo,.brand .brand-logo,footer.site-foot .site-foot-logo,.auth-logo,.err404-brand-logo){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;object-fit:contain}
+body:has(.theme-toggle-input:checked) .lp-logo{height:40px;width:auto;max-width:150px}
+body:has(.theme-toggle-input:checked) footer.site-foot .site-foot-logo{height:38px;width:auto;max-width:140px}
+body:has(.theme-toggle-input:checked) .err404-brand-logo{width:auto;height:28px}
+/* عکس موسس: فقط خود عکس، بدون کادر و حاشیه */
+.lp-hero-img.lp-cut{border:0!important;outline:0!important;border-radius:0!important;background:none!important}

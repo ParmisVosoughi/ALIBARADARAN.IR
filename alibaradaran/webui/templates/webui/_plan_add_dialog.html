@@ -1,0 +1,34 @@
+{% load static %}{# پنجرهٔ افزودن برنامه؛ context: can_edit, student, wk, form, grades, subjects, durations, today_*, day_key (اختیاری) #}
+{% if can_edit %}<dialog class="pd" id="plan-dialog" aria-labelledby="plan-dialog-title"{% if form %} data-autoopen{% endif %}><div class="pd-head"><h3 id="plan-dialog-title">برنامهٔ جدید <span id="plan-dialog-day" class="pd-day"></span></h3><button class="pd-close" type="button" data-plan-close aria-label="بستن">×</button></div><div class="pd-body"><form method="post" action="/students/{{ student.id }}/plan/create" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="week" value="{{ wk.start }}">{% if day_key %}<input type="hidden" name="day" value="{{ day_key }}">{% endif %}
+<fieldset class="qual"><legend>نوع برنامه</legend><label class="qual-opt"><input type="radio" name="kind" value="study"{% if form.kind != "night_quiz" %} checked{% endif %}><span>مطالعه</span></label><label class="qual-opt"><input type="radio" name="kind" value="night_quiz"{% if form.kind == "night_quiz" %} checked{% endif %}><span>کوییز شبانه</span></label></fieldset>
+<p class="muted">هر کارت یک درس/مبحث برای یک روز است. فقط بازهٔ ساعت، فصل، مبحث و تعداد تست/سؤال/سؤال تشریحی اختیاری هستند.</p>
+<div class="field-row">
+<label for="id_plan_date">تاریخ (شمسی) <span class="required" aria-hidden="true">*</span><input id="id_plan_date" name="plan_date" inputmode="numeric" placeholder="۱۴۰۵/۰۷/۰۶" value="{{ form.plan_date|default:today_jalali }}" required><span class="helper" id="plan_date_hint">امروز: {{ today_label }}</span></label>
+<label for="id_duration">مدت مطالعه <span class="required" aria-hidden="true">*</span><select id="id_duration" name="duration_minutes" required><option value="">انتخاب کنید (مثلاً ۱ ساعت و نیم)</option>{% for minutes, label in durations %}<option value="{{ minutes }}"{% if form.duration_minutes == minutes|stringformat:"d" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+</div>
+<div class="field-row">
+<label for="id_time_from">ساعت شروع (اختیاری)<input id="id_time_from" name="time_from" type="time" value="{{ form.time_from }}"></label>
+<label for="id_time_to">ساعت پایان (اختیاری)<input id="id_time_to" name="time_to" type="time" value="{{ form.time_to }}"><span class="helper">مثلاً از ۰۸:۳۰ تا ۰۹:۳۰؛ اگر پر شود هر دو ساعت لازم است.</span></label>
+</div>
+<div class="field-row">
+<label for="id_grade">پایه <span class="required" aria-hidden="true">*</span><select id="id_grade" name="grade" required><option value="">انتخاب پایه</option>{% for grade in grades %}<option value="{{ grade }}"{% if form.grade == grade %} selected{% endif %}>{{ grade }}</option>{% endfor %}</select></label>
+<label for="id_field" id="plan_field_wrap" hidden>رشته (اختیاری، برای دقیق‌تر شدن فهرست دروس)<select id="id_field" name="field" data-initial="{{ form.field }}"><option value="">همهٔ رشته‌ها</option></select></label>
+</div>
+<div class="field-row">
+<label for="id_subject">درس <span class="required" aria-hidden="true">*</span><select id="id_subject" name="subject" required data-initial="{{ form.subject }}"><option value="">انتخاب درس</option>{% for subject in subjects %}<option value="{{ subject }}"{% if form.subject == subject %} selected{% endif %}>{{ subject }}</option>{% endfor %}</select></label>
+<label for="id_subject_other">نام درس (فقط اگر «سایر» را انتخاب کرده‌اید)<input id="id_subject_other" name="subject_other" maxlength="80" value="{{ form.subject_other }}"></label>
+</div>
+<div class="field-row">
+<label for="id_chapter">فصل (مثلاً ۱ و ۲)<input id="id_chapter" name="chapter" maxlength="200" value="{{ form.chapter }}"></label>
+<label for="id_topic">مبحث<input id="id_topic" name="topic" maxlength="300" value="{{ form.topic }}"></label>
+</div>
+<div class="field-row">
+<label for="id_test_count">تعداد تست<input id="id_test_count" name="test_count" type="number" min="0" max="10000" inputmode="numeric" value="{{ form.test_count }}"></label>
+<label for="id_question_count">تعداد سؤال<input id="id_question_count" name="question_count" type="number" min="0" max="10000" inputmode="numeric" value="{{ form.question_count }}"></label>
+</div>
+<div class="field-row">
+<label for="id_essay_count">تعداد سؤال تشریحی<input id="id_essay_count" name="essay_count" type="number" min="0" max="10000" inputmode="numeric" value="{{ form.essay_count }}"></label>
+</div>
+<label for="id_note">توضیحات (اختیاری)<textarea id="id_note" name="note" rows="3" maxlength="1000" placeholder="مثلاً: منبع، نکته یا تمرین اضافه برای همین بخش">{{ form.note }}</textarea><span class="helper">دانش‌آموز این توضیحات را کنار برنامه می‌بیند.</span></label>
+<button class="primary block" type="submit">ثبت در برنامهٔ دانش‌آموز</button></form></div></dialog>
+<script src="{% static 'js/plan_picker.js' %}" data-catalog="{% static 'data/study_catalog.json' %}" defer></script><script src="{% static 'js/plan_week.js' %}" defer></script>{% endif %}

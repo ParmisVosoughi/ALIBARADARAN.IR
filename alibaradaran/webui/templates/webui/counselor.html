@@ -1,0 +1,20 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>دانش‌آموزان من | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'student_cards.css' %}"><link rel="stylesheet" href="{% static 'utilities.css' %}"><script src="{% static 'js/counselor_sheet.js' %}" defer></script><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="counselor" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">فضای کاری مشاور</span><h1>دانش‌آموزان من</h1><p>{% if plan_off %}با «مشاهده پرونده» وارد پروندهٔ دانش‌آموز و آزمون‌هایش می‌شوید.{% else %}ساعات مطالعهٔ هر دانش‌آموز را ببینید؛ با «مشاهده پرونده» به برنامهٔ او می‌روید و از همان‌جا وارد آزمون‌هایش می‌شوید.{% endif %}</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="two-col">
+<section class="panel"><div class="panel-head"><div><h2>فهرست دانش‌آموزان</h2>{% if not plan_off %}<p class="muted">ساعت مطالعه = مدت‌زمانِ مواردی که دانش‌آموز «انجام دادم» زده است.</p>{% endif %}</div><span class="source-chip">{{ rows|length }} دانش‌آموز</span></div>
+{% include "webui/_day_nav.html" %}
+<div class="sc2-grid sc2-grid--wide">{% for row in rows %}{% include "webui/_student_card.html" %}{% empty %}<div class="empty-state"><div class="empty-icon">+</div><h2>هنوز دانش‌آموزی ثبت نشده است</h2><p>از فرم کنار صفحه (فقط نام و موبایل کافی است) اولین پرونده را بسازید.</p></div>{% endfor %}</div>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>ایجاد دانش‌آموز</h2><p class="muted">فقط نام، موبایل و یک رمز ساده لازم است.</p></div></div>
+<form method="post" action="/counselor/students/create" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="id_name">نام و نام خانوادگی <span class="required" aria-hidden="true">*</span><input id="id_name" name="name" required></label>
+<label for="id_student_email">شماره موبایل ورود <span class="required" aria-hidden="true">*</span><input id="id_student_email" name="email" type="tel" inputmode="numeric" pattern="09[0-9]{9}" placeholder="09xxxxxxxxx" required><span class="helper">شماره موبایل به‌عنوان نام کاربری ورود دانش‌آموز استفاده می‌شود؛ مانند 09123456789.</span></label>
+<label for="id_student_password">رمز عبور اولیه <span class="required" aria-hidden="true">*</span><input id="id_student_password" name="password" type="password" minlength="4" required><span class="helper">یک رمز عبور ساده و راحت کافی است (حداقل ۴ کاراکتر)؛ پس از ورود توسط دانش‌آموز قابل تغییر است.</span></label>
+<details class="more-fields"><summary>پایه و رشته <span class="helper">(اختیاری)</span></summary><div class="stack"><label for="id_new_grade">پایه (اختیاری)<select id="id_new_grade" name="grade_level"><option value="">ثبت‌نشده</option>{% for g in grade_choices %}<option value="{{ g }}">{{ g }}</option>{% endfor %}</select></label>
+<label for="id_new_field">رشته (اختیاری)<select id="id_new_field" name="field_of_study"><option value="">ثبت‌نشده</option>{% for f in field_choices %}<option value="{{ f }}">{{ f }}</option>{% endfor %}</select></label>
+</div></details><button class="primary block" type="submit">ایجاد حساب دانش‌آموز</button></form></section></div></main>
+{% include "webui/_footer.html" %}

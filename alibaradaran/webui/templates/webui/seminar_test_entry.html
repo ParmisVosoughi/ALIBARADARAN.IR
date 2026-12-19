@@ -1,0 +1,25 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_test_head.html" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main">
+<div class="lp-wrap ws-wrap">
+<section class="ws-card" aria-labelledby="ws-title">
+<span class="ws-badge">آزمون سمینار</span>
+<h1 id="ws-title">ورود به آزمون سمینار</h1>
+{% if choices %}<p class="ws-lead">چند سمینار با این مشخصات پیدا شد؛ آزمون موردنظر را انتخاب کنید.</p>
+<ul class="stack">{% for r in choices %}<li><a class="lp-btn lp-btn--soft" href="/seminars/test/{{ r.public_id }}">{{ r.seminar.title }} — {{ r.seminar.test.title }}</a></li>{% endfor %}</ul>
+{% else %}<p class="ws-lead">کد ملی و شمارهٔ موبایلی را که در فرم ثبت‌نام سمینار وارد کرده‌اید بنویسید.</p>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/seminars/test" class="stack ws-form" novalidate>
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="st_nid"><span>کد ملی</span><input id="st_nid" name="national_id" type="text" inputmode="numeric" dir="ltr" required maxlength="14" autocomplete="off" value="{{ values.national_id }}"></label>
+<label for="st_phone"><span>شماره موبایل</span><input id="st_phone" name="phone" type="tel" inputmode="numeric" dir="ltr" required maxlength="14" autocomplete="tel" placeholder="09xxxxxxxxx" value="{{ values.phone }}"></label>
+<button class="primary block ws-submit" type="submit">ورود به آزمون</button>
+</form>
+<p class="helper">هنوز ثبت‌نام نکرده‌اید؟ <a href="/seminar">فهرست سمینارها</a></p>
+{% endif %}
+</section>
+</div>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

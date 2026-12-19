@@ -1,0 +1,8 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>اعلان‌ها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="notifications" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{{ request.user.get_role_display }}</span><h1>اعلان‌ها</h1><p>آخرین اتفاقات مربوط به شما.</p></div></div>
+{% include "webui/_notif_panel.html" with items=notifications full=True %}
+</main>
+{% include "webui/_footer.html" %}

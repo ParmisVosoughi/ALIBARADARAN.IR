@@ -1,0 +1,46 @@
+{% load static jalali_tags seo_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>سمینارهای پیش‌رو | مؤسسه آموزشی برادران – دکتر علی برادران اصفهان</title>
+<meta name="description" content="فهرست سمینارهای پیش‌روی مؤسسه آموزشی برادران (آکادمی برادران)، نمایندگی ماز اصفهان و ثبت‌نام آنلاین در سمینارها.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="author" content="دکتر علی برادران"><meta name="theme-color" content="#111a45">
+<link rel="canonical" href="{{ site_url }}/seminar">
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="مؤسسه آموزشی برادران | آکادمی برادران – نمایندگی ماز اصفهان">
+<meta property="og:title" content="سمینارهای پیش‌رو | مؤسسه آموزشی برادران"><meta property="og:url" content="{{ site_url }}/seminar"><meta property="og:description" content="فهرست سمینارها و همایش‌های پیش‌روی مؤسسه آموزشی برادران اصفهان و ثبت‌نام آنلاین.">
+<meta property="og:image" content="{{ site_url }}{% static 'img/baradaran-academy-og.jpg' %}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="سمینارهای مؤسسه آموزشی برادران اصفهان">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="سمینارهای پیش‌رو | مؤسسه آموزشی برادران"><meta name="twitter:description" content="فهرست سمینارها و همایش‌های پیش‌روی مؤسسه آموزشی برادران اصفهان و ثبت‌نام آنلاین."><meta name="twitter:image" content="{{ site_url }}{% static 'img/baradaran-academy-og.jpg' %}">
+<script type="application/ld+json">{% seminars_jsonld site_url seminars %}</script>
+<link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'landing.css' %}"><link rel="stylesheet" href="{% static 'public_pages.css' %}"><link rel="stylesheet" href="{% static 'landing_theme.css' %}"><link rel="stylesheet" href="{% static 'ws_forms.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main">
+<div class="lp-wrap ws-wrap">
+<section class="ws-card" aria-labelledby="sp-title">
+<span class="ws-badge">همایش‌ها و سمینارها</span>
+<h1 id="sp-title">همایش‌ها و سمینارهای پیش‌روی مؤسسه</h1>
+<p class="ws-lead">سمینار موردنظرت را انتخاب کن و فرم ثبت‌نام را تکمیل کن.</p>
+{% if seminars %}<ul class="lp-sem-grid">
+{% for s in seminars %}<li class="lp-sem-card">
+{% if s.poster %}<div class="lp-sem-poster"><img src="/seminars/{{ s.id }}/poster" alt="پوستر سمینار {{ s.title|default:"سمینار" }} | مؤسسه آموزشی برادران – دکتر علی برادران" loading="lazy" decoding="async"></div>{% endif %}
+<div class="lp-sem-body">
+{% if s.location %}<span class="lp-sem-mode">{{ s.get_mode_display }}</span>{% endif %}
+<h3>{{ s.title|default:"سمینار" }}</h3>
+<p class="lp-sem-desc">{{ s.description|truncatechars:160 }}</p>
+<dl class="lp-sem-meta">
+{% if s.event_date %}<div><dt>تاریخ</dt><dd>{{ s.event_date|to_jalali_day }}</dd></div>{% endif %}
+{% if s.start_time %}<div><dt>ساعت</dt><dd>{{ s.start_time|time:"H:i"|fa_num }}{% if s.end_time %} تا {{ s.end_time|time:"H:i"|fa_num }}{% endif %}</dd></div>{% endif %}
+{% if s.speaker %}<div><dt>سخنران</dt><dd>{{ s.speaker }}</dd></div>{% endif %}
+{% if s.mode == "in_person" and s.location %}<div><dt>محل</dt><dd>{{ s.location }}</dd></div>{% endif %}
+{% if s.grade_names %}<div><dt>پایه‌ها</dt><dd>{{ s.grade_names|join:"، " }}</dd></div>{% endif %}
+{% if s.registration_deadline %}<div><dt>مهلت ثبت‌نام</dt><dd>{{ s.registration_deadline|to_jalali_long }}</dd></div>{% endif %}
+</dl>
+{% if s.kind == "conference" %}{% elif s.is_paid %}<div class="lp-sem-fee"><b>هزینه: {{ s.fee_amount|toman }} تومان</b></div>{% else %}<div class="lp-sem-fee lp-sem-fee--free"><b>رایگان</b></div>{% endif %}
+{% if s.closed_reason %}<p class="helper">{{ s.closed_reason }}</p>{% else %}<a class="lp-btn lp-btn--grad lp-btn--sm lp-sem-reg" href="/seminars/{{ s.id }}/register">{% if s.kind == "conference" %}ثبت‌نام در همایش و دریافت بلیط{% elif s.is_paid %}ثبت‌نام و ارسال فیش واریزی{% else %}ثبت‌نام در سمینار{% endif %}</a>{% endif %}
+</div>
+</li>
+{% endfor %}</ul>
+{% else %}<div class="lp-sem-empty" role="status"><b>سمیناری فعلاً اضافه نشده است</b><span>به‌محض افزوده شدن سمینار جدید، همین‌جا نمایش داده می‌شود.</span></div>{% endif %}
+<p class="helper">در سمینار ثبت‌نام کرده‌اید و آزمون دارید؟ <a href="/seminars/test">ورود به آزمون سمینار</a></p>
+</section>
+</div>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

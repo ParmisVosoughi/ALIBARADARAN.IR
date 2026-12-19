@@ -1,0 +1,14 @@
+/* «همراه» pages — only classes not already in style.css / study_plan.css. */
+.hm-fields { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.hm-filter { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: end; margin-bottom: var(--s-4); }
+.hm-filter label { min-width: 150px; }
+.hm-followups { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.hm-follow { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4); border: 1px solid var(--border); border-radius: var(--r-md, 12px); background: var(--panel-soft, var(--panel)); }
+.hm-follow h3 { margin: 0; font-size: 14px; }
+.hm-follow a { font-weight: 700; }
+.hm-list { margin: var(--s-3) 0 0; padding-inline-start: 1.2em; line-height: 2; }
+.hm-pager { display: flex; align-items: center; justify-content: center; gap: var(--s-3); margin-top: var(--s-4); }
+.hm-tag { font-weight: 800; }
+.hm-tag--good, .hm-level--excellent, .hm-level--good, .hm-tag--held { color: var(--success); background: var(--success-soft); }
+.hm-tag--attention, .hm-level--attention, .hm-tag--scheduled { color: var(--text-y); }
+.hm-tag--weak, .hm-tag--cancelled { color: var(--danger, #b42318); }

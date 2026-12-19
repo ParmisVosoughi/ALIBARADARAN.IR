@@ -1,0 +1,12 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>شروع آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'upload_exam_v2.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="student_quizzes" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="qz-hero"><div><span class="eyebrow qz-eyebrow">{{ exam.course_name|default:"آزمون درسی" }}</span><h1>{{ exam.title }}</h1><p>{{ exam.question_count|fa_num }} سوال · {{ exam.exam_minutes|fa_num }} دقیقه{% if exam.negative_score %} · با نمرهٔ منفی{% endif %}</p></div></section>
+<section class="panel"><p>با زدن «شروع»، تایمر <b>{{ exam.exam_minutes|fa_num }} دقیقه‌ای</b> شروع می‌شود و دیگر متوقف نمی‌شود. سوالات را می‌بینید و پاسخ‌ها را روی پاسخ‌برگ آنلاین انتخاب می‌کنید؛ پاسخ‌ها خودکار ذخیره می‌شوند.</p>
+{% if window == 'open' %}<form method="post" action="/student/exams/{{ a.id }}/start"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button" type="submit">شروع آزمون</button></form>{% elif window == 'upcoming' %}<span class="qz-chip qz-chip--warn">هنوز زمان شروع نرسیده{% if exam.starts_at %} — {{ exam.starts_at|to_jalali_day:"time" }}{% endif %}</span>{% else %}<span class="qz-chip qz-chip--bad">مهلت شرکت تمام شده</span>{% endif %}</section>
+<a class="button ghost" href="/student/quizzes">← بازگشت</a>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

@@ -1,0 +1,19 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>نقشهٔ راه روانشناختی {{ student.user.name }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'psych_roadmap.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="counselor" %}
+<main class="container rm">
+<div class="page-head"><div><h1>نقشهٔ راه</h1><p>{{ student.user.name }}</p></div>
+<div class="actions actions--end rm-noprint"><a class="button" href="/students/{{ student.id }}/exams">آزمون‌ها</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if not road.ready %}
+<section class="rm-none"><div class="empty-icon" aria-hidden="true">○</div><h2>آزمون‌ها را نداده است</h2></section>
+{% else %}
+{% if road.needs_referral %}<section class="rm-alert" role="alert"><h2>نیاز به ارجاع تخصصی</h2><ul>{% for s in road.needs_referral %}<li>{{ s.title }} <span class="rm-pill rm-{{ s.band }}">{{ s.load_text }}</span></li>{% endfor %}</ul></section>{% endif %}
+{% include "webui/_rm_path.html" with mode="staff" %}
+{% if road.insights %}<details class="panel rm-sec rm-more"><summary>پیوندهای بین عوامل</summary>{% for i in road.insights %}<article class="rm-insight rm-i-{{ i.tone }}"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></article>{% endfor %}</details>{% endif %}
+{% endif %}
+{% if road.info_only or road.unmapped %}<details class="panel rm-sec rm-more"><summary>اطلاعات تکمیلی</summary>
+<ul class="rm-info">{% for t in road.info_only %}<li><b>{{ t.title }}</b> — {{ t.percent }}٪</li>{% endfor %}{% for t in road.unmapped %}<li><b>{{ t.title }}</b> — {{ t.reason }}</li>{% endfor %}</ul></details>{% endif %}
+{% if can_release %}<section class="rm-release rm-noprint"><form method="post" action="/students/{{ student.id }}/roadmap/release" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">{% if released %}<input type="hidden" name="release" value="0"><span class="badge completed">برای دانش‌آموز نمایش داده می‌شود</span><button class="button" type="submit">پنهان‌کردن</button>{% else %}<input type="hidden" name="release" value="1"><span class="badge assigned">برای دانش‌آموز پنهان است</span><button class="primary" type="submit" {% if not road.ready %}disabled{% endif %}>نمایش برای دانش‌آموز</button>{% endif %}</form></section>{% endif %}
+</main>
+{% include "webui/_footer.html" %}

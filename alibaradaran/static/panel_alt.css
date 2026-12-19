@@ -1,0 +1,2 @@
+/* پنل ویژه مشاور — ظاهر اختصاصی روی همان قابلیت‌های مشاور (جایگاه استایل‌های این پنل) */
+.panel-alt-badge{display:inline-block;margin:0 0 var(--s-3,12px);padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;background:var(--surface-2,rgba(127,127,127,.14));border:1px solid var(--border-strong)}

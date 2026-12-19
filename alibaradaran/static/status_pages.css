@@ -1,0 +1,16 @@
+:root{color-scheme:light dark;--bg:#f3f6fc;--card:#fff;--tx:#1b2438;--mu:#5b6783;--pr:#2563eb;--bd:#dbe3f3;--wa:#d97706;--er:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1424;--card:#151e33;--tx:#eaf0ff;--mu:#9fb0d3;--bd:#27345a}}
+*{box-sizing:border-box}html,body{margin:0}
+.stp-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--tx);font-family:"Vazirmatn","B Nazanin",Tahoma,system-ui,sans-serif;line-height:1.9}
+.stp-card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 12px 40px rgba(20,40,90,.12)}
+.stp-icon{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(217,119,6,.12);color:var(--wa)}
+.stp-icon--offline{background:rgba(220,38,38,.1);color:var(--er)}.stp-icon--lock{background:rgba(37,99,235,.1);color:var(--pr)}
+.stp-icon svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stp-code{display:inline-block;padding:0 12px;border-radius:99px;background:var(--bg);color:var(--mu);font-size:.85rem;margin-bottom:4px}
+.stp-card h1{margin:4px 0 6px;font-size:1.35rem}.stp-msg{margin:0 0 12px;color:var(--mu)}
+.stp-tips{text-align:right;margin:14px 0;padding:14px 32px 14px 16px;background:var(--bg);border-radius:12px;color:var(--tx);font-size:.95rem}
+.stp-tips li{margin:4px 0}.stp-status{min-height:1.6em;margin:6px 0;color:var(--pr);font-weight:700;font-size:.92rem}
+.stp-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.stp-btn{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.stp-btn--primary{background:var(--pr);border-color:var(--pr);color:#fff}.stp-btn:disabled{opacity:.6;cursor:progress}
+.stp-foot{margin:18px 0 0;font-size:.82rem;color:var(--mu)}.stp-foot a{color:var(--pr)}

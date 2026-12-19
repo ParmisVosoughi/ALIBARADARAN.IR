@@ -1,0 +1,97 @@
+/* اعلان‌ها — پنل خانه (دسکتاپ) و زنگولهٔ نوار بالا (موبایل).
+   فایل جدا تا style.css (فریز) دست‌نخورده بماند؛ فقط از توکن‌های موجود استفاده می‌کند. */
+
+/* ---- زنگوله: فقط موبایل/تبلت ---- */
+.notif-bell {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; border-radius: 14px; margin-inline-start: auto;
+  background: var(--primary-soft); color: var(--primary-dark);
+  transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
+  -webkit-tap-highlight-color: transparent; border: 0; padding: 0; cursor: pointer; font: inherit;
+}
+.notif-bell:hover, .notif-bell.is-active { background: color-mix(in srgb, var(--primary) 22%, var(--panel)); }
+.notif-bell:active { transform: scale(.94); }
+.notif-bell svg { width: 23px; height: 23px; }
+.notif-badge {
+  position: absolute; top: -5px; inset-inline-start: -5px;
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--danger); color: #fff; font-size: 11px; font-weight: 800; line-height: 1;
+  box-shadow: 0 0 0 2px var(--panel);
+}
+@media (min-width: 900px) { .notif-bell { display: none; } }
+
+/* ---- پنل اعلان‌ها ---- */
+.notif-panel { padding: var(--s-5); }
+.notif-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
+.notif-head h2 { margin: 0; font-size: 18px; }
+.notif-all { font-size: 13px; font-weight: 700; color: var(--text-y); }
+.notif-all:hover { color: var(--text-y); }
+.notif-list { list-style: none; margin: 0; padding: 0; }
+.notif-list > li + li { border-top: 1px solid var(--border); }
+.notif-row {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-4) var(--s-2); border-radius: var(--r-sm); color: inherit; text-decoration: none;
+  transition: background var(--fast) var(--ease);
+}
+a.notif-row:hover { background: var(--panel-soft); }
+.notif-ico {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: #fff;
+  box-shadow: 0 6px 16px rgba(64, 56, 196, .22);
+}
+.notif-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.notif-ico.tone-violet { background: var(--grad-main); }
+.notif-ico.tone-blue { background: var(--grad-blue); }
+.notif-ico.tone-green { background: var(--grad-mint); }
+.notif-ico.tone-orange { background: var(--grad-sun); }
+.notif-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.notif-text b { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.7; }
+.notif-text small { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.notif-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--primary); margin-inline-end: 6px; vertical-align: middle;
+}
+.notif-time { flex: none; display: grid; gap: 2px; text-align: start; font-size: 12px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.notif-time small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.notif-empty { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-5) var(--s-2); color: var(--muted); }
+.notif-empty p { margin: 0; font-size: 14px; }
+
+/* دسکتاپ: پنل کنار محتوای خانه؛ موبایل: پنل پنهان و زنگوله جایگزین است
+   (صفحهٔ کامل «/notifications» همیشه دیده می‌شود) */
+.notif-panel:not(.notif-panel--page) { display: none; }
+@media (min-width: 900px) { .notif-panel:not(.notif-panel--page) { display: block; } }
+.notif-panel--page { max-width: 760px; }
+@media (max-width: 520px) { .notif-time small { display: none; } .notif-row { padding-inline: 0; } }
+
+.home-split { display: block; }
+@media (min-width: 900px) {
+  .home-main .cards-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+/* عکس پروفایل داخل آواتار منوی کناری */
+.drawer-avatar { overflow: hidden; }
+.drawer-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+
+/* ---- پاپ‌آپ اعلان‌ها (وسط صفحه، همهٔ نقش‌ها و همهٔ اندازه‌ها) ---- */
+@media (min-width: 900px) { .notif-bell { display: inline-flex; } }
+dialog.notif-drawer {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+  width: min(480px, 92vw); max-width: 92vw; height: fit-content; max-height: min(82dvh, 720px);
+  background: var(--panel); color: var(--text); overflow-y: auto;
+  border-radius: 24px; box-shadow: 0 24px 60px rgba(29, 33, 69, .38);
+}
+dialog.notif-drawer[open] { animation: notif-pop .2s ease-out; }
+dialog.notif-drawer::backdrop { background: rgba(29, 33, 69, .5); backdrop-filter: blur(2px); }
+@keyframes notif-pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { dialog.notif-drawer[open] { animation: none; } }
+body:has(dialog.notif-drawer[open]) { overflow: hidden; }
+dialog.notif-drawer .notif-panel { display: block; margin: 0; padding: 22px 18px 24px; background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.notif-x {
+  position: absolute; inset-block-start: 16px; inset-inline-end: 16px; z-index: 2;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary-dark); font: inherit; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.notif-x:hover, .notif-x:focus-visible { background: var(--primary); color:var(--on-primary); }
+dialog.notif-drawer .notif-head { padding-inline-end: 52px; }
+.notif-note { margin: 0 0 var(--s-2); font-size: 12px; color: var(--muted); }

@@ -1,0 +1,80 @@
+/* لندینگ پرو: تایپوگرافی متحرک، صحنهٔ عکس برش‌خورده، نوار متحرک. جدا از landing.css. */
+.lp{--pro-a:#efb300;--pro-b:#ffbf00;--pro-c:#24387b}
+/* ---------- عنوان ---------- */
+.lp .lp-hero h1{font-weight:900;font-size:clamp(34px,5.4vw,64px);line-height:1.3;letter-spacing:-.02em;margin-bottom:var(--s-3)}
+.lp-w{display:inline-block}
+.lp-grad.lp-w{display:inline-block}
+.lp-rot{display:flex;align-items:center;gap:.4em;margin:0 0 var(--s-5);font-size:clamp(18px,2.3vw,26px);font-weight:700;color:var(--l-ink2);min-height:1.9em}
+.lp-rot-w{display:inline-block;min-height:1.5em;line-height:1.5;font-weight:900;background:linear-gradient(90deg,var(--pro-a),var(--pro-b),var(--pro-c));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.lp-caret{width:3px;height:1.2em;border-radius:2px;background:var(--pro-b);animation:lpBlink 1s steps(1) infinite}
+@keyframes lpBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+ .lp-w{opacity:0;transform:translateY(.55em) rotateX(-50deg);filter:blur(10px);transform-origin:50% 100%;animation:lpWord .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:.2s}
+ .lp-d1{animation-delay:.55s!important}
+ .lp .lp-hero h1 .lp-grad.lp-w{animation:lp-shine 7s linear infinite,lpWord .9s cubic-bezier(.2,.8,.2,1) .55s forwards}
+ @keyframes lpWord{to{opacity:1;transform:none;filter:none}}
+}
+/* ---------- صحنهٔ عکس ---------- */
+.lp .lp-hero-pic{perspective:none}
+.lp .lp-stage{position:relative;width:min(400px,100%);aspect-ratio:900/1298;margin:0;display:block;animation:none}
+.lp-glow{position:absolute;left:50%;top:46%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,191,0,.3),rgba(239,179,0,.25) 45%,transparent 70%);filter:blur(36px);z-index:0}
+.lp-ring{position:absolute;left:50%;top:46%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1;padding:3px;
+ background:conic-gradient(from 0deg,var(--pro-a),transparent 25%,var(--pro-c) 50%,transparent 75%,var(--pro-a));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lp-ring--2{width:104%;opacity:.45;padding:2px;background:conic-gradient(from 180deg,var(--pro-b),transparent 30%,var(--pro-a) 60%,transparent 85%,var(--pro-b))}
+.lp-dots{position:absolute;inset:6% 4% 14%;z-index:0;border-radius:50%;background-image:radial-gradient(currentColor 1.4px,transparent 1.6px);background-size:18px 18px;color:rgba(140,96,0,.3);-webkit-mask:radial-gradient(circle,#000 38%,transparent 72%);mask:radial-gradient(circle,#000 38%,transparent 72%)}
+.lp-cut{position:relative;z-index:3;display:block;width:100%;height:auto;filter:drop-shadow(0 28px 34px rgba(10,8,40,.55));transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px),0);transition:transform .25s ease-out}
+.lp-fchip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 13px;border-radius:999px;font-size:13.5px;font-weight:800;color:var(--l-ink);background:color-mix(in srgb,var(--l-card) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--l-line);box-shadow:0 14px 30px -12px rgba(30,20,100,.55);white-space:nowrap;transform:translate3d(calc(var(--mx,0)*16px),calc(var(--my,0)*10px),0);transition:transform .25s ease-out}
+.lp-fchip svg{width:18px;height:18px;fill:none;stroke:var(--pro-b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-fc1{top:18%;inset-inline-start:-4%}.lp-fc2{top:46%;inset-inline-end:-6%}.lp-fc3{top:70%;inset-inline-start:-2%}
+.lp .lp-stage .lp-founder-cap{position:absolute;z-index:5;left:50%;bottom:0;transform:translateX(-50%);padding:10px 26px;white-space:nowrap}
+.lp .lp-stage .lp-founder-cap b{font-size:20px}
+body.lp:has(.theme-toggle-input:checked) .lp-stage .lp-founder-cap{background:rgba(23,26,56,.78);border-color:#2a2f63}
+@media (prefers-reduced-motion:no-preference){
+ .lp-ring{animation:lpSpin 14s linear infinite}.lp-ring--2{animation:lpSpinR 22s linear infinite}
+ @keyframes lpSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes lpSpinR{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+ .lp-glow{animation:lpPulse 5s ease-in-out infinite}@keyframes lpPulse{50%{opacity:.7;transform:translate(-50%,-50%) scale(1.08)}}
+ .lp-stage .lp-cut{animation:lpFloat 7s ease-in-out infinite}@keyframes lpFloat{50%{translate:0 -10px}}
+ .lp-fchip{animation:lpChip 6s ease-in-out infinite}.lp-fc2{animation-delay:-2s}.lp-fc3{animation-delay:-4s}
+ @keyframes lpChip{50%{translate:0 -9px}}
+ .lp-stage .lp-cut,.lp-stage .lp-fchip{opacity:0;animation-fill-mode:both}
+ .lp-stage .lp-cut{animation:lpIn 1s cubic-bezier(.2,.8,.2,1) .35s both,lpFloat 7s ease-in-out 1.4s infinite;will-change:transform,translate}
+ .lp-stage .lp-fchip{animation:lpIn .8s cubic-bezier(.2,.8,.2,1) 1s both,lpChip 6s ease-in-out 1.8s infinite;will-change:transform,translate}
+ @keyframes lpIn{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+}
+@media (max-width:900px){.lp .lp-stage{width:min(250px,66vw);margin-inline:auto}.lp-fc1{inset-inline-start:-2%}.lp-fc2{inset-inline-end:-2%}.lp-fc3{inset-inline-start:0}.lp-fchip{font-size:12px;padding:7px 12px}.lp-rot{justify-content:flex-start}}
+/* ---------- نوار متحرک ---------- */
+.lp-ticker{overflow:hidden;direction:ltr;padding:18px 0;border-block:1px solid var(--l-line);background:linear-gradient(90deg,rgba(239,179,0,.1),rgba(36,56,123,.1));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lp-ticker-track{display:flex;width:max-content;animation:lpTick 38s linear infinite}
+.lp-ticker-track>div{display:flex;align-items:center;gap:28px;padding-inline-end:28px;direction:rtl}
+.lp-ticker span{font-size:clamp(22px,3.2vw,38px);font-weight:900;white-space:nowrap;color:transparent;-webkit-text-stroke:1.4px var(--l-a,#efb300);letter-spacing:-.01em}
+.lp-ticker span:nth-of-type(3n){color:var(--l-ink);-webkit-text-stroke:0}
+.lp-ticker i{font-style:normal;color:var(--pro-c);font-size:20px}
+@keyframes lpTick{to{transform:translateX(-50%)}}
+.lp-ticker:hover .lp-ticker-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lp-ticker-track{animation:none}}
+/* ---------- تیتر بخش‌ها ---------- */
+.lp .lp-sec-head h2,.lp .lp-team-head h2{font-weight:900;font-size:clamp(26px,3.6vw,42px);position:relative;display:inline-block;padding-bottom:12px}
+.lp .lp-sec-head h2::after,.lp .lp-team-head h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:5px;width:0;border-radius:4px;background:linear-gradient(90deg,var(--pro-a),var(--pro-c));transition:width .9s cubic-bezier(.2,.8,.2,1) .2s}
+.lp .is-vis h2::after,.lp .is-vis.lp-sec-head h2::after,.lp .lp-sec-head.is-vis h2::after{width:72px}
+.lp-journey .lp-sec-head h2::after{inset-inline-start:calc(50% - 36px)}
+/* ---------- کارت‌ها: نورافکن + ورود پلکانی ---------- */
+.lp-svc li,.lp-honor li,.lp-steps li{position:relative;overflow:hidden}
+.lp-svc li::before,.lp-steps li::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--tc,#efb300) 32%,transparent),transparent 70%)}
+.lp-svc li:hover::before,.lp-steps li:hover::before{opacity:1}
+.lp-svc li:hover{transform:translateY(-6px) scale(1.03)}
+.lp-svc .lp-ico{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.lp-svc li:hover .lp-ico{transform:rotate(-8deg) scale(1.15)}
+.lp-js .lp-pre{opacity:0;transform:translateY(26px) scale(.96)}
+.lp-js .lp-pre.lp-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+/* ---------- بند پایانی ---------- */
+.lp-cta-band{background-size:200% 200%!important;animation:lpBg 9s ease-in-out infinite alternate}
+@keyframes lpBg{to{background-position:100% 50%}}
+.lp-cta-in h2{font-weight:900;font-size:clamp(26px,3.8vw,44px)}
+@media (prefers-reduced-motion:reduce){.lp-cta-band{animation:none}.lp-pre{opacity:1!important;transform:none!important}}
+
+@media (max-width:900px){.lp-fchip{font-size:11px;padding:6px 10px;gap:5px}.lp-fchip svg{width:14px;height:14px}.lp .lp-stage .lp-founder-cap{padding:7px 16px}.lp .lp-stage .lp-founder-cap b{font-size:15px}.lp .lp-stage .lp-founder-cap span{font-size:11px}}
+.lp-sem-sec{padding-block:clamp(28px,5vw,56px)}
+.lp-sem-list{display:grid;gap:14px;max-width:860px}
+.lp-sem-list .lp-announce{margin:0}
+
+/* موبایل: چیپ «مشاور انحصاری» روی صورت نیفتد؛ پایین‌تر و بیرون‌تر از چهره */
+@media (max-width:900px){.lp .lp-stage .lp-fc1{top:40%;inset-inline-start:-16%}}

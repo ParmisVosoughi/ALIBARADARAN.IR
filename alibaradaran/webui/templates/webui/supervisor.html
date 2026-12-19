@@ -1,0 +1,37 @@
+{% load static %}{% load jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>داشبورد مشاور ناظر | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'student_cards.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="supervisor" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">نظارت سازمانی</span><h1>داشبورد مشاور ناظر</h1><p>دید سلسله‌مراتبی روی مشاوران و پرونده دانش‌آموزان زیرمجموعه</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>نتایج آزمون‌ها</h2><p class="muted">برای هر آزمون، فایل اکسل یا PDF نتایج دانش‌آموزانِ مشاوران زیرمجموعه شما را دانلود کنید.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>آزمون</th><th>نسخه</th><th>تعداد شرکت‌کننده</th><th></th></tr></thead><tbody>
+{% for item in exam_versions_overview %}<tr>
+<td data-label="آزمون"><b>{{ item.version.test.title }}</b></td>
+<td data-label="نسخه"><span class="meta">{{ item.version.version }}</span></td>
+<td data-label="تعداد شرکت‌کننده"><span class="tag">{{ item.participant_count }}</span></td>
+<td><div class="actions"><a class="button sm" href="/supervisor/exams/{{ item.version.id }}/export.xlsx">دانلود اکسل</a><a class="button sm" href="/supervisor/exams/{{ item.version.id }}/export.pdf">دانلود PDF</a></div></td>
+</tr>{% empty %}<tr><td colspan="4"><div class="empty-state"><h2>هنوز آزمونی برای دانش‌آموزان مشاوران زیرمجموعه شما ثبت نشده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel" id="sup-plans"><div class="panel-head"><div><h2>برنامهٔ مطالعاتی و نمودار دانش‌آموزان</h2><p class="muted">پیشرفت برنامهٔ هر دانش‌آموز؛ با «مشاهده برنامه و نمودارها» نمودارهای هفتگی و برنامهٔ مشاور را می‌بینید و ایرادات هر ردیف را همراه با راهکار ثبت می‌کنید.</p></div>{% if feedback_pending_total %}<span class="source-chip">{{ feedback_pending_total }} ایراد در انتظار تأیید مشاور</span>{% endif %}</div>
+{% include "webui/_day_nav.html" %}
+{% for group in plan_groups %}<h3 class="sc2-group">مشاور: {{ group.counselor.name }} <span class="meta">{{ group.rows|length }} دانش‌آموز</span></h3>
+<div class="sc2-grid sc2-grid--wide">{% for row in group.rows %}{% include "webui/_student_card.html" with readonly=True %}{% empty %}<p class="muted">دانش‌آموزی ثبت نشده است.</p>{% endfor %}</div>
+{% empty %}<div class="empty-state"><h2>هنوز مشاوری ثبت نشده است</h2></div>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><div><h2>ایرادات و راهکارهای ثبت‌شده و تأیید مشاوران</h2><p class="muted">هر ایراد با تاریخ ثبت؛ وقتی مشاور آن را تأیید کند، تاریخ تأیید همین‌جا نمایش داده می‌شود.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>برنامه</th><th>ایراد</th><th>راهکار</th><th>تاریخ ثبت</th><th>وضعیت</th><th></th></tr></thead><tbody>
+{% for fb in feedback_events %}<tr><td data-label="دانش‌آموز"><b>{{ fb.item.student.user.name }}</b></td><td data-label="برنامه">{{ fb.item.subject }} <span class="meta">· {{ fb.item.plan_date|to_jalali }}</span></td><td data-label="ایراد">{{ fb.text|truncatechars:80 }}</td><td data-label="راهکار">{% if fb.solution %}{{ fb.solution|truncatechars:80 }}{% else %}<span class="muted">—</span>{% endif %}</td><td data-label="تاریخ ثبت"><span class="meta">{{ fb.created_at|to_jalali:"time" }}</span></td><td data-label="وضعیت">{% if fb.is_acknowledged %}<span class="badge completed">تأیید مشاور</span> <span class="meta">{{ fb.acknowledged_by.name|default:"مشاور" }} · {{ fb.acknowledged_at|to_jalali:"time" }}</span>{% else %}<span class="badge assigned">در انتظار تأیید مشاور</span>{% endif %}</td><td><a class="button sm" href="/students/{{ fb.item.student_id }}/plan/{{ fb.item_id }}">مشاهده</a></td></tr>
+{% empty %}<tr><td colspan="7"><div class="empty-state"><h2>هنوز ایرادی ثبت نشده است</h2><p>در پروندهٔ هر دانش‌آموز، زیر هر ردیف برنامه می‌توانید ایرادات را بنویسید.</p></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="two-col supervisor-layout">
+<section class="panel"><div class="panel-head"><div><h2>مشاوران زیرمجموعه</h2><p class="muted">برای دیدن دانش‌آموزان هر مشاور، بخش موردنظر را باز کنید.</p></div></div>
+{% for counselor, students in counselor_cards %}<details class="counselor-block" open><summary>{{ counselor.name }} <span>{{ students|length }} دانش‌آموز</span></summary><div class="sc2-grid">{% for row in students %}{% include "webui/_student_card.html" with readonly=True %}{% empty %}<span class="muted">دانش‌آموزی ثبت نشده است.</span>{% endfor %}</div></details>{% empty %}<div class="empty-state"><div class="empty-icon">+</div><h2>هنوز مشاوری ثبت نشده است</h2><p>با فرم روبه‌رو اولین مشاور را ایجاد کنید.</p></div>{% endfor %}</section>
+<section class="panel"><div class="panel-head"><div><h2>ایجاد مشاور</h2><p class="muted">حساب مشاور جدید زیرمجموعه شما ساخته می‌شود.</p></div></div>
+<form method="post" action="/supervisor/counselors/create" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="id_c_name">نام و نام خانوادگی <span class="required" aria-hidden="true">*</span><input id="id_c_name" name="name" required></label>
+<label for="id_c_email">ایمیل ورود <span class="required" aria-hidden="true">*</span><input id="id_c_email" name="email" type="email" required inputmode="email"></label>
+<label for="id_c_password">رمز عبور اولیه <span class="required" aria-hidden="true">*</span><input id="id_c_password" name="password" type="password" minlength="8" required><span class="helper">حداقل ۸ کاراکتر.</span></label>
+<button class="primary block" type="submit">ایجاد مشاور</button></form></section></div>
+<section class="panel"><div class="panel-head"><div><h2>آخرین رخدادهای ممیزی</h2><p class="muted">ثبت غیرقابل‌تغییر فعالیت‌های حساس سامانه.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th><th>موجودیت</th></tr></thead><tbody>{% for event in events %}<tr><td data-label="زمان"><span class="meta">{{ event.created_at|to_jalali:"time" }}</span></td><td data-label="کاربر">{{ event.actor.name|default:"سیستم" }}</td><td data-label="عملیات"><span class="tag">{{ event.action }}</span></td><td data-label="موجودیت"><span class="meta">{{ event.entity_type }}</span></td></tr>{% empty %}<tr><td colspan="4"><div class="empty-state"><h2>رخدادی ثبت نشده است</h2></div></td></tr>{% endfor %}</tbody></table></div></section></main>
+{% include "webui/_footer.html" %}

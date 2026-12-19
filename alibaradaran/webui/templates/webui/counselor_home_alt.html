@@ -1,0 +1,57 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>خانه (پنل ویژه) | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'counselor_dash.css' %}"><link rel="stylesheet" href="{% static 'student_cards.css' %}"><link rel="stylesheet" href="{% static 'panel_alt.css' %}"><script src="{% static 'js/counselor_sheet.js' %}" defer></script><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="cd-body panel-alt">{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="counselor_home" hide_bell=True %}
+<main class="cd">
+<div class="panel-alt-badge" role="note">پنل ویژه مشاور</div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="cd-grid">
+
+<!-- ░░ ستون راست: دانش‌آموزان ░░ -->
+<section class="cd-students" aria-labelledby="cd-st-title">
+<header class="cd-sec-head"><h2 id="cd-st-title">دانش‌آموزان من</h2><span class="cd-count">{{ students|length|fa_num }} نفر</span></header>
+{% include "webui/_day_nav.html" %}
+<div class="sc2-grid">
+{% for row in rows %}{% include "webui/_student_card.html" with next_page="home" %}{% empty %}
+<div class="cd-empty"><div class="cd-empty-ico">+</div><h3>هنوز دانش‌آموزی ثبت نشده است</h3><p>از «دانش‌آموزان من» اولین پرونده را بسازید.</p><a class="button primary" href="/counselor">ایجاد دانش‌آموز</a></div>
+{% endfor %}
+</div>
+</section>
+
+<!-- ░░ ستون چپ: داشبورد ░░ -->
+<section class="cd-dash" aria-labelledby="cd-dash-title">
+<header class="cd-sec-head"><h1 id="cd-dash-title">داشبورد</h1><button class="cd-bell" type="button" data-notif-open aria-haspopup="dialog" aria-label="اعلان‌ها{% if notif_unread %} ({{ notif_unread }} خوانده‌نشده){% endif %}" title="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>{% if notif_unread %}<span class="notif-badge">{% if notif_unread > 9 %}۹+{% else %}{{ notif_unread|fa_num }}{% endif %}</span>{% endif %}</button></header>
+
+{% if ready_versions %}<details class="cd-hero"><summary><span class="cd-hero-t">اختصاص آزمون به همه دانش‌آموزان</span><span class="cd-hero-s">برای انتخاب آزمون آماده و اختصاص یکجا کلیک کنید</span></summary>
+<form method="post" action="/assessments/bulk-assign" class="cd-hero-form" data-confirm-submit="این آزمون برای تمامی دانش‌آموزان زیرمجموعه شما اختصاص داده شود؟"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="scope" value="mine"><select name="assessment_id" required aria-label="انتخاب آزمون آماده"><option value="">انتخاب آزمون آماده</option>{% for version in ready_versions %}<option value="{{ version.id }}">{{ version.test.title }}</option>{% endfor %}</select><button class="cd-btn" type="submit">اختصاص به همه</button></form></details>
+{% else %}<a class="cd-hero cd-hero--link" href="/counselor"><span class="cd-hero-t">دانش‌آموزان من</span><span class="cd-hero-s">برای مدیریت پرونده‌ها و ساخت حساب جدید کلیک کنید</span></a>{% endif %}
+
+{% if pending_feedbacks %}<section class="cd-glass cd-alert" aria-labelledby="cd-fb-title"><header class="cd-glass-head"><h3 id="cd-fb-title">ایرادات مشاور ناظر</h3><span class="cd-pill">{{ pending_feedbacks|length|fa_num }} مورد</span></header>
+<ul class="cd-fb-list">{% for fb in pending_feedbacks %}<li><div><b>{{ fb.item.student.user.name }}</b><span class="cd-meta">{{ fb.item.subject }} · {{ fb.item.plan_date|to_jalali }}</span><p>{{ fb.text|truncatechars:90 }}</p></div><a class="cd-btn cd-btn--sm" href="/students/{{ fb.item.student_id }}/plan/{{ fb.item_id }}">مشاهده و تأیید</a></li>{% endfor %}</ul></section>{% endif %}
+
+<div class="cd-tiles-row">
+{% if stats %}<section class="cd-glass cd-tubes" aria-label="خلاصهٔ پیشرفت">
+<div class="cd-tubes-row">
+<div class="cd-tube-col"><span class="cd-tube cd-tube--a {{ stats.today_pct|pct5 }}"><i></i></span><small>امروز</small><b>{{ stats.today_pct|fa_num }}٪</b></div>
+<div class="cd-tube-col"><span class="cd-tube cd-tube--b {{ stats.week_pct|pct5 }}"><i></i></span><small>این هفته</small><b>{{ stats.week_pct|fa_num }}٪</b></div>
+<div class="cd-tube-col"><span class="cd-tube cd-tube--c {{ stats.overall_pct|pct5 }}"><i></i></span><small>کل برنامه</small><b>{{ stats.overall_pct|fa_num }}٪</b></div>
+</div>
+<div class="cd-tubes-foot"><span class="cd-big">{{ stats.active_today|fa_num }}<small> از {{ students|length|fa_num }}</small></span><span class="cd-lbl">دانش‌آموز فعال امروز</span></div></section>
+<section class="cd-glass cd-top" aria-labelledby="cd-top-t"><header class="cd-glass-head"><h3 id="cd-top-t">فعال‌ترین‌های امروز</h3><small>مطالعهٔ ثبت‌شده</small></header>
+<ul class="cd-top-list">{% for r in top_today %}<li><a href="/students/{{ r.student.id }}"><span class="cd-avatar cd-avatar--sm" aria-hidden="true">{{ r.student.user.name|slice:":1" }}</span><b>{{ r.student.user.name }}</b><span class="cd-chip cd-chip--time">{{ r.progress.today.done_label }}</span></a></li>{% empty %}<li class="cd-top-empty">امروز هنوز مطالعه‌ای ثبت نشده است.</li>{% endfor %}</ul></section>{% endif %}
+</div>
+
+<header class="cd-sec-head cd-sec-head--tools"><h2>ابزارها</h2></header>
+<nav class="cd-tools" aria-label="ابزارها">
+<a class="cd-tool cd-tool--1" href="/counselor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>دانش‌آموزان من</span></a>
+<a class="cd-tool cd-tool--2" href="/counselor/quizzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 17h7"/></svg><span>آزمون‌های درسی</span></a>
+{% if not plan_off %}<a class="cd-tool cd-tool--3" href="/counselor/sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>جلسات</span></a>
+<a class="cd-tool cd-tool--4" href="/counselor/analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>عملکرد و تحلیل</span></a>{% endif %}
+{% if assessment_access %}<a class="cd-tool cd-tool--6" href="/assessment-library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>ساخت آزمون روان‌شناختی</span></a>{% endif %}
+{% if seminar_access %}<a class="cd-tool cd-tool--5" href="/seminars/results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>نتایج سمینارها</span></a>{% endif %}
+<a class="cd-tool cd-tool--6" href="/courses/manage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>مدیریت دوره‌ها</span></a>
+</nav>
+</section>
+</div>
+</main>
+
+{% include "webui/_footer.html" %}

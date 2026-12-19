@@ -1,0 +1,20 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>آپلود آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'upload_exam_v2.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="quiz_counselor" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="qz-hero"><div><span class="eyebrow qz-eyebrow">پنل مشاور · مرحلهٔ ۱ از ۳</span><h1>آپلود آزمون</h1><p>برای هر درس، عکس یا PDF سوال‌ها (و در صورت داشتن، پاسخ‌نامه) را جدا آپلود کنید. برای هر کدام می‌توانید چند فایل بدهید و با «افزودن درس» درس‌های بیشتری اضافه کنید.</p></div></section>
+{% if errors %}<div class="qz-note qz-note--gap" role="alert"><ul class="ue-errs">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<section class="panel"><form method="post" enctype="multipart/form-data" class="ue-form" id="ue-upload-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="hidden" name="mode" value="sheet">
+<div class="ue-count"><label>تعداد گزینه‌های هر سوال<select name="choices"><option value="3"{% if form.choices == 3 %} selected{% endif %}>۳ گزینه‌ای</option><option value="4"{% if form.choices == 4 %} selected{% endif %}>۴ گزینه‌ای</option><option value="5"{% if form.choices == 5 %} selected{% endif %}>۵ گزینه‌ای</option></select></label><span class="badge completed" id="ue-total"></span></div>
+<div id="ue-blocks" class="ue-blocks">{% for b in blocks %}<div class="ue-block"><div class="ue-block-head"><b class="ue-block-title">درس {{ forloop.counter|fa_num }}</b><button type="button" class="button sm danger ue-block-del" aria-label="حذف این درس">حذف درس</button></div>
+<div class="ue-count"><label>نام درس <span class="muted">(برای آزمون چنددرسی لازم است)</span><input type="text" name="sec_name" maxlength="80" value="{{ b.name }}" placeholder="مثلاً ریاضی"></label><label>تعداد سوال‌های این درس<input type="number" name="sec_count" inputmode="numeric" min="1" max="200" value="{{ b.count }}" placeholder="مثلاً ۱۰"></label></div>
+<label class="ue-drop"><b>فایل سوال‌های این درس</b><span class="muted">عکس (JPG، PNG، WEBP) یا PDF — هر تعداد فایل. حداکثر ۱۵ مگابایت برای هر فایل.</span><input type="file" name="questions_{{ forloop.counter0 }}" data-kind="questions" accept="application/pdf,image/jpeg,image/png,image/webp" multiple></label>
+<label class="ue-drop ue-drop--ans"><b>پاسخ‌نامهٔ این درس <span class="muted">(اختیاری)</span></b><span class="muted">اگر پاسخ تشریحی یا پاسخ‌نامه دارید اینجا بدهید؛ بعد از پایان آزمون و اگر نمایش پاسخ‌ها فعال باشد، دانش‌آموز همین درس را می‌بیند. چند فایل هم می‌شود.</span><input type="file" name="answers_{{ forloop.counter0 }}" data-kind="answers" accept="application/pdf,image/jpeg,image/png,image/webp" multiple></label>
+</div>{% endfor %}</div>
+<div class="ue-actions"><button class="button ghost" type="button" id="ue-block-add">+ افزودن درس</button></div>
+<div class="ue-actions"><button class="button" type="submit" id="ue-submit">ادامه ←</button><a class="button ghost" href="/counselor/quizzes">انصراف</a></div></form></section>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/upload_exam_upload.js' %}" defer></script></body></html>

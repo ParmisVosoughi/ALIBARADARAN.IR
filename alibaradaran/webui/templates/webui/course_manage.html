@@ -1,0 +1,17 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مدیریت دوره‌ها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">{% if is_admin %}مدیریت دوره‌ها{% else %}فضای کاری{% endif %}</span><h1>دوره‌های آموزشی</h1><p>دوره بسازید، ویدیو و آزمون اضافه کنید و پیشرفت دانش‌آموزان را ببینید.</p></div><div class="actions actions--end"><a class="button primary" href="/courses/manage/new">افزودن دوره</a></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>دوره</th><th>جلسه‌ها</th><th>دانش‌آموزان فعال</th><th>وضعیت</th><th>اقدام</th></tr></thead><tbody>
+{% for c in courses %}<tr><td data-label="دوره"><b>{{ c.title }}</b>{% if is_admin %}<br><span class="meta">{{ c.created_by.name|default:c.created_by.email }}</span>{% endif %}</td><td data-label="جلسه‌ها">{{ c.n_videos|fa_num }}</td><td data-label="دانش‌آموزان فعال">{{ c.n_students|fa_num }}</td><td data-label="وضعیت"><span class="badge {% if c.is_published %}published{% else %}draft{% endif %}">{% if c.is_published %}منتشرشده{% else %}پیش‌نویس{% endif %}</span></td>
+<td data-label="اقدام"><a class="button sm" href="/courses/manage/{{ c.id }}/edit">ویرایش و جلسه‌ها</a> <a class="button sm" href="/courses/manage/{{ c.id }}/stats">پیشرفت</a>
+<form method="post" action="/courses/manage/{{ c.id }}/toggle" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button type="submit" class="button sm">{% if c.is_published %}لغو انتشار{% else %}انتشار{% endif %}</button></form>
+<form method="post" action="/courses/manage/{{ c.id }}/delete" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button type="submit" class="button sm danger" data-confirm="این دوره و همهٔ ویدیوها و پیشرفت‌ها حذف شود؟">حذف</button></form></td></tr>
+{% empty %}<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">+</div><h2>هنوز دوره‌ای ثبت نشده است</h2><p>با «افزودن دوره» شروع کنید.</p></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+<script src="{% static 'js/course_manage.js' %}" defer></script>
+{% include "webui/_footer.html" %}

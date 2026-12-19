@@ -1,0 +1,18 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<title>اکانت اسکنر | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'conference/admin.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="scanner_accounts" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">همایش</span><h1>اکانت اسکنر</h1><p>اکانت اسکنر فقط به ثبت‌نامی‌ها، اسکن QR و خروجی اکسل همایش‌ها دسترسی دارد.</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><h2>ساخت اکانت اسکنر</h2></div>
+<form method="post" class="cf-code-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="create">
+<label>نام<input name="name" required maxlength="200"></label><label>ایمیل ورود<input name="email" type="email" dir="ltr" required></label><label>رمز عبور<input name="password" type="password" minlength="8" required></label>
+<button class="button primary" type="submit">ایجاد اکانت</button></form></section>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>نام</th><th>ایمیل</th><th>وضعیت</th><th>اقدام</th></tr></thead><tbody>
+{% for u in scanners %}<tr><td data-label="نام">{{ u.name }}</td><td data-label="ایمیل" dir="ltr">{{ u.email }}</td><td data-label="وضعیت">{% if u.is_disabled %}<span class="badge rejected">غیرفعال</span>{% else %}<span class="badge approved">فعال</span>{% endif %}</td>
+<td data-label="اقدام"><form method="post" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="button sm {% if u.is_disabled %}primary{% else %}danger{% endif %}" type="submit">{% if u.is_disabled %}فعال‌سازی{% else %}غیرفعال‌سازی{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="4"><div class="empty-state"><h2>اکانتی ساخته نشده</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

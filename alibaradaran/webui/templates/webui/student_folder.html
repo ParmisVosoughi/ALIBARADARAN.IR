@@ -1,0 +1,28 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>پرونده دانش‌آموز | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'utilities.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="counselor" %}
+<main class="container">
+{% include "webui/_plan_hero.html" %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="ws-layout ws-layout--solo">
+<div class="ws-main">
+
+{% if not plan_off %}<section class="panel ws-section" id="ws-plan"><div class="ws-heading"><h2>برنامهٔ مطالعاتی</h2></div>
+{% include "webui/_plan_week.html" %}
+{% include "webui/_plan_add_dialog.html" %}
+{% include "webui/_report_dialog.html" %}
+
+<details class="ws-details"><summary>نمایش فهرست کامل با جزئیات و ایرادات</summary><h3 class="ws-sub">امروز و روزهای آینده</h3>{% include "webui/_plan_items.html" with items=upcoming counselor_view=True %}
+<h3 class="ws-sub">روزهای گذشته</h3>{% include "webui/_plan_items.html" with items=past counselor_view=True %}</details></section>
+
+<section class="panel ws-section" id="ws-progress"><div class="ws-heading"><h2>گزارش پیشرفت</h2></div>
+{% include "webui/_plan_progress.html" with audience="counselor" %}</section>{% endif %}
+
+<section class="panel ws-section" id="ws-profile"><div class="ws-heading"><h2>مشخصات{% if can_edit %} و تغییر نام{% endif %}</h2></div>
+<div class="card-meta-list"><div><span>نام</span><b>{{ student.user.name }}</b></div><div><span>شماره موبایل ورود</span><b>{{ student.user.email }}</b></div><div><span>کد دانش‌آموز</span><b>{{ student.student_code }}</b></div><div><span>مشاور</span><b>{{ relation.counselor.name|default:"ثبت‌نشده" }}</b></div>{% if student.grade_level %}<div><span>مقطع تحصیلی</span><b>{{ student.grade_level }}</b></div>{% endif %}{% if student.school_or_center %}<div><span>مدرسه</span><b>{{ student.school_or_center }}</b></div>{% endif %}{% if student.user.profile_extra.goal %}<div><span>هدف</span><b>{{ student.user.profile_extra.goal }}</b></div>{% endif %}</div>
+{% if can_edit %}<form method="post" action="/counselor/students/{{ student.id }}/set-name" class="inline-form ws-rename"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="next" value="folder"><label for="id_new_name">نام جدید<input id="id_new_name" type="text" name="new_name" value="{{ student.user.name }}" maxlength="150" required></label><button class="primary" type="submit">تغییر نام</button></form>
+<div class="actions u-mt-4"><input type="checkbox" id="confirm-delete-{{ student.id }}" class="confirm-input" aria-hidden="true"><label class="button sm danger confirm-open" for="confirm-delete-{{ student.id }}" role="button" tabindex="0">حذف دانش‌آموز</label>
+<div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title-{{ student.id }}"><label class="confirm-backdrop" for="confirm-delete-{{ student.id }}" aria-hidden="true"></label><div class="confirm-card"><h2 id="confirm-title-{{ student.id }}">آیا از حذف این دانش‌آموز مطمئن هستید؟</h2><p class="muted">این عملیات قابل بازگشت نیست؛ پرونده، برنامه، آزمون‌ها و نتایج دانش‌آموز برای همیشه پاک می‌شود.</p><dl class="confirm-details"><dt>دانش‌آموز:</dt><dd>{{ student.user.name|default:student.user.email }}</dd><dt>شماره موبایل:</dt><dd>{{ student.user.email }}</dd></dl><div class="actions actions--end"><label class="button confirm-cancel" for="confirm-delete-{{ student.id }}" role="button" tabindex="0">انصراف</label><form method="post" action="/counselor/students/{{ student.id }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="danger" type="submit">حذف</button></form></div></div></div></div>{% endif %}</section>
+
+</div></div></main>
+{% include "webui/_footer.html" %}

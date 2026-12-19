@@ -1,0 +1,20 @@
+{% load static %}{# مسیر پیچ‌درپیچ آزمون‌ها؛ mode = "staff" یا "student" #}
+<ol class="rmp" aria-label="مسیر">
+{% for s in road.path %}<li class="rmp-st rmp-{{ s.band }} {% cycle 'rmp-r' 'rmp-l' %}" style="--i:{{ forloop.counter0 }}">
+{% if not forloop.first %}<svg class="rmp-seg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 0C28 58 72 42 72 100" vector-effect="non-scaling-stroke"/></svg>{% endif %}
+<button type="button" class="rmp-node" data-rmp="rmp-d{{ forloop.counter }}" aria-haspopup="dialog" aria-label="{% if mode == 'staff' %}{{ s.title }}{% else %}{{ s.student_title }}{% endif %}">
+{% if s.band == 'critical' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{% elif s.band == 'worry' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19l7-7"/></svg>{% elif s.band == 'watch' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>{% else %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9-4.3-4.1 5.9-.8z"/></svg>{% endif %}
+</button>
+<span class="rmp-lbl"><b>{% if mode == 'staff' %}{{ s.title }}{% else %}{{ s.student_title }}{% endif %}</b>{% if mode == 'staff' %}<span class="rm-pill rm-{{ s.band }}">{{ s.band_label }} · {{ s.load_text }}</span>{% endif %}</span>
+<div class="rmp-data" id="rmp-d{{ forloop.counter }}" hidden>
+<h3>{% if mode == 'staff' %}{{ s.title }}{% else %}{{ s.student_title }}{% endif %}</h3>
+{% if mode == 'staff' %}<p class="rmp-meta"><span class="rm-pill rm-{{ s.band }}">{{ s.band_label }} · {{ s.load_text }}</span><span class="rm-tag">{{ s.level_title }}</span>{% if s.needs_referral %}<span class="rm-tag rm-tag-ref">ارجاع</span>{% endif %}</p><p>{{ s.counselor }}</p>
+{% if s.band != 'ok' %}<ul>{% for step in s.steps %}<li>{{ step }}</li>{% endfor %}</ul>{% endif %}
+<details class="rm-src"><summary>منبع نمره</summary><ul>{% for src in s.sources %}<li><a href="/attempts/{{ src.attempt_id }}">{{ src.title }}</a> — {{ src.percent }}٪{% if src.parts %}<ul>{% for p in src.parts %}<li>{{ p.name }}: {{ p.percent }}٪</li>{% endfor %}</ul>{% endif %}</li>{% endfor %}</ul></details>
+{% else %}{% if s.refer and s.band == 'critical' %}<p class="rmp-meta"><span class="rm-tag rm-tag-ref">با کمک مشاور</span></p>{% endif %}{% if s.band == 'ok' %}<p>اینجا وضعیت خوبی داری.</p>{% else %}<ul>{% for step in s.steps %}<li>{{ step }}</li>{% endfor %}</ul>{% endif %}{% endif %}
+</div>
+</li>{% endfor %}
+<li class="rmp-goal {% if road.path|length|divisibleby:2 %}rmp-l{% else %}rmp-r{% endif %}" style="--i:{{ road.path|length }}"><svg class="rmp-seg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 0C28 58 50 42 50 100" vector-effect="non-scaling-stroke"/></svg><span class="rmp-node rmp-trophy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg></span></li>
+</ol>
+<dialog class="rmp-dlg" id="rmp-dlg" aria-labelledby="rmp-dlg-t"><button type="button" class="rmp-x" aria-label="بستن">×</button><div class="rmp-dlg-body" id="rmp-dlg-body"></div></dialog>
+<script src="{% static 'js/roadmap_path.js' %}" defer></script>

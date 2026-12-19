@@ -1,0 +1,14 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>پیشرفت دانش‌آموزان | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">{{ course.title }}</span><h1>پیشرفت دانش‌آموزان</h1></div><div class="actions actions--end"><a class="button" href="/courses/manage">بازگشت</a></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>جلسه‌های قبول‌شده</th><th>تلاش‌های آزمون</th><th>امتیاز</th><th>آخرین فعالیت</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-label="دانش‌آموز"><b>{{ r.user.name|default:r.user.email }}</b></td><td data-label="جلسه‌ها">{{ r.passed|fa_num }} از {{ total_videos|fa_num }}</td><td data-label="تلاش‌ها">{{ r.attempts|fa_num }}</td><td data-label="امتیاز">{{ r.points|fa_num }}</td><td data-label="آخرین فعالیت"><span class="meta">{{ r.last|to_jalali }}</span></td></tr>
+{% empty %}<tr><td colspan="5"><div class="empty-state"><h2>هنوز دانش‌آموزی شروع نکرده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+
+{% include "webui/_footer.html" %}

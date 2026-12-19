@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest==9.1.1
+pytest-django==4.12.0
+coverage==7.10.6
+ruff==0.12.10
+bandit==1.8.6
+pip-audit==2.9.0
+beautifulsoup4==4.13.4
+playwright==1.55.0
+Pillow==12.3.0

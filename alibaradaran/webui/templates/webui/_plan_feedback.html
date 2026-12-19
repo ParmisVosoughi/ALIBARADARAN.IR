@@ -1,0 +1,13 @@
+{# ایرادات مشاور ناظر روی یک ردیف برنامه؛ context: item, student, request. فقط برای مشاور / ناظر / مدیر فنی — هرگز برای دانش‌آموز. #}
+{% load jalali_tags %}{% with role=request.user.role %}{% if item.feedbacks.all or role == 'SUPERVISOR' %}
+<section class="plan-feedback" id="plan-feedback-{{ item.id }}" aria-label="ایرادات مشاور ناظر"><h4 class="plan-feedback-title">ایرادات مشاور ناظر</h4>
+{% for fb in item.feedbacks.all %}<div class="fb {% if fb.is_acknowledged %}is-ack{% else %}is-pending{% endif %}">
+<div class="fb-head"><b>{{ fb.supervisor.name|default:"مشاور ناظر" }}</b><span class="meta">ثبت ایراد: {{ fb.created_at|to_jalali_day:"time" }}</span>{% if fb.is_acknowledged %}<span class="badge completed">تأیید شد</span>{% else %}<span class="badge assigned">در انتظار تأیید مشاور</span>{% endif %}</div>
+<p class="fb-text"><b class="fb-label">ایراد:</b> {{ fb.text }}</p>
+{% if fb.solution %}<p class="fb-solution"><b class="fb-label">راهکار:</b> {{ fb.solution }}</p>{% endif %}
+{% if fb.is_acknowledged %}<p class="fb-ack">تأیید مشاور ({{ fb.acknowledged_by.name|default:"مشاور" }}): <span class="meta">{{ fb.acknowledged_at|to_jalali_day:"time" }}</span></p>
+{% elif role == 'COUNSELOR' %}<form method="post" action="/students/{{ student.id }}/plan/feedback/{{ fb.id }}/acknowledge" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm primary" type="submit">تأیید گزارش مشاور ناظر</button></form>
+{% elif role == 'SUPERVISOR' and fb.supervisor_id == request.user.id %}<form method="post" action="/students/{{ student.id }}/plan/feedback/{{ fb.id }}/delete" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit">حذف ایراد</button></form>{% endif %}
+</div>{% endfor %}
+{% if role == 'SUPERVISOR' %}<details class="ws-details"><summary>+ ثبت ایراد و راهکار برای این برنامه</summary><form method="post" action="/students/{{ student.id }}/plan/{{ item.id }}/feedback" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><label for="fb_{{ item.id }}">ایرادات برنامه<textarea id="fb_{{ item.id }}" class="plan-textarea" name="text" maxlength="2000" required placeholder="ایرادات این ردیف از برنامه را بنویسید؛ مشاور آن را می‌بیند و تأیید می‌کند."></textarea></label><label for="fbs_{{ item.id }}">راهکار پیشنهادی<textarea id="fbs_{{ item.id }}" class="plan-textarea" name="solution" maxlength="2000" placeholder="برای رفع این ایراد چه کاری انجام شود؟ راهکار خود را بنویسید."></textarea></label><button class="primary" type="submit">ثبت ایراد و راهکار</button></form></details>{% endif %}
+</section>{% endif %}{% endwith %}

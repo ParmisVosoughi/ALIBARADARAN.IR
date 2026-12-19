@@ -1,0 +1,16 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>آزمون {{ video.title }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">{{ course.title }}</span><h1>آزمون: {{ video.title }}</h1><p>حداقل نمرهٔ قبولی: {{ video.pass_percent|fa_num }}٪ — با قبولی، جلسهٔ بعد باز می‌شود.</p></div><div class="actions actions--end"><a class="button" href="/courses/video/{{ video.id }}">بازگشت به ویدیو</a></div></div>
+{% if result %}<section class="panel crs-result crs-result--{% if result.passed %}ok{% else %}no{% endif %}"><h2>{% if result.passed %}🎉 قبول شدی!{% else %}هنوز کافی نیست؛ دوباره تلاش کن{% endif %}</h2><p>نمرهٔ شما: <b>{{ result.score|fa_num }}٪</b> (حد قبولی {{ result.need|fa_num }}٪){% if result.passed %} · {% for i in "123" %}{% if forloop.counter <= result.stars %}★{% else %}☆{% endif %}{% endfor %}{% endif %}{% if first_pass %}<br>امتیاز این مرحله: <b>{{ result.gained|fa_num }}</b>{% endif %}</p>
+{% if result.explanations %}<ul class="crs-why">{% for e in result.explanations %}<li><b>سوال {{ e.n|fa_num }}:</b> {{ e.text }}<br>پاسخ درست: {{ e.answer }}{% if e.why %}<br><span class="meta">{{ e.why }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+<div class="actions">{% if result.next %}<a class="button primary" href="/courses/video/{{ result.next.id }}">جلسهٔ بعد ←</a>{% elif result.passed %}<a class="button primary" href="/courses/{{ course.id }}">بازگشت به نقشهٔ دوره</a>{% endif %}{% if not result.passed %}<a class="button" href="/courses/video/{{ video.id }}">مرور ویدیو</a>{% endif %}</div></section>{% endif %}
+{% if not result or not result.passed %}<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+{% for q in questions %}<fieldset class="panel crs-q{% if q.wrong %} is-wrong{% endif %}"><legend>{{ forloop.counter|fa_num }}. {{ q.text }}</legend>{% for i, opt in q.options %}<label class="option"><input type="radio" name="q{{ q.i }}" value="{{ i }}" required> {{ opt }}</label>{% endfor %}</fieldset>{% endfor %}
+<div class="actions"><button type="submit" class="button primary">ثبت پاسخ‌ها</button></div></form>{% endif %}
+</main>
+
+{% include "webui/_footer.html" %}

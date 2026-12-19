@@ -1,0 +1,12 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_staff_head.html" with page_title="نتیجه آزمون ثبت‌نام‌کننده" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">نتیجه آزمون سمینار</span><h1>{{ seminar.title|default:"سمینار" }}</h1><p>کد پیگیری <b dir="ltr">{{ reg.tracking_code }}</b> — آزمون: {{ seminar.test.title }}</p></div>
+<div class="actions actions--end"><a class="button" href="/seminars/{{ seminar.id }}/results">بازگشت به نتایج این سمینار</a></div></div>
+<section class="panel"><div class="panel-head"><div><h2>اطلاعات ثبت‌نام‌کننده</h2></div></div>
+<div class="dimension-grid">{% for c in cells %}<div class="dimension"><span>{{ c.label }}</span><strong>{{ c.value }}</strong></div>{% endfor %}<div class="dimension"><span>موبایل</span><strong dir="ltr">{{ reg.phone|default:"—" }}</strong></div>{% if show_ids %}<div class="dimension"><span>کد ملی</span><strong dir="ltr">{{ reg.national_id|default:"—" }}</strong></div>{% endif %}</div></section>
+{% if not submitted %}<section class="panel"><div class="empty-state"><h2>این ثبت‌نام‌کننده هنوز آزمون را انجام نداده است</h2></div></section>
+{% elif mbti %}{% include "webui/_mbti_result.html" %}{% elif dash %}{% include "webui/_profile_result.html" %}{% elif generic %}{% include "webui/_seminar_generic_result.html" %}{% endif %}
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

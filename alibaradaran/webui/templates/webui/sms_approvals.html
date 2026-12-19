@@ -1,0 +1,19 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>تأیید پیامک‌ها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'sms.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="sms_approvals" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">پنل ویژه</span><h1>تأیید پیامک‌ها</h1><p>پیامک‌های مشاوران قبل از ارسال اینجا می‌آید. با تأیید شما برای دانش‌آموزان ارسال می‌شود.</p></div><div class="actions actions--end"><a class="button" href="/sms/history">سابقهٔ ارسال‌ها</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if not provider.ready %}<div class="flash warning" role="status">ارسال پیامک غیرفعال است: {{ provider.error }}</div>{% elif provider.simulated %}<div class="flash info" role="status">سرویس پیامک در حالت آزمایشی است؛ پیامک واقعی ارسال نمی‌شود.</div>{% endif %}
+<section class="panel"><div class="panel-head"><div><h2>در انتظار تأیید</h2></div><span class="source-chip">{{ pending|length|fa_num }} درخواست</span></div>
+<div class="table-wrap"><table><thead><tr><th>زمان</th><th>فرستنده</th><th>متن</th><th>گیرندگان</th><th></th></tr></thead><tbody>
+{% for m in pending %}<tr><td data-label="زمان"><span class="meta">{{ m.created_at|to_jalali:"time" }}</span></td><td data-label="فرستنده">{{ m.sender_name }}</td><td data-label="متن">{{ m.body|truncatechars:80 }}</td><td data-label="گیرندگان">{{ m.total_count|fa_num }}</td><td><a class="button sm primary" href="/sms/history/{{ m.id }}">بررسی و تأیید</a></td></tr>
+{% empty %}<tr><td colspan="5"><div class="empty-state"><h2>درخواستی در انتظار نیست</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h2>آخرین تصمیم‌ها</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>زمان</th><th>فرستنده</th><th>متن</th><th>وضعیت</th><th></th></tr></thead><tbody>
+{% for m in decided %}<tr><td data-label="زمان"><span class="meta">{{ m.decided_at|to_jalali:"time" }}</span></td><td data-label="فرستنده">{{ m.sender_name }}</td><td data-label="متن">{{ m.body|truncatechars:60 }}</td><td data-label="وضعیت"><span class="badge sms-{{ m.status }}">{{ m.status_label }}</span></td><td><a class="button sm" href="/sms/history/{{ m.id }}">جزئیات</a></td></tr>
+{% empty %}<tr><td colspan="5"><div class="empty-state"><h2>هنوز تصمیمی ثبت نشده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}

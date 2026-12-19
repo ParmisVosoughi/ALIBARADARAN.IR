@@ -1,0 +1,77 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>حساب‌های کاربری - پنل مدیریت ناظر</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="supervisor_manager_users" %}
+{% if request.session.real_admin_id %}
+<div class="flash info flash--split" role="status">
+  <span>در حال مشاهده پنل کاربر دیگری هستید.</span>
+  <a class="button" href="/impersonation/return">بازگشت به پنل مدیریت ناظر</a>
+</div>
+{% endif %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">نظارت سازمانی</span><h1>حساب‌های کاربری</h1><p>ایجاد حساب، جستجو، ورود به‌عنوان کاربر و حذف حساب‌ها</p></div><div class="actions actions--end"><a class="button" href="/supervisor/manager">پنل مدیریت ناظر</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="stats">{% for item in role_summary %}<div class="stat"><strong>{{ item.count }}</strong><span>{{ item.label }}</span></div>{% endfor %}</div>
+
+<section class="panel"><div class="panel-head"><div><h2>ایجاد حساب کاربری</h2><p class="muted">مشاور ناظر می‌تواند حساب مشاور، مشاور ناظر یا دانش‌آموز بسازد.</p></div></div>
+<form method="post" action="/supervisor/manager/users/create" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="id_sm_role">نقش <span class="required" aria-hidden="true">*</span>
+<select id="id_sm_role" name="role" required>
+{% for code, label in creatable_roles %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+</select></label>
+<label for="id_sm_name">نام و نام خانوادگی <span class="required" aria-hidden="true">*</span><input id="id_sm_name" name="name" required></label>
+<label for="id_sm_email">ایمیل یا شماره موبایل ورود <span class="required" aria-hidden="true">*</span><input id="id_sm_email" name="email" type="text" required placeholder="برای دانش‌آموز: 09xxxxxxxxx"></label>
+<label for="id_sm_password">رمز عبور اولیه <span class="required" aria-hidden="true">*</span><input id="id_sm_password" name="password" type="password" minlength="4" required><span class="helper">برای دانش‌آموز رمز ساده (حداقل ۴ کاراکتر) کافی است؛ برای سایر نقش‌ها رمز امن لازم است.</span></label>
+<button class="primary block" type="submit">ایجاد حساب</button></form></section>
+
+<section class="panel" id="user-accounts"><div class="panel-head"><div><h2>حساب‌های کاربری</h2><p class="muted">ورود به‌عنوان کاربر و حذف حساب‌ها (بخش تغییر رمز عبور در این پنل نمایش داده نمی‌شود)</p></div></div>
+<div class="stack mb-sm">
+<label for="sm-user-search">جستجوی نام کاربر
+<input type="text" id="sm-user-search" data-user-search-target="sm-user-table" placeholder="نام یا ایمیل/شماره کاربر را وارد کنید..." autocomplete="off">
+</label>
+</div>
+<div class="table-wrap"><table id="sm-user-table"><thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>مشاور</th><th>آنلاین</th><th>تاریخ ایجاد</th><th>عملیات</th></tr></thead><tbody>
+{% for account in users %}<tr data-user-name="{{ account.name|default:'' }}" data-user-email="{{ account.email }}">
+<td data-label="نام">
+<details class="more more--label" title="ویرایش نام"><summary>{{ account.name|default:"—" }} ✎</summary>
+<form method="post" action="/supervisor/manager/users/{{ account.id }}/set-name" class="edit-score-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="text" name="new_name" value="{{ account.name|default:'' }}" required>
+<button type="submit" class="primary">ذخیره</button>
+</form></details>
+</td>
+<td data-label="ایمیل"><span class="meta">{{ account.email }}</span></td>
+<td data-label="نقش"><span class="tag">{{ account.get_role_display }}</span></td>
+<td data-label="مشاور"><span class="meta">{% if account.role == 'STUDENT' %}{% with cname=student_counselor_map|get_item:account.id %}{{ cname|default:"بدون مشاور" }}{% endwith %}{% else %}—{% endif %}</span></td>
+<td data-label="آنلاین">{% if account.is_online %}<span class="badge ready">آنلاین</span>{% else %}<span class="meta">آفلاین</span>{% endif %}</td>
+<td data-label="تاریخ ایجاد"><span class="meta">{{ account.date_joined|to_jalali }}</span></td>
+<td data-label="عملیات">{% if account.id == request.user.id %}<span class="muted">حساب شما</span>{% elif account.role == 'TECH_ADMIN' %}<span class="muted">قابل حذف توسط ناظر نیست</span>{% else %}
+<div class="action-col">
+<a class="button" href="/supervisor/manager/users/{{ account.id }}/login-as">ورود به‌عنوان کاربر</a>
+<div>
+<input type="checkbox" id="sm-confirm-delete-{{ account.id }}" class="confirm-input" aria-hidden="true">
+<label class="button danger confirm-open" for="sm-confirm-delete-{{ account.id }}" role="button" tabindex="0">حذف</label>
+<div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="sm-confirm-title-{{ account.id }}">
+  <label class="confirm-backdrop" for="sm-confirm-delete-{{ account.id }}" aria-hidden="true"></label>
+  <div class="confirm-card">
+    <h2 id="sm-confirm-title-{{ account.id }}">آیا از حذف این کاربر مطمئن هستید؟</h2>
+    <p class="muted">این عملیات قابل بازگشت نیست و کاربر دیگر نمی‌تواند وارد سامانه شود.</p>
+    <dl class="confirm-details">
+      <dt>کاربر:</dt><dd>{{ account.name|default:account.email }}</dd>
+      <dt>ایمیل:</dt><dd>{{ account.email }}</dd>
+      <dt>نقش:</dt><dd>{{ account.get_role_display }}</dd>
+    </dl>
+    <div class="actions actions--end">
+      <label class="button confirm-cancel" for="sm-confirm-delete-{{ account.id }}" role="button" tabindex="0">انصراف</label>
+      <form method="post" action="/supervisor/manager/users/{{ account.id }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="danger" type="submit">حذف</button></form>
+    </div>
+  </div>
+</div>
+</div>
+</div>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7"><div class="empty-state"><h2>کاربری ثبت نشده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/user_search.js' %}"></script>
+</body></html>

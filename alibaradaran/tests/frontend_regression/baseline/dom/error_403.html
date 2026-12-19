@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   403 - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+    <a href="/counselor">
+     داشبورد مشاور
+    </a>
+    <a href="/assessment-library">
+     بانک آزمون
+    </a>
+   </nav>
+   <div class="userbox">
+    <span>
+     آقای افشاری
+    </span>
+    <span class="role">
+     مشاور
+    </span>
+    <form action="/logout" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <button class="link-button" type="submit">
+      خروج
+     </button>
+    </form>
+   </div>
+  </header>
+  <main class="container">
+   <section class="empty-state">
+    <div class="error-code">
+     403
+    </div>
+    <h1>
+     به این پرونده دسترسی ندارید.
+    </h1>
+    <a class="primary button" href="/">
+     بازگشت
+    </a>
+   </section>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+

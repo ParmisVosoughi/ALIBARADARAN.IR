@@ -1,0 +1,38 @@
+/* راهنمای مراحل ساخت آزمون روان‌شناختی */
+.as-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.as-steps a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);text-decoration:none;color:inherit;background:var(--panel)}
+.as-steps a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);font-size:13px}
+.as-steps small{flex-basis:100%;color:var(--muted)}
+.as-steps .is-done a{border-color:var(--primary)}.as-steps .is-done a b{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.as-next{margin-top:12px}
+.as-preset-list{display:flex;flex-wrap:wrap;gap:8px}.as-preset-list form{margin:0}
+.as-bulk{border:1px dashed var(--border);border-radius:var(--r-md,12px);padding:10px 12px;margin-bottom:12px}.as-bulk summary{cursor:pointer;font-weight:700}
+
+/* ساخت یک‌مرحله‌ای آزمون */
+.wiz{max-width:820px}
+.wiz-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.wiz-head h2{margin:0 0 2px}.wiz-head p{margin:0}
+.wiz-num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:15px}
+.wiz-presets{display:grid;gap:8px}
+@media(min-width:700px){.wiz-presets{grid-template-columns:1fr 1fr}}
+.wiz-preset{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);cursor:pointer}
+.wiz-preset:has(input:checked){border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 3px var(--primary-ring)}
+.wiz-preset input{margin-top:4px;flex:none}
+.wiz-preset-text{display:flex;flex-direction:column;gap:2px;min-width:0}.wiz-preset-text small{color:var(--muted);line-height:1.7}
+.wiz textarea{width:100%}
+.wiz-more summary{cursor:pointer;font-weight:700}
+.wiz-actions{display:flex;flex-wrap:wrap;gap:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:560px){.wiz-actions .button,.wiz-actions button{width:100%}}
+/* بخش‌های پیشرفتهٔ سازنده */
+.as-advanced{border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);padding:4px 16px;margin:0 0 var(--s-5,20px)}
+.as-advanced>summary{cursor:pointer;font-weight:700;padding:12px 0}
+.as-advanced>summary small{color:var(--muted);font-weight:400}
+.as-advanced[open]>summary{border-bottom:1px solid var(--border);margin-bottom:12px}
+.as-next-big{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+/* ویرایش هر ردیف فقط با کلیک روی «ویرایش» باز می‌شود تا جدول شلوغ نباشد */
+.row-edit{display:inline-block;margin-inline-end:8px;vertical-align:top}
+.row-edit>summary{cursor:pointer;display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);font-weight:600;font-size:13.5px}
+.row-edit[open]{display:block;margin-bottom:8px}
+.row-edit[open]>summary{margin-bottom:8px}

@@ -1,0 +1,14 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>{{ video.title }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">{{ course.title }} · جلسه {{ video.position|fa_num }}</span><h1>{{ video.title }}</h1><p>{{ video.description }}</p></div><div class="actions actions--end"><a class="button" href="/courses/{{ course.id }}">نقشهٔ دوره</a></div></div>
+<section class="panel"><div class="crs-player" id="crs-player" data-watch-url="/courses/video/{{ video.id }}/watched" data-quiz-url="/courses/video/{{ video.id }}/quiz" data-csrf="{{ csrf_token_value }}" data-duration="{{ video.duration_seconds }}" data-watched="{% if prog.watched_at %}1{% endif %}" data-has-quiz="{% if has_quiz %}1{% endif %}" data-done-url="/courses/{{ course.id }}">
+{% if has_file %}<video id="crs-video" controls controlsList="nodownload" playsinline preload="metadata" src="/courses/video/{{ video.id }}/stream"></video>{% else %}<p class="muted">فایل ویدیو برای این جلسه بارگذاری نشده است.</p>{% endif %}
+<p class="crs-msg" id="crs-msg" role="status">{% if prog.passed_at %}این جلسه را با موفقیت گذرانده‌اید.{% elif prog.watched_at %}ویدیو را دیده‌اید؛ آزمون آمادهٔ شماست.{% else %}ویدیو را تا انتها ببینید تا آزمون باز شود.{% endif %}</p>
+<div class="actions">{% if has_quiz %}<a class="button primary" id="crs-quiz-btn" href="/courses/video/{{ video.id }}/quiz"{% if not prog.watched_at %} hidden{% endif %}>شروع آزمون</a>{% else %}<a class="button primary" id="crs-quiz-btn" href="/courses/{{ course.id }}"{% if not prog.watched_at %} hidden{% endif %}>بازگشت به نقشهٔ دوره</a>{% endif %}{% if prog.passed_at and next_video %}<a class="button" href="/courses/video/{{ next_video.id }}">جلسهٔ بعد ←</a>{% endif %}</div></div></section>
+</main>
+<script src="{% static 'js/course_player.js' %}" defer></script>
+{% include "webui/_footer.html" %}

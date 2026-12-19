@@ -1,0 +1,60 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_head.html" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main">
+<div class="lp-wrap ws-wrap">
+<section class="ws-card" aria-labelledby="ws-title">
+<span class="ws-badge">فرم ثبت‌نام</span>
+<h1 id="ws-title">{{ seminar.title|default:"سمینار" }}</h1>
+<p class="ws-lead">{{ seminar.description }}</p>
+{% if seminar.poster %}<div class="sem-ws-poster"><img src="/seminars/{{ seminar.id }}/poster" alt="پوستر سمینار {{ seminar.title|default:"سمینار" }}" decoding="async"></div>{% endif %}
+
+{% include "webui/_seminar_info.html" %}
+
+{% if closed %}<div class="ws-disc" role="alert"><b>ثبت‌نام امکان‌پذیر نیست</b><span>{{ closed }}</span><a class="lp-btn lp-btn--soft lp-btn--sm" href="/seminar">بازگشت به سمینارها</a></div>
+{% else %}
+{% if seminar.is_paid %}<div class="ws-disc sem-ws-pay" role="note">
+<b>هزینه سمینار: {{ seminar.fee_amount|toman }} تومان</b>
+<span>ابتدا مبلغ را به کارت زیر واریز کنید، سپس عکس فیش واریزی را در همین فرم بارگذاری کنید.{% if seminar.receipt_required %} بدون فیش، ثبت‌نام انجام نمی‌شود.{% else %} بارگذاری فیش اختیاری است.{% endif %}</span>
+{% if seminar.card_number %}{% include "webui/_pay_card.html" %}{% elif seminar.card_holder %}<span>به نام <b>{{ seminar.card_holder }}</b></span>{% endif %}
+{% if seminar.card_image %}<img class="sem-card-img" src="/seminars/{{ seminar.id }}/card" alt="عکس کارت برای واریز هزینه سمینار {{ seminar.title|default:"سمینار" }}" loading="lazy">{% endif %}
+</div>{% endif %}
+
+{% if has_errors %}<div class="flash error" role="alert">موارد اجباری را تکمیل کنید</div>{% endif %}
+{% if form_error %}<div class="flash error" role="alert">{{ form_error }}</div>{% endif %}
+
+<form method="post" action="/seminars/{{ seminar.id }}/register" enctype="multipart/form-data" class="stack ws-form" novalidate>
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="ws_nid"><span>کد ملی <span class="required" aria-hidden="true">*</span> {% if seminar.test %}<small class="helper">برای ورود به آزمون سمینار لازم است</small>{% endif %}</span><input id="ws_nid" name="national_id" type="text" inputmode="numeric" dir="ltr" maxlength="14" autocomplete="off" value="{{ ident.national_id }}" required{% if ident.errors.national_id %} aria-invalid="true"{% endif %}>{% if ident.errors.national_id %}<span class="ws-err">{{ ident.errors.national_id }}</span>{% endif %}</label>
+<label for="ws_phone"><span>شماره موبایل <span class="required" aria-hidden="true">*</span></span><input id="ws_phone" name="phone" type="tel" inputmode="numeric" dir="ltr" maxlength="14" autocomplete="tel" placeholder="09xxxxxxxxx" value="{{ ident.phone }}" required{% if ident.errors.phone %} aria-invalid="true"{% endif %}>{% if ident.errors.phone %}<span class="ws-err">{{ ident.errors.phone }}</span>{% endif %}</label>
+{% for f in fields %}<div class="gf-q{% if f.error %} is-err{% endif %}" data-gf>
+{% if f.type == "product" %}<fieldset class="gf-set"><legend><span class="gf-title">{{ f.label }}{% if f.required %}<span class="gf-star" aria-hidden="true">*</span>{% endif %}</span>{% if f.help %}<span class="gf-help">{{ f.help }}</span>{% endif %}</legend>
+<div class="ws-prods">{% for it in f.items %}<label class="ws-prod"><input type="radio" name="{{ f.name }}" value="{{ it.name }}"{% if it.name == f.value %} checked{% endif %}><span class="ws-prod-card"><img src="/seminars/{{ seminar.id }}/product/{{ it.image }}" alt="{{ it.name }}" loading="lazy" decoding="async"><b>{{ it.name }}</b><i class="ws-prod-tick" aria-hidden="true">✓</i></span></label>{% endfor %}</div>
+<button type="button" class="gf-clear" data-gf-clear hidden>پاک کردن انتخاب</button>{% if f.error %}<span class="gf-err" role="alert">{{ f.error }}</span>{% endif %}</fieldset>
+{% elif f.type == "radio" or f.type == "checkbox" %}<fieldset class="gf-set"><legend><span class="gf-title">{{ f.label }}{% if f.required %}<span class="gf-star" aria-hidden="true">*</span>{% endif %}</span>{% if f.help %}<span class="gf-help">{{ f.help }}</span>{% endif %}{% if f.type == "checkbox" %}<span class="gf-help">می‌توانید چند گزینه انتخاب کنید</span>{% endif %}</legend>
+<div class="gfc-list">{% for o in f.options %}<label class="gfc{% if f.type == "checkbox" %} gfc--multi{% endif %}"><input type="{{ f.type }}" name="{{ f.name }}" value="{{ o }}"{% if o in f.selected %} checked{% endif %}><span class="gfc-badge">{{ forloop.counter|fa_num }}</span><span class="gfc-text">{{ o }}</span></label>{% endfor %}</div>
+{% if f.type == "radio" %}<button type="button" class="gf-clear" data-gf-clear hidden>پاک کردن انتخاب</button>{% endif %}{% if f.error %}<span class="gf-err" role="alert">{{ f.error }}</span>{% endif %}
+{% include "webui/_seminar_why.html" %}</fieldset>
+{% else %}<label for="ws_f_{{ forloop.counter0 }}" class="gf-lab"><span class="gf-title">{{ f.label }}{% if f.required %}<span class="gf-star" aria-hidden="true">*</span>{% endif %}</span>{% if f.help %}<span class="gf-help">{{ f.help }}</span>{% endif %}</label>
+{% if f.type == "long_text" %}<textarea class="gf-input" id="ws_f_{{ forloop.counter0 }}" name="{{ f.name }}" rows="3" maxlength="1000" placeholder="پاسخ شما"{% if f.error %} aria-invalid="true"{% endif %}>{{ f.value }}</textarea>
+{% elif f.type == "select" %}<select class="gf-input gf-select" id="ws_f_{{ forloop.counter0 }}" name="{{ f.name }}"{% if f.error %} aria-invalid="true"{% endif %}><option value="">انتخاب کنید</option>{% for o in f.options %}<option value="{{ o }}"{% if o == f.value %} selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+{% include "webui/_seminar_why.html" %}
+{% elif f.type == "phone" %}<input class="gf-input" id="ws_f_{{ forloop.counter0 }}" name="{{ f.name }}" type="tel" inputmode="numeric" dir="ltr" maxlength="20" autocomplete="tel" placeholder="09xxxxxxxxx" value="{{ f.value }}"{% if f.error %} aria-invalid="true"{% endif %}>
+{% elif f.type == "number" %}<input class="gf-input" id="ws_f_{{ forloop.counter0 }}" name="{{ f.name }}" type="text" inputmode="numeric" dir="ltr" maxlength="20" autocomplete="off" placeholder="پاسخ شما" value="{{ f.value }}"{% if f.error %} aria-invalid="true"{% endif %}>
+{% else %}<input class="gf-input" id="ws_f_{{ forloop.counter0 }}" name="{{ f.name }}" type="text" maxlength="200" placeholder="پاسخ شما" value="{{ f.value }}"{% if f.error %} aria-invalid="true"{% endif %}>{% endif %}
+{% if f.error %}<span class="gf-err" role="alert">{{ f.error }}</span>{% endif %}{% endif %}</div>
+{% endfor %}
+{% if seminar.test %}<p class="helper">{% if seminar.test_required %}انجام آزمون این سمینار برای ثبت‌نام‌کنندگان اجباری است و بعد از ثبت‌نام می‌توانید آن را انجام دهید.{% else %}انجام آزمون این سمینار اختیاری است.{% endif %}</p>{% endif %}
+{% if seminar.is_paid %}<label for="ws_receipt"><span>عکس فیش واریزی را بارگذاری کنید {% if seminar.receipt_required %}<span class="required" aria-hidden="true">*</span>{% else %}<small class="helper">اختیاری</small>{% endif %} <small class="helper">JPG یا PNG، حداکثر ۵ مگابایت</small></span>
+<input id="ws_receipt" type="file" name="receipt" accept="image/jpeg,image/png"{% if seminar.receipt_required %} required{% endif %}{% if receipt_error %} aria-invalid="true"{% endif %}>
+{% if receipt_error %}<span class="ws-err">{{ receipt_error }}</span>{% endif %}</label>{% endif %}
+
+<button class="primary block ws-submit" type="submit">ثبت نهایی</button>
+<p class="helper ws-count">تعداد آیتم های این فرم: {{ item_count|fa_num }} مورد</p>
+</form>
+{% endif %}
+</section>
+</div>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/seminar_register.js' %}" defer></script><script src="{% static 'js/ws_form_pro.js' %}" defer></script>
+</body></html>

@@ -1,0 +1,10 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><title>{{ heading }} | آکادمی برادران</title><link rel="stylesheet" href="{% static 'status_pages.css' %}"></head><body class="stp-body">
+<main class="stp-card" role="main" data-auto-retry="{{ auto_retry|default:0 }}">
+<div class="stp-icon stp-icon--{{ kind|default:'warn' }}" aria-hidden="true">{% if kind == 'offline' %}<svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/></svg>{% elif kind == 'lock' %}<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="17.5" r=".8"/></svg>{% endif %}</div>
+{% if code %}<span class="stp-code">{{ code }}</span>{% endif %}
+<h1>{{ heading }}</h1><p class="stp-msg">{{ message }}</p>
+{% if tips %}<ul class="stp-tips">{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+<p class="stp-status" id="stp-status" role="status" aria-live="polite"></p>
+<div class="stp-actions">{% if retry|default:True %}<button type="button" class="stp-btn stp-btn--primary" id="stp-retry">تلاش دوباره</button>{% endif %}<a class="stp-btn" href="{{ home_url|default:'/' }}">{{ home_label|default:'صفحه اصلی' }}</a></div>
+<p class="stp-foot">اگر مشکل ادامه داشت، با پشتیبانی تماس بگیرید: <a href="tel:+983136684051" dir="ltr">۰۳۱ ۳۶۶۸ ۴۰۵۱</a></p>
+</main><script src="{% static 'js/status_pages.js' %}" defer></script></body></html>

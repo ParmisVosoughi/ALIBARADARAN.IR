@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   آزمون‌های من - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+    <a href="/student">
+     آزمون‌های من
+    </a>
+   </nav>
+   <div class="userbox">
+    <span>
+     سارینا کریمی
+    </span>
+    <span class="role">
+     دانش‌آموز
+    </span>
+    <form action="/logout" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <button class="link-button" type="submit">
+      خروج
+     </button>
+    </form>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <h1>
+      آزمون‌های من
+     </h1>
+     <p>
+      آزمون‌های اختصاص‌یافته را تکمیل کنید. نتیجه فقط برای مشاور نمایش داده می‌شود.
+     </p>
+    </div>
+   </div>
+   <div class="notice important">
+    این سامانه تشخیص پزشکی یا روان‌پزشکی ارائه نمی‌کند.
+   </div>
+   <div class="grid cards-3">
+    <article class="card">
+     <span class="badge assigned">
+      در انتظار پاسخ
+     </span>
+     <h2>
+      پرسشنامه مهارت تمرکز (سواری، ۱۳۹۴)
+     </h2>
+     <p>
+      ارزیابی دو بعد تمرکز ارادی و تمرکز غیرارادی بر اساس دستورالعمل منبع.
+     </p>
+     <div class="meta">
+      صفحات منبع: ۱-۲
+     </div>
+     <a class="primary button" href="/student/assignment/1/take">
+      شروع آزمون
+     </a>
+    </article>
+   </div>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+

@@ -1,0 +1,14 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'upload_exam_v2.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="student_quizzes" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="ue-take" id="ue-take" data-remaining="{{ remaining }}" data-save-url="/student/exams/{{ a.id }}/save" data-csrf="{{ csrf_token_value }}">
+<header class="ue-bar"><b>{{ exam.title }}</b><span class="muted" id="ue-count">—</span>{% if multi %}<span class="ue-cur" id="ue-cur" aria-live="polite"></span>{% endif %}<span class="ue-timer" id="ue-timer" role="timer" aria-live="off">--:--</span></header>
+<div class="ue-sheet-layout ue-sheet-layout--take"><section class="ue-pages" aria-label="سوال‌ها">{% for p in pages %}<img class="ue-qimg" src="/student/exams/{{ a.id }}/page/{{ p }}" alt="صفحهٔ {{ forloop.counter|fa_num }} سوال‌ها" loading="lazy" decoding="async">{% endfor %}</section>
+<form id="ue-form" method="post" action="/student/exams/{{ a.id }}/submit" class="ue-paper ue-sheet"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+{% for q in qs %}{% if q.sec.first %}<div class="ue-sec-h" data-sec="{{ q.sec.i }}" data-name="{{ q.sec.name }}" data-total="{{ q.sec.count }}"><b>درس {{ q.sec.name }}</b><span class="ue-sec-p">۰ از {{ q.sec.count|fa_num }}</span></div>{% endif %}<section class="ue-q"{% if q.sec %} data-sec="{{ q.sec.i }}"{% endif %}><h3><span class="ue-no">{{ q.n|fa_num }}</span><span class="ue-choices ue-choices--row">{% for o in q.options %}<label class="ue-choice"><input type="radio" name="a_{{ q.n }}" value="{{ o.j }}" data-q="{{ q.n }}"{% if q.chosen == o.j %} checked{% endif %}><span class="ue-badge">{{ o.j|fa_num }}</span></label>{% endfor %}</span><button type="button" class="ue-clear" data-q="{{ q.n }}">پاک</button></h3></section>{% endfor %}
+<button class="button block" type="submit" id="ue-submit">پایان و ثبت آزمون</button></form></div></div>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/upload_exam_take.js' %}" defer></script></body></html>

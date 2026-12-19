@@ -1,0 +1,17 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مدیریت مشاوران | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'sms.css' %}"><link rel="stylesheet" href="{% static 'admin_hub.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="staff_access" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">مدیریت سامانه</span><h1>مدیریت مشاوران</h1><p>همهٔ دسترسی‌های مشاوران، مشاوران ناظر و مدیران ناظر از همین‌جا داده یا گرفته می‌شود. پس از ذخیره، بخش مربوط بلافاصله در منوی همان نفر ظاهر یا حذف می‌شود.</p></div><div class="actions actions--end"><a class="button" href="/users">مدیریت کاربران (حساب‌ها)</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="sms-stats">{% for s in summary %}<div class="sms-stat"><span>{{ s.label }}</span><b>{{ s.count|fa_num }}</b></div>{% endfor %}</div>
+<section class="panel"><div class="panel-head"><div><h2>دسترسی‌ها</h2><p class="muted">برای هر نفر گزینه‌های لازم را روشن کنید و «ذخیره» بزنید.</p></div><span class="source-chip">{{ rows|length|fa_num }} نفر</span></div>
+<div class="sa-tools"><input type="search" placeholder="جستجوی نام یا ایمیل…" data-sa-search aria-label="جستجوی مشاور"></div>
+<div class="sa-grid">{% for row in rows %}<form method="post" action="/staff-access/{{ row.user.id }}/save" class="sa-card" data-user-name="{{ row.user.name }}" data-user-email="{{ row.user.email }}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<div class="sa-head"><span class="sa-who"><b>{{ row.user.name|default:row.user.email }}</b><span class="meta">{{ row.user.get_role_display }} · {{ row.user.email }}</span></span><span class="badge sa-count {% if row.on_count %}completed{% else %}draft{% endif %}">{{ row.on_count|fa_num }} دسترسی فعال</span></div>
+<div class="sa-perms">{% for p in row.perms %}<label class="sa-perm"><input type="checkbox" name="{{ p.key }}"{% if p.on %} checked{% endif %}><span class="sa-perm-text"><b>{{ p.label }}</b><small>{{ p.help }}</small></span></label>{% endfor %}</div>
+<div class="sa-foot"><button type="submit" class="button primary">ذخیره</button></div></form>{% empty %}<div class="empty-state"><h2>مشاوری ثبت نشده است</h2><p>ابتدا از «مدیریت کاربران» حساب مشاور بسازید.</p></div>{% endfor %}</div></section>
+</main>
+<script src="{% static 'js/staff_access.js' %}"></script>
+{% include "webui/_footer.html" %}
+</body></html>

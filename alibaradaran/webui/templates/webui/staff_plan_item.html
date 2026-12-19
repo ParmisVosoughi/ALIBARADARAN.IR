@@ -1,0 +1,9 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>جزئیات برنامه | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{{ student.user.name }}</span><h1>{{ item.subject }} · {{ item.plan_date|to_jalali_day }}</h1><p>جزئیات برنامه و گزارش دانش‌آموز</p></div><div class="actions actions--end"><a class="button" href="{{ back_url }}">بازگشت به تقویم</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel">{% include "webui/_plan_items.html" with counselor_view=True %}</section>
+</main>
+{% include "webui/_footer.html" %}

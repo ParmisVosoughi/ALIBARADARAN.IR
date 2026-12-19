@@ -1,0 +1,51 @@
+{% load static %}{# گزارش پیشرفت برنامه: context = progress, audience ("student" | "counselor") #}
+{% if progress.has_items %}<div class="pp-grid">
+<div class="pp-card pp-card--main"><span class="pp-label">پیشرفت برنامه تا امروز</span><strong class="pp-value">{{ progress.so_far.percent_label }}</strong><progress class="pp-bar" value="{{ progress.so_far.percent }}" max="100">{{ progress.so_far.percent }}٪</progress><span class="pp-sub">{% if audience == 'student' %}تا الان{% else %}دانش‌آموز تا الان{% endif %} {{ progress.so_far.done_label }} از {{ progress.so_far.planned_label }} برنامهٔ مشاور را {% if audience == 'student' %}خوانده‌ای{% else %}انجام داده است{% endif %}.</span></div>
+<div class="pp-card"><span class="pp-label">مطالعهٔ امروز</span><strong class="pp-value">{{ progress.today.done_label }}</strong><progress class="pp-bar" value="{{ progress.today.percent }}" max="100">{{ progress.today.percent }}٪</progress><span class="pp-sub">از {{ progress.today.planned_label }} برنامهٔ امروز ({{ progress.today.percent_label }})</span></div>
+<div class="pp-card"><span class="pp-label">مطالعهٔ این هفته (شنبه تا جمعه)</span><strong class="pp-value">{{ progress.week.done_label }}</strong><progress class="pp-bar" value="{{ progress.week.percent }}" max="100">{{ progress.week.percent }}٪</progress><span class="pp-sub">از {{ progress.week.planned_label }} برنامهٔ هفته ({{ progress.week.percent_label }})</span></div>
+<div class="pp-card"><span class="pp-label">کل برنامه</span><strong class="pp-value">{{ progress.overall.percent_label }}</strong><progress class="pp-bar" value="{{ progress.overall.percent }}" max="100">{{ progress.overall.percent }}٪</progress><span class="pp-sub">{{ progress.overall.items_done }} از {{ progress.overall.items_total }} مورد · {{ progress.overall.done_label }} از {{ progress.overall.planned_label }}</span></div>
+</div>
+<section class="pp-chart pp-daily" aria-labelledby="pp-daily-title">
+<div class="pp-chart-head"><h3 id="pp-daily-title">مقایسهٔ ساعت مطالعهٔ روزهای این هفته</h3><span class="pp-chart-peak">جمع هفته: {{ progress.daily.total_label }}{% if progress.daily.best_day %} · بهترین روز: {{ progress.daily.best_day }}{% endif %}</span></div>
+<ul class="pp-legend"><li><i class="pp-key pp-key--planned"></i>برنامهٔ مشاور</li><li><i class="pp-key pp-key--done"></i>مطالعهٔ انجام‌شده</li></ul>
+<div class="dc" data-daily>{% for c in progress.daily.columns %}<div class="dc-col {{ c.delay }}{% if c.is_today %} is-today{% endif %}{% if c.is_best %} is-best{% endif %}" title="{{ c.title }}"><span class="dc-val">{{ c.done_label }}</span><div class="dc-track"><i class="dc-plan {{ c.planned_cls }}"></i><i class="dc-done {{ c.done_cls }}"></i></div><b>{{ c.name }}</b><small>{{ c.date }}</small></div>{% endfor %}</div>
+<p class="muted pp-note">عدد بالای هر ستون = ساعت مطالعهٔ انجام‌شده؛ ستون روشن‌تر = برنامهٔ مشاور.</p>
+</section>
+<script src="{% static 'js/daily_chart.js' %}" defer></script>
+<section class="pp-chart" aria-labelledby="pp-chart-title">
+<div class="pp-chart-head"><h3 id="pp-chart-title">ساعت مطالعهٔ هفتگی · {{ progress.weekly.weeks_label }} هفتهٔ اخیر</h3>{% if progress.weekly.peak %}<span class="pp-chart-peak">اوج مطالعه: هفتهٔ {{ progress.weekly.peak.label }} با {{ progress.weekly.peak_hours }} ساعت</span>{% endif %}</div>
+<ul class="pp-legend"><li><i class="pp-key pp-key--planned"></i>برنامهٔ مشاور</li><li><i class="pp-key pp-key--done"></i>انجام‌شده</li><li><i class="pp-key pp-key--peak"></i>اوج</li></ul>
+<div class="pp-chart-scroll"><svg class="pp-svg" viewBox="0 0 {{ progress.weekly.width }} {{ progress.weekly.height }}" role="img" aria-label="نمودار ساعت مطالعهٔ هفتگی در {{ progress.weekly.weeks_label }} هفتهٔ اخیر" preserveAspectRatio="xMidYMid meet">
+{% for tick in progress.weekly.ticks %}<line class="pp-grid-line" x1="{{ progress.weekly.plot_l }}" x2="{{ progress.weekly.plot_r }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="pp-axis-text" x="{{ progress.weekly.axis_x }}" y="{{ tick.y }}" dy="4" text-anchor="start">{{ tick.label }}</text>{% endfor %}
+<text class="pp-axis-title" x="{{ progress.weekly.width }}" y="14" text-anchor="end">ساعت</text>
+{% for col in progress.weekly.columns %}<g><title>{{ col.title }}</title>
+<rect class="pp-bar-planned" x="{{ col.planned_x }}" y="{{ col.planned_y }}" width="44" height="{{ col.planned_h }}" rx="4"/>
+<rect class="pp-bar-done{% if col.is_peak %} is-peak{% endif %}" x="{{ col.done_x }}" y="{{ col.done_y }}" width="28" height="{{ col.done_h }}" rx="4"/>
+{% if col.has_done %}<text class="pp-value-text{% if col.is_peak %} is-peak{% endif %}" x="{{ col.cx }}" y="{{ col.value_y }}" text-anchor="middle">{{ col.done_hours }}</text>{% endif %}
+{% if col.is_peak %}<text class="pp-peak-text" x="{{ col.cx }}" y="{{ col.peak_y }}" text-anchor="middle">اوج</text>{% endif %}
+<text class="pp-axis-text{% if col.is_current %} is-current{% endif %}" x="{{ col.cx }}" y="{{ progress.weekly.label_y }}" text-anchor="middle">{{ col.label }}</text>
+{% if col.is_current %}<text class="pp-axis-text is-current" x="{{ col.cx }}" y="{{ progress.weekly.current_y }}" text-anchor="middle">این هفته</text>{% endif %}</g>{% endfor %}
+<line class="pp-base-line" x1="{{ progress.weekly.plot_l }}" x2="{{ progress.weekly.plot_r }}" y1="228" y2="228"/>
+</svg></div>
+<p class="muted pp-note">هر ستون یک هفته (شنبه تا جمعه) است و تاریخ زیر آن، روزِ شروع هفته است.</p>
+</section>
+<section class="pp-chart" aria-labelledby="pp-qchart-title">
+<div class="pp-chart-head"><h3 id="pp-qchart-title">تعداد سؤال هفتگی · {{ progress.questions.weeks_label }} هفتهٔ اخیر</h3><span class="pp-chart-peak">جمع {{ progress.questions.weeks_label }} هفته: {{ progress.questions.total_tests }} تست · {{ progress.questions.total_essays }} تشریحی</span></div>
+<ul class="pp-legend"><li><i class="pp-key pp-key--test"></i>تستی</li><li><i class="pp-key pp-key--essay"></i>تشریحی</li><li><i class="pp-key pp-key--planned"></i>برنامهٔ مشاور (مجموع)</li></ul>
+<div class="pp-chart-scroll"><svg class="pp-svg" viewBox="0 0 {{ progress.questions.width }} {{ progress.questions.height }}" role="img" aria-label="نمودار تعداد سؤال تستی و تشریحی هفتگی در {{ progress.questions.weeks_label }} هفتهٔ اخیر" preserveAspectRatio="xMidYMid meet">
+{% for tick in progress.questions.ticks %}<line class="pp-grid-line" x1="{{ progress.questions.plot_l }}" x2="{{ progress.questions.plot_r }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/><text class="pp-axis-text" x="{{ progress.questions.axis_x }}" y="{{ tick.y }}" dy="4" text-anchor="start">{{ tick.label }}</text>{% endfor %}
+<text class="pp-axis-title" x="{{ progress.questions.width }}" y="14" text-anchor="end">تعداد سؤال</text>
+{% for col in progress.questions.columns %}<g><title>{{ col.title }}</title>
+<rect class="pp-bar-planned" x="{{ col.planned_x }}" y="{{ col.planned_y }}" width="44" height="{{ col.planned_h }}" rx="4"/>
+<rect class="pp-bar-test" x="{{ col.done_x }}" y="{{ col.test_y }}" width="28" height="{{ col.test_h }}" rx="2"/>
+<rect class="pp-bar-essay" x="{{ col.done_x }}" y="{{ col.essay_y }}" width="28" height="{{ col.essay_h }}" rx="2"/>
+{% if col.show_test_text %}<text class="pp-seg-text" x="{{ col.cx }}" y="{{ col.test_text_y }}" text-anchor="middle">{{ col.tests }}</text>{% endif %}
+{% if col.show_essay_text %}<text class="pp-seg-text" x="{{ col.cx }}" y="{{ col.essay_text_y }}" text-anchor="middle">{{ col.essays }}</text>{% endif %}
+{% if col.has_done %}<text class="pp-value-text" x="{{ col.cx }}" y="{{ col.value_y }}" text-anchor="middle">{{ col.total }}</text>{% endif %}
+<text class="pp-axis-text{% if col.is_current %} is-current{% endif %}" x="{{ col.cx }}" y="{{ progress.questions.label_y }}" text-anchor="middle">{{ col.label }}</text>
+{% if col.is_current %}<text class="pp-axis-text is-current" x="{{ col.cx }}" y="{{ progress.questions.current_y }}" text-anchor="middle">این هفته</text>{% endif %}</g>{% endfor %}
+<line class="pp-base-line" x1="{{ progress.questions.plot_l }}" x2="{{ progress.questions.plot_r }}" y1="228" y2="228"/>
+</svg></div>
+<p class="muted pp-note">تست و تشریحی = تعدادی که دانش‌آموز در هر مورد انجام‌شده گزارش کرده است. عددِ بالای هر ستون مجموع است.</p>
+</section><p class="muted pp-note">ساعت مطالعه و تعداد تست = عددهایی که دانش‌آموز هنگام ثبت «انجام دادم» در بخش «چند ساعت خواندی؟» ، «چند تست زدی؟» و «چند تشریحی حل کردی؟» وارد کرده است.</p>
+{% else %}<div class="empty-state"><h2>هنوز برنامه‌ای ثبت نشده است.</h2></div>{% endif %}

@@ -1,0 +1,4 @@
+{% load jalali_tags %}{# فرم گزارش یک برنامه برای پاپ‌آپ وسط صفحه؛ context: item, items, hours_choices #}
+<div class="sr-head-info"><h3 id="sr-title">{{ item.subject }} · پایه {{ item.grade }}</h3><p class="sr-sub">{{ item.plan_date|to_jalali_day }}{% if item.chapter %} · فصل {{ item.chapter }}{% endif %}{% if item.topic %} · {{ item.topic }}{% endif %}</p>
+<div class="sr-stats"><span>مدت: <b>{{ item.duration_label }}</b></span>{% if item.time_range_label %}<span>ساعت: <b>{{ item.time_range_label }}</b></span>{% endif %}{% if item.test_count is not None %}<span>تست: <b>{{ item.test_count }}</b></span>{% endif %}{% if item.essay_count is not None %}<span>تشریحی: <b>{{ item.essay_count }}</b></span>{% endif %}</div></div>
+{% include "webui/_plan_items.html" %}

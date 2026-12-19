@@ -1,0 +1,18 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>گزینهٔ درست هر سوال | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'upload_exam_v2.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="quiz_counselor" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="qz-hero"><div><span class="eyebrow qz-eyebrow">پنل مشاور · مرحلهٔ ۲ از ۳</span><h1>گزینهٔ درست هر سوال کدام است؟</h1><p>{{ n|fa_num }} سوال باز شد. با نگاه به عکس سوال‌ها، برای هر سوال گزینهٔ درست را علامت بزنید.</p></div></section>
+<div class="ue-sheet-layout">
+<section class="ue-pages" aria-label="صفحه‌های سوال">{% for g in page_sections %}{% if g.title %}<h3 class="ue-lesson-title">{{ g.title }}</h3>{% endif %}{% for p in g.pages %}<img class="ue-qimg" src="/counselor/quizzes/upload/{{ exam.id }}/page/{{ p }}" alt="صفحه‌ای از سوال‌ها{% if g.title %} ({{ g.title }}){% endif %}" loading="lazy">{% endfor %}{% endfor %}</section>
+<form method="post" class="ue-form ue-keysheet" id="ue-review"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<section class="panel"><div class="ue-count"><label>تعداد سوال‌ها<input type="number" name="qcount" value="{{ n }}" min="1" max="200" inputmode="numeric"></label><button class="button sm ghost" type="submit" name="action" value="save">اعمال تعداد</button></div>
+<p class="muted">پاسخ داده‌شده: <b id="ue-keycount">{{ answered|fa_num }}</b> از {{ n|fa_num }} سوال</p></section>
+<section class="panel ue-keyrows">{% for q in qs %}{% if q.sec and q.sec.first %}<h3 class="ue-lesson-title">{{ q.sec.name }} <small>({{ q.sec.count|fa_num }} سوال)</small></h3>{% endif %}<div class="ue-keyrow"><span class="ue-no">{{ q.number|fa_num }}</span><div class="ue-opts ue-opts--row">{% for o in q.slots %}<label class="ue-pick"><input type="radio" name="q{{ q.number }}_correct" value="{{ o.j }}"{% if o.ok %} checked{% endif %} aria-label="سوال {{ q.number|fa_num }}، گزینهٔ {{ o.j|fa_num }}"><span>{{ o.j|fa_num }}</span></label>{% endfor %}</div></div>{% endfor %}</section>
+<div class="ue-actions"><button class="button" type="submit" name="action" value="next">ثبت پاسخ‌ها و ادامه ←</button><button class="button ghost" type="submit" name="action" value="save">فقط ذخیره</button></div></form></div>
+<form method="post" action="/counselor/quizzes/upload/{{ exam.id }}/delete" class="ue-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm ghost" type="submit">حذف این پیش‌نویس</button></form>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/upload_exam_sheet.js' %}" defer></script>
+</body></html>

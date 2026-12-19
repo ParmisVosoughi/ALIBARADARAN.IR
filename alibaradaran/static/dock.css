@@ -1,0 +1,20 @@
+/* ---- دک پایین (برای همهٔ نقش‌ها) ---- */
+.app-dock { position: fixed; z-index: 45; inset-inline: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin-inline: auto; width: max-content; max-width: calc(100vw - 24px); display: flex; gap: 6px; padding: 8px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 14px 36px rgba(64, 56, 196, .22); }
+.app-dock a, .app-dock .dock-menu { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.app-dock svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-dock a:hover, .app-dock .dock-menu:hover { background: var(--primary-soft); color: var(--primary-dark); }
+.app-dock a.is-active { background: var(--grad-main); color:var(--on-primary); box-shadow: 0 6px 16px rgba(239,179,0,.4); }
+body:has(.theme-toggle-input:checked) .app-dock { background: rgba(28, 31, 72, .8); border-color: rgba(255, 255, 255, .1); }
+body:has(.theme-toggle-input:checked) .app-dock a:not(.is-active), body:has(.theme-toggle-input:checked) .app-dock .dock-menu { color: #b9bde6; }
+
+/* فضای خالی زیر صفحه تا دک روی محتوا نیفتد */
+body:has(.app-dock) { padding-bottom: 88px; }
+
+/* دکمهٔ منو فقط روی موبایل (در دسکتاپ داشبورد کنار صفحه ثابت است) */
+@media (min-width: 900px) { .app-dock .dock-menu { display: none; } }
+
+/* جای نوار پایین (dock) داخل خود فوتر می‌رود تا زیر فوتر نوار سفید خالی نماند */
+body:has(.app-dock) { padding-bottom: 0; }
+body:has(.app-dock) footer.site-foot:not(#_) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+.app-dock a { position: relative; }
+.app-dock .dock-badge { position: absolute; top: 9px; inset-inline-end: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 2px var(--panel); }

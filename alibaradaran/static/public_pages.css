@@ -1,0 +1,104 @@
+/* فرم ثبت‌نام ورکشاپ — هم‌سبک landing (توکن‌های --l-* از landing.css) */
+.ws { background: var(--l-wash); }
+.ws-main { padding: calc(84px + clamp(12px, 3vw, 36px)) 0 clamp(36px, 6vw, 80px); min-height: 70vh; }
+.ws-wrap { max-width: 640px; }
+/* صفحهٔ نتیجه: هم‌عرض و هم‌قالب صفحهٔ نتیجهٔ دانش‌آموز، بدون کارت فرم */
+.ws-result .ws-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 18px; padding: 12px 18px; border-radius: 16px; background: var(--l-card); border: 1px solid var(--l-line); color: var(--l-ink); font-size: 14px; }
+.ws-result .ws-banner-text { flex: 1 1 220px; font-weight: 700; }
+.ws-result .ws-banner-code { display: inline-flex; align-items: center; gap: 8px; color: var(--l-ink2, var(--l-ink)); }
+.ws-result .ws-banner-code b { letter-spacing: 2px; padding: 3px 12px; border-radius: 10px; background: var(--l-wash); border: 1.5px dashed var(--l-a); color: var(--text-y); }
+.ws-card { background: var(--l-card); border: 1px solid var(--l-line); border-radius: 28px; box-shadow: var(--l-shadow); padding: clamp(22px, 4vw, 40px); color: var(--l-ink); }
+.ws-card h1 { font-size: clamp(22px, 3.6vw, 32px); line-height: 1.5; margin: 12px 0 6px; text-wrap: balance; }
+.ws-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 13.5px; background: color-mix(in srgb, #ec4a68 14%, var(--l-card)); color:#14204d; }
+.ws-badge--ok { background: color-mix(in srgb, #ffc002 14%, var(--l-card)); color: #835a00; }
+.ws-lead { margin: 0 0 var(--s-5); color: var(--l-ink2, var(--l-ink)); line-height: 2; }
+.ws-disc { display: grid; gap: 8px; justify-items: start; padding: 16px 18px; margin-bottom: var(--s-5); border-radius: 18px; border: 1.5px solid color-mix(in srgb, #233677 45%, var(--l-line)); background: color-mix(in srgb, #233677 10%, var(--l-card)); line-height: 1.9; }
+.ws-disc b { font-size: 15px; }
+.ws-disc span { font-size: 13.5px; }
+.ws-form label, .ws-fs legend { color: var(--l-ink); }
+.ws-fs { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ws-fs legend { font-weight: 700; font-size: 13.5px; padding: 0; margin-bottom: 8px; }
+.ws-radios { display: flex; gap: 12px; flex-wrap: wrap; }
+.ws-radios label.inline { flex: 1 1 140px; }
+.ws-err { color: var(--danger, #d23b2f); font-size: 12.5px; font-weight: 600; }
+.ws-form [aria-invalid="true"] { border-color: var(--danger, #d23b2f); }
+.ws-check { display: grid; gap: 6px; }
+.ws-check label.inline { align-items: flex-start; line-height: 1.9; }
+.ws-check small { font-weight: 500; color: var(--muted, #7a80a6); }
+.ws-check--disc label.inline { border-color: color-mix(in srgb, #233677 55%, var(--l-line)); }
+.ws-check.is-bad label.inline { border-color: var(--danger, #d23b2f); }
+.ws-rules { display: grid; gap: 12px; padding: 16px 18px; border-radius: 18px; background: var(--l-wash); border: 1px solid var(--l-line); }
+.ws-rules h2 { font-size: 15px; margin: 0; }
+.ws-rules-body p { margin: 0 0 8px; font-size: 13.5px; line-height: 2; font-weight: 700; }
+.ws-submit { min-height: 52px; font-size: 16px; border-radius: 16px; background: var(--l-grad); }
+.ws-count { text-align: center; margin: 0; }
+.ws-done { text-align: center; display: grid; justify-items: center; gap: 10px; }
+.ws-track { display: grid; gap: 6px; margin: 8px 0; font-weight: 700; }
+.ws-track b { font-size: clamp(24px, 5vw, 34px); letter-spacing: 3px; padding: 10px 22px; border-radius: 16px; background: var(--l-wash); border: 1.5px dashed var(--l-a); color: var(--text-y); }
+
+/* بنر و بخش ورکشاپ در landing */
+.lp-announce { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: var(--s-5); padding: 14px 18px; border-radius: 20px; border: 1.5px solid var(--l-line); background: linear-gradient(135deg, color-mix(in srgb, var(--l-a) 12%, var(--l-card)), var(--l-card)); box-shadow: var(--l-shadow); }
+.lp-announce-ico { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--l-grad); color:var(--on-primary); box-shadow: 0 8px 18px rgba(99, 90, 240, .28); }
+.lp-announce-ico svg { width: 24px; height: 24px; }
+.lp-announce-body { flex: 1 1 200px; display: grid; gap: 2px; min-width: 0; line-height: 1.8; }
+.lp-announce-body b { color: var(--l-ink); font-size: 16px; }
+.lp-announce-body span:not(.lp-announce-tag) { color: var(--l-ink2); font-size: 13.5px; }
+.lp-announce-tag { justify-self: start; padding: 1px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--text-y); background: var(--l-wash); border: 1px solid var(--l-line); }
+.lp-ws-band { padding-block: clamp(28px, 4vw, 48px); background: var(--l-bg); }
+.lp-ws-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; padding: clamp(24px, 4vw, 40px); border-radius: 28px; border: 1.5px solid var(--l-line); background: var(--l-card); box-shadow: var(--l-shadow); }
+.lp-ws-in h2 { font-size: clamp(20px, 3vw, 28px); margin: 8px 0; color: var(--l-ink); }
+.lp-ws-in p { margin: 0 0 6px; color: var(--l-ink); line-height: 2; }
+.lp-ws-steps { margin: 10px 0 0; padding: 0; list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
+.lp-ws-steps li { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--l-wash); color: var(--text-y); border: 1px solid var(--l-line); }
+
+/* صفحه‌های عمومی سئو (/about /counselors /honorees /faq /contact) */
+.pp-wrap { max-width: 1040px; }
+.pp-crumbs { margin: 0 0 12px; font-size: 13.5px; color: var(--l-ink2, var(--l-ink)); }
+.pp-crumbs a { color: var(--text-y); text-decoration: none; }
+.pp-card h2 { font-size: clamp(18px, 2.6vw, 22px); margin: 26px 0 12px; }
+.pp-fig { margin: 0 0 18px; display: grid; justify-items: center; gap: 8px; }
+.pp-fig img { width: min(260px, 70%); height: auto; border-radius: 24px; }
+.pp-fig figcaption { display: grid; text-align: center; gap: 2px; }
+.pp-list { margin: 0 0 16px; padding-inline-start: 22px; line-height: 2.1; }
+.pp-links, .pp-links a { color: var(--text-y); }
+.pp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.pp-tm { background: var(--l-wash); border: 1px solid var(--l-line); border-radius: 20px; padding: 14px; }
+.pp-tm img { width: 100%; height: auto; border-radius: 14px; }
+.pp-tm h2 { font-size: 16px; margin: 10px 0 2px; }
+.pp-tm p { margin: 2px 0; font-size: 13.5px; line-height: 1.8; }
+.pp-role { font-weight: 700; }
+.pp-hon { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.pp-hon li { display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--l-wash); border: 1px solid var(--l-line); font-size: 13.5px; }
+.pp-addr { font-style: normal; line-height: 2.2; }
+.pp-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.pp-nav a { color: var(--l-ink); text-decoration: none; font-weight: 700; font-size: 13.5px; }
+.pp-nav a:hover { color: var(--text-y); }
+@media (max-width: 860px) { .pp-nav { display: none; } }
+
+/* فیکس v6: منوی هدر صفحه‌های عمومی */
+.pp-nav a { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
+
+/* ===== ریسپانسیو موبایل: صفحه‌های عمومی ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+img,video,svg,canvas{max-width:100%}
+img{height:auto}
+.ws-disc{grid-template-columns:minmax(0,1fr);justify-items:stretch;min-width:0;overflow-wrap:anywhere}
+.ws-card,.ws-wrap,.ws-form,.ws-form>*,.ws-card dl>div{min-width:0}
+.ws-card{box-sizing:border-box;overflow-wrap:anywhere}
+.ws-card :is(table,pre){display:block;max-width:100%;overflow-x:auto}
+.ws-main{padding-bottom:calc(clamp(36px,6vw,80px) + 72px + env(safe-area-inset-bottom,0px))}
+@media (max-width:640px){
+.lp-wrap,.ws-wrap{padding-inline:12px}
+.ws-card{border-radius:22px;padding:18px 14px}
+.ws-card h1{font-size:clamp(20px,6vw,26px)}
+.ws-disc{padding:14px 12px;border-radius:16px}
+.ws-card :is(input,select,textarea){font-size:16px}
+.ws-card :is(button,.lp-btn,.primary){min-height:46px}
+.ws-card dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.lp-sem-grid{grid-template-columns:minmax(0,1fr)!important}
+.lp-header-in{gap:8px;padding-inline:10px}
+.lp-brand{min-width:0}
+.lp-header-act{gap:6px}
+}
+@media (max-width:380px){.lp-wrap,.ws-wrap{padding-inline:8px}.ws-card{padding:16px 10px}.lp-brand span{display:none}}

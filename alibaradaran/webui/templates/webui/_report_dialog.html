@@ -1,0 +1,20 @@
+{% load static %}{# پنجرهٔ «گزارشات» به سبک ریسمان؛ context: student, report_data #}
+<dialog class="rp" id="report-dialog" aria-labelledby="rp-title">
+<div class="rp-head"><h3 id="rp-title">{{ student.user.name }}</h3>
+<div class="rp-tools">
+<button class="rp-ico" type="button" id="rp-filter-btn" aria-expanded="false" aria-controls="rp-filter" aria-label="فیلتر" title="فیلتر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button>
+
+<button class="rp-x" type="button" data-report-close aria-label="بستن">×</button></div></div>
+<div class="rp-controls">
+<select id="rp-type" aria-label="نوع گزارش"><option value="done">عملکرد</option><option value="plan">برنامه</option></select>
+<select id="rp-gran" aria-label="بازه"><option value="day">روزانه</option><option value="week">هفتگی</option><option value="month">ماهانه</option></select>
+<label class="rp-toggle"><input type="checkbox" id="rp-chart" checked><span class="rp-tick" aria-hidden="true"></span>نمودار</label></div>
+<div class="rp-filter" id="rp-filter" hidden>
+<label>درس<select id="rp-subject"><option value="">همه‌ی درس‌ها</option>{% for sub in report_data.subjects %}<option value="{{ sub }}">{{ sub }}</option>{% endfor %}</select></label>
+<label>نوع برنامه<select id="rp-kind"><option value="">همه</option><option value="study">مطالعه</option><option value="night_quiz">کوییز شبانه</option></select></label></div>
+<div class="rp-range"><button type="button" id="rp-next" aria-label="بازهٔ بعدی">›</button><b id="rp-range" aria-live="polite"></b><button type="button" id="rp-prev" aria-label="بازهٔ قبلی">‹</button></div>
+<div class="rp-stage"><div id="rp-chartbox" class="rp-chartbox"></div><div id="rp-table" class="rp-tablebox" hidden></div></div>
+<p class="rp-sum" id="rp-sum"></p>
+</dialog>
+{{ report_data|json_script:"report-data" }}
+<script src="{% static 'js/plan_report.js' %}" defer></script>

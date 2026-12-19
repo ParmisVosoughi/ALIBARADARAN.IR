@@ -1,0 +1,17 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>دوره‌های آموزشی | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">آموزش گام‌به‌گام</span><h1>دوره‌های آموزشی</h1><p>ویدیوها را ببین، آزمون بده، جلسهٔ بعد را باز کن و امتیاز جمع کن.</p></div></div>
+<section class="panel crs-me"><div class="crs-level"><span class="crs-lvl-badge">{{ me.number }}</span><div><b>سطح {{ me.number }} · {{ me.name }}</b><span class="meta">{{ me.total|fa_num }} امتیاز{% if me.to_next %} · {{ me.to_next|fa_num }} امتیاز تا سطح بعد{% endif %}</span></div></div><progress class="crs-bar" max="100" value="{{ me.pct }}"></progress>{% if rank %}<span class="source-chip">رتبهٔ شما: {{ rank|fa_num }}</span>{% endif %}</section>
+<div class="crs-grid">
+{% for c in cards %}<a class="crs-card panel" href="/courses/{{ c.course.id }}">{% if c.course.cover %}<img class="crs-cover" src="/courses/{{ c.course.id }}/cover" alt="" loading="lazy">{% else %}<div class="crs-cover crs-cover--ph">▶</div>{% endif %}<div class="crs-card-body"><h2>{{ c.course.title }}</h2><p class="muted">{{ c.course.description|truncatechars:110 }}</p><progress class="crs-bar" max="100" value="{{ c.pct }}"></progress><span class="meta">{{ c.passed|fa_num }} از {{ c.total|fa_num }} جلسه کامل شد</span></div></a>
+{% empty %}<div class="empty-state"><div class="empty-icon">▶</div><h2>هنوز دوره‌ای منتشر نشده است</h2><p>به‌زودی دوره‌های آموزشی اینجا قرار می‌گیرند.</p></div>{% endfor %}
+</div>
+<section class="panel"><div class="panel-head"><div><h2>🏆 جدول رتبه‌ها</h2><p class="muted">بر پایهٔ امتیاز آزمون‌ها، سرعت پیشرفت و اتمام دوره‌ها</p></div></div>
+<ol class="crs-board">{% for r in board %}<li{% if r.me %} class="is-me"{% endif %}><b>{{ r.rank|fa_num }}</b><span>{{ r.name }}</span><em>{{ r.total|fa_num }}</em></li>{% empty %}<li class="muted">هنوز کسی امتیازی نگرفته است؛ اولین نفر باش!</li>{% endfor %}</ol></section>
+</main>
+
+{% include "webui/_footer.html" %}

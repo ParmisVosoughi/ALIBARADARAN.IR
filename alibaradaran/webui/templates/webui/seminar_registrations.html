@@ -1,0 +1,56 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}"><title>ثبت‌نام‌های {{ seminar.title|default:"سمینار" }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'table_print.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="seminars" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">سمینار</span><h1>ثبت‌نام‌های سمینار</h1><p>{{ seminar.title|default:"سمینار" }}</p></div><div class="actions actions--end">{% if seminar.test %}<a class="button primary" href="/seminars/{{ seminar.id }}/results">نتایج آزمون‌ها</a>{% endif %}<a class="button" href="/seminars">بازگشت به سمینارها</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="stats">
+<div class="stat"><strong>{{ summary.registered }}</strong><span>ثبت‌نام‌شده در سمینار</span></div>
+<div class="stat"><strong>{% if seminar.capacity >= 100000 %}نامحدود{% else %}{{ seminar.capacity }}{% endif %}</strong><span>ظرفیت سمینار</span></div>
+<div class="stat"><strong>{{ summary.approved }}</strong><span>تأییدشده</span></div>
+<div class="stat"><strong>{{ summary.pending }}</strong><span>در انتظار تأیید</span></div>
+<div class="stat"><strong>{{ summary.rejected }}</strong><span>ردشده</span></div>
+</div>
+
+{% if seminar.test %}<section class="panel"><div class="panel-head"><div><h2>آزمون سمینار: {{ seminar.test.title }}</h2><p class="muted">وضعیت: <b>{% if seminar.test_enabled %}فعال — ثبت‌نام‌شدگان می‌توانند آزمون بدهند{% else %}غیرفعال — هنوز کسی نمی‌تواند آزمون بدهد{% endif %}</b>. انجام‌شده: {{ summary.tests_done }} از {{ summary.registered }} نفر.</p></div>
+<form method="post" action="/seminars/{{ seminar.id }}/test-toggle" class="actions"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button type="submit" class="button {% if seminar.test_enabled %}danger{% else %}primary{% endif %}">{% if seminar.test_enabled %}غیرفعال‌سازی آزمون{% else %}فعال‌سازی آزمون{% endif %}</button></form></div></section>
+{% endif %}
+<section class="panel"><div class="panel-head"><div><h2>فهرست ثبت‌نام‌شدگان</h2><p class="muted">اطلاعات هر ردیف همان چیزی است که ثبت‌نام‌کننده در فرم این سمینار وارد کرده است. نمایش: {{ shown }} مورد.</p></div>
+<div class="actions"><a class="button sm" href="{{ xlsx_url }}?{{ export_query }}">دانلود اکسل</a><a class="button sm" href="{{ pdf_url }}?{{ export_query }}">دانلود PDF</a></div></div>
+<form method="get" action="{{ page_url }}" class="actions">
+<input type="search" name="q" value="{{ q }}" placeholder="جستجو در اطلاعات ثبت‌نام یا کد پیگیری" maxlength="100">
+<select name="status" aria-label="وضعیت ثبت‌نام">
+<option value="all"{% if status == "all" %} selected{% endif %}>همه</option>
+{% for value, label in status_choices %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select>
+<input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ dir }}">
+<button class="button sm" type="submit">اعمال</button>
+</form>
+</section>
+
+<section class="panel">
+<div class="table-wrap scroll-only"><table><thead><tr>
+<th>ردیف</th>
+<th><a class="sort-link{% if sort == 'code' %} active{% endif %}" href="{{ sort_links.code.url }}">کد پیگیری</a></th>
+<th>کد ملی</th><th>موبایل</th>{% for f in fields %}<th>{{ f.label }}</th>{% endfor %}
+<th><a class="sort-link{% if sort == 'date' %} active{% endif %}" href="{{ sort_links.date.url }}">تاریخ ثبت‌نام</a></th>
+{% if seminar.is_paid %}<th>فیش</th>{% endif %}
+{% if seminar.test %}<th>آزمون</th>{% endif %}
+<th><a class="sort-link{% if sort == 'status' %} active{% endif %}" href="{{ sort_links.status.url }}">وضعیت</a></th>
+<th>اقدام</th>
+</tr></thead><tbody>
+{% for r in rows %}<tr>
+<td data-label="ردیف">{{ forloop.counter }}</td>
+<td data-label="کد پیگیری"><span class="meta" dir="ltr">{{ r.reg.tracking_code }}</span></td>
+<td data-label="کد ملی"><span class="meta" dir="ltr">{{ r.reg.national_id|default:"—" }}</span></td><td data-label="موبایل"><span class="meta" dir="ltr">{{ r.reg.phone|default:"—" }}</span></td>{% for c in r.cells %}<td data-label="{{ c.label }}">{{ c.value }}</td>{% endfor %}
+<td data-label="تاریخ ثبت‌نام"><span class="meta">{{ r.reg.created_at|to_jalali }}</span></td>
+{% if seminar.is_paid %}<td data-label="فیش">{% if r.reg.receipt %}<a class="button sm" href="/seminars/registrations/{{ r.reg.id }}/receipt" target="_blank" rel="noopener">مشاهده فیش</a>{% else %}—{% endif %}</td>{% endif %}
+{% if seminar.test %}<td data-label="آزمون">{% if r.attempt and r.attempt.submitted_at %}<span class="badge approved">انجام شد</span> <a class="button sm" href="/seminars/registrations/{{ r.reg.id }}/result">مشاهده نتیجه</a>{% else %}<span class="meta">انجام نشده</span>{% endif %}<br><a class="meta" dir="ltr" href="/seminars/test/{{ r.reg.public_id }}" target="_blank" rel="noopener">لینک آزمون</a></td>{% endif %}
+<td data-label="وضعیت"><span class="badge {{ r.reg.status }}">{{ r.reg.get_status_display }}</span></td>
+<td data-label="اقدام"><form method="post" action="/seminars/registrations/{{ r.reg.id }}/status" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">{% if r.reg.status != "approved" %}<button type="submit" name="status" value="approved" class="button sm primary">تأیید</button>{% endif %}{% if r.reg.status != "rejected" %}<button type="submit" name="status" value="rejected" class="button sm danger">رد</button>{% endif %}</form></td>
+</tr>{% empty %}<tr><td colspan="{{ fields|length|add:9 }}"><div class="empty-state"><h2>ثبت‌نامی پیدا نشد</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

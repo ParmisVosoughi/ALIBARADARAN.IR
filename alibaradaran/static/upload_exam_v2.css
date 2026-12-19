@@ -1,0 +1,125 @@
+/* «آزمون از روی فایل» — فقط کلاس‌های ue-*؛ رنگ‌ها از متغیرهای تم سایت. */
+.ue-form{display:grid;gap:var(--s-4)}
+.ue-drop{display:grid;gap:6px;padding:var(--s-5);border:2px dashed var(--border-strong);border-radius:20px;background:var(--panel-soft);cursor:pointer}
+.ue-drop:hover{border-color:var(--primary);background:var(--primary-soft)}
+.ue-actions{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.ue-errs{margin:0;padding-inline-start:1.2em}
+.ue-files{margin:0;padding-inline-start:1.2em;line-height:2}
+.ue-check{display:flex;align-items:center;gap:8px;margin:6px 0}
+.ue-check input,.ue-people input{width:auto;accent-color:var(--primary)}
+.ue-people{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:var(--s-3)}
+/* بررسی سوال‌ها */
+.ue-qedit textarea{min-height:70px}
+.ue-del{margin:0;color:var(--danger)}
+.ue-opts{display:grid;gap:8px;margin:var(--s-3) 0}
+.ue-opt{display:flex;align-items:center;gap:8px}
+.ue-opt>input{flex:1}
+.ue-pick{position:relative;cursor:pointer;flex:none}
+.ue-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ue-pick span{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border-strong);border-radius:50%;background:var(--panel);font-weight:700}
+.ue-pick input:checked+span{background:var(--success);border-color:var(--success);color:var(--on-dark)}
+.ue-pick input:focus-visible+span{outline:3px solid var(--primary-ring)}
+/* صفحهٔ آزمون */
+.ue-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-3) var(--s-4);margin-bottom:var(--s-3);border-radius:16px;background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 24px -18px var(--primary-ring)}
+.ue-timer{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;color:var(--text-y)}
+.ue-timer.is-low{color:var(--danger)}
+.ue-paper{display:grid;gap:var(--s-4)}
+.ue-q,.ue-res{display:grid;gap:var(--s-3);padding:var(--s-4);border-radius:18px;background:var(--panel);border:1px solid var(--border)}
+.ue-q h3,.ue-res h3{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:16px;line-height:2}
+.ue-no{flex:none;display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary-dark);font-weight:800;font-size:14px}
+.ue-qtext{white-space:pre-line}
+.ue-choices{display:grid;gap:8px}
+.ue-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;cursor:pointer;line-height:1.9}
+.ue-choice:hover{border-color:var(--primary);background:var(--primary-soft)}
+.ue-choice input{position:absolute;opacity:0;pointer-events:none}
+.ue-badge{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border-strong);font-weight:700;font-size:13px}
+.ue-choice:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.ue-choice input:checked+.ue-badge{background:var(--primary);border-color:var(--primary);color:var(--on-dark)}
+.ue-choice:has(input:focus-visible){outline:3px solid var(--primary-ring)}
+.ue-clear{justify-self:start;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
+.ue-clear:hover{color:var(--danger)}
+.ue-res--ok{border-color:var(--success)}.ue-res--bad{border-color:var(--danger)}
+.ue-choice{position:relative}
+
+/* انتخاب نوع آزمون */
+.ue-modes{display:grid;gap:var(--s-3);margin:0;padding:0;border:0}
+.ue-modes legend{font-weight:700;margin-bottom:var(--s-2)}
+.ue-mode{display:flex;gap:10px;align-items:flex-start;padding:var(--s-4);border:1px solid var(--border);border-radius:16px;background:var(--panel);cursor:pointer}
+.ue-mode>span{display:grid;gap:4px}
+.ue-mode input{width:auto;margin-top:6px;accent-color:var(--primary)}
+.ue-mode:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+/* سوال تصویری */
+.ue-qimg{display:block;max-width:100%;height:auto;margin:var(--s-2) auto;border:1px solid var(--border);border-radius:12px;background:#fff}
+.ue-choices--row,.ue-opts--row{display:flex;flex-wrap:wrap;gap:10px}
+.ue-choices--row .ue-choice{padding:8px 12px}
+/* برش سوال‌ها */
+.uc-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-3)}
+.uc-grow{flex:1;min-width:200px}
+.uc-pages{display:grid;gap:var(--s-4)}
+.uc-page{display:grid;gap:6px}
+.uc-pno{font-weight:700;color:var(--muted)}
+.uc-wrap{position:relative;line-height:0;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:#fff;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;direction:ltr}
+.uc-wrap img{display:block;width:100%;height:auto;pointer-events:none}
+.uc-box{position:absolute;border:2px solid var(--primary);background:rgba(37,99,235,.12);box-sizing:border-box}
+.uc-ghost{border-style:dashed;pointer-events:none}
+.uc-tag{position:absolute;top:0;left:0;min-width:26px;padding:0 6px;line-height:26px;text-align:center;font-weight:700;font-size:13px;background:var(--primary);color:var(--on-dark);border-bottom-right-radius:8px}
+.uc-del{position:absolute;top:0;right:0;width:26px;height:26px;border:0;border-bottom-left-radius:8px;background:var(--danger);color:var(--on-dark);font-size:18px;line-height:1;cursor:pointer}
+
+/* لینک ورود مستقیم به آزمون (صفحهٔ نتایج مشاور) */
+.ue-link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ue-link-row input{flex:1 1 280px;min-width:0;direction:ltr;text-align:left}
+
+/* حالت «پاسخ‌برگ»: عکس سوال‌ها کنار ستون گزینه‌ها */
+.ue-count{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:end}
+.ue-count label{display:grid;gap:6px;min-width:160px}
+.ue-form:has(input[name=mode][value=sheet]:not(:checked)) .ue-sheet-only{display:none}
+.ue-form:has(input[name=mode][value=sheet]:checked) .ue-text-only{display:none}
+.ue-sheet-layout{display:grid;gap:var(--s-4);grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.ue-pages{display:grid;gap:var(--s-3)}
+.ue-keysheet,.ue-sheet-layout--take .ue-sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.ue-keyrows{display:grid;gap:10px}
+.ue-keyrow{display:flex;align-items:center;gap:12px}
+.ue-keyrow .ue-opts{margin:0}
+.ue-sheet .ue-q{padding:10px 12px}
+.ue-sheet .ue-q h3{align-items:center;flex-wrap:wrap}
+.ue-sheet .ue-choices--row{gap:6px}
+.ue-sheet .ue-choice{padding:4px 8px}
+.ue-sheet .ue-clear{margin-inline-start:auto}
+@media (max-width:900px){.ue-sheet-layout{grid-template-columns:1fr}.ue-keysheet,.ue-sheet-layout--take .ue-sheet{position:static;max-height:none}}
+
+/* چند درس در یک آزمون */
+.ue-secs{display:grid;gap:10px;margin-bottom:12px}
+.ue-sec{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:end}
+.ue-sec .ue-sec-del{width:44px;height:44px;padding:0;font-size:1.3rem;line-height:1}
+@media (max-width:520px){.ue-sec{grid-template-columns:1fr 96px auto}}
+.ue-pdf{white-space:nowrap}
+.ue-lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.ue-lesson{padding:16px;border-radius:18px;border:1px solid var(--border);background:var(--panel-soft)}
+.ue-lesson-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ue-lesson-top h3{margin:0;font-size:1rem}.ue-lesson-top b{color:var(--text-y);font-size:1.15rem}
+.ue-lesson-bar{height:8px;border-radius:8px;background:var(--panel-alt);overflow:hidden;margin:10px 0}
+.ue-lesson-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.ue-lesson p{margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ue-w-0{width:0%}.ue-w-1{width:1%}.ue-w-2{width:2%}.ue-w-3{width:3%}.ue-w-4{width:4%}.ue-w-5{width:5%}.ue-w-6{width:6%}.ue-w-7{width:7%}.ue-w-8{width:8%}.ue-w-9{width:9%}.ue-w-10{width:10%}.ue-w-11{width:11%}.ue-w-12{width:12%}.ue-w-13{width:13%}.ue-w-14{width:14%}.ue-w-15{width:15%}.ue-w-16{width:16%}.ue-w-17{width:17%}.ue-w-18{width:18%}.ue-w-19{width:19%}.ue-w-20{width:20%}.ue-w-21{width:21%}.ue-w-22{width:22%}.ue-w-23{width:23%}.ue-w-24{width:24%}.ue-w-25{width:25%}.ue-w-26{width:26%}.ue-w-27{width:27%}.ue-w-28{width:28%}.ue-w-29{width:29%}.ue-w-30{width:30%}.ue-w-31{width:31%}.ue-w-32{width:32%}.ue-w-33{width:33%}.ue-w-34{width:34%}.ue-w-35{width:35%}.ue-w-36{width:36%}.ue-w-37{width:37%}.ue-w-38{width:38%}.ue-w-39{width:39%}.ue-w-40{width:40%}.ue-w-41{width:41%}.ue-w-42{width:42%}.ue-w-43{width:43%}.ue-w-44{width:44%}.ue-w-45{width:45%}.ue-w-46{width:46%}.ue-w-47{width:47%}.ue-w-48{width:48%}.ue-w-49{width:49%}.ue-w-50{width:50%}.ue-w-51{width:51%}.ue-w-52{width:52%}.ue-w-53{width:53%}.ue-w-54{width:54%}.ue-w-55{width:55%}.ue-w-56{width:56%}.ue-w-57{width:57%}.ue-w-58{width:58%}.ue-w-59{width:59%}.ue-w-60{width:60%}.ue-w-61{width:61%}.ue-w-62{width:62%}.ue-w-63{width:63%}.ue-w-64{width:64%}.ue-w-65{width:65%}.ue-w-66{width:66%}.ue-w-67{width:67%}.ue-w-68{width:68%}.ue-w-69{width:69%}.ue-w-70{width:70%}.ue-w-71{width:71%}.ue-w-72{width:72%}.ue-w-73{width:73%}.ue-w-74{width:74%}.ue-w-75{width:75%}.ue-w-76{width:76%}.ue-w-77{width:77%}.ue-w-78{width:78%}.ue-w-79{width:79%}.ue-w-80{width:80%}.ue-w-81{width:81%}.ue-w-82{width:82%}.ue-w-83{width:83%}.ue-w-84{width:84%}.ue-w-85{width:85%}.ue-w-86{width:86%}.ue-w-87{width:87%}.ue-w-88{width:88%}.ue-w-89{width:89%}.ue-w-90{width:90%}.ue-w-91{width:91%}.ue-w-92{width:92%}.ue-w-93{width:93%}.ue-w-94{width:94%}.ue-w-95{width:95%}.ue-w-96{width:96%}.ue-w-97{width:97%}.ue-w-98{width:98%}.ue-w-99{width:99%}.ue-w-100{width:100%}
+.ue-w--0{width:0}
+/* آزمون چنددرسی: سرتیتر هر درس در پاسخ‌برگ و نام درس جاری در نوار بالا */
+.ue-sec-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin:var(--s-4) 0 var(--s-2);padding:10px 14px;border-radius:14px;background:var(--primary-soft);border:1px solid var(--primary-ring);color:var(--primary-dark)}
+.ue-sec-h b{font-size:16px;font-weight:900}
+.ue-sec-p{font-size:13px;font-weight:800;opacity:.9}
+.ue-cur{padding:4px 12px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:13px}
+
+/* گروه‌بندی دانش‌آموزان بر اساس مشاور + شبکهٔ کلید پاسخ در ویرایش آزمون */
+.ue-group{margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px solid var(--line,#e5e9f2)}
+.ue-group-head{margin:0}
+.ue-keygrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));margin-top:var(--s-3)}
+.ue-keyq{display:flex;align-items:center;gap:6px;margin:0}
+.ue-keyq span{min-width:2ch;font-weight:700}
+.ue-keyq select{width:100%}
+
+/* آپلود چنددرسی: هر درس یک بلوک با فایل‌های سوال و پاسخ‌نامهٔ جدا */
+.ue-blocks{display:grid;gap:var(--s-4)}
+.ue-block{border:1px solid var(--border,#e9e6df);border-radius:18px;padding:var(--s-4);display:grid;gap:var(--s-3);margin:0;min-width:0}
+.ue-block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;float:none;padding:0 6px}
+.ue-drop--ans{border-style:solid;border-width:1px;background:transparent}
+.ue-lesson-title{margin:var(--s-3) 0 var(--s-2);font-size:16px;padding-top:var(--s-2);border-top:2px solid var(--primary,#efb300)}
+.ue-lesson-title small{color:var(--muted,#5f6989);font-weight:400}

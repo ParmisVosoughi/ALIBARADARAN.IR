@@ -1,0 +1,14 @@
+/* کلاس‌های کمکی کوچک به‌جای style="" درون‌خطی (CSP: style-src 'self'). */
+.u-row-wrap{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.u-inline-flex{display:inline-flex;gap:.4rem;align-items:center;margin:0}
+.u-mt-4{margin-top:var(--s-4)}
+.err404-dust--1{left:6%}
+.err404-dust--2{left:28%;animation-delay:.6s}
+.err404-dust--3{left:50%;animation-delay:1.2s}
+.err404-dust--4{left:72%;animation-delay:1.8s}
+.err404-dust--5{left:94%;animation-delay:2.4s}
+
+/* فیلدهای اختیاری جمع‌شده در فرم‌ها */
+.more-fields{border:1px dashed var(--border);border-radius:var(--r-md,12px);padding:8px 12px}
+.more-fields>summary{cursor:pointer;font-weight:600}
+.more-fields[open]>summary{margin-bottom:10px}

@@ -1,0 +1,35 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>حالت بروزرسانی | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="maintenance_settings" %}
+{% if request.session.real_admin_id %}
+<div class="flash info flash--split" role="status">
+  <span>در حال مشاهده پنل کاربر دیگری هستید.</span>
+  <a class="button" href="/impersonation/return">بازگشت به پنل مدیر</a>
+</div>
+{% endif %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">مدیریت سامانه</span><h1>حالت بروزرسانی</h1><p>با فعال کردن این گزینه، سایر کاربران فقط یک صفحهٔ «سامانه در حال بروزرسانی است» می‌بینند و به بخش دیگری از سامانه دسترسی نخواهند داشت؛ مدیران فنی (از جمله شما) همچنان به‌طور کامل به سامانه دسترسی دارند.</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel">
+<div class="panel-head"><div><h2>وضعیت فعلی: {% if settings_row.maintenance_mode %}<span class="badge assigned">فعال — سامانه در حال بروزرسانی است</span>{% else %}<span class="badge completed">غیرفعال — سامانه در دسترس همه است</span>{% endif %}</h2>
+{% if settings_row.maintenance_mode and settings_row.maintenance_enabled_at %}<p class="muted">از {{ settings_row.maintenance_enabled_at }} فعال است.</p>{% endif %}
+</div></div>
+<form method="post" action="/system/maintenance" class="stack">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="id_maintenance_message">پیامی که به کاربران نمایش داده می‌شود
+<textarea id="id_maintenance_message" name="maintenance_message" rows="3">{{ settings_row.maintenance_message }}</textarea>
+<span class="helper">این متن در صفحهٔ «در حال بروزرسانی» به همهٔ کاربران غیر از مدیران فنی نشان داده می‌شود.</span>
+</label>
+<div class="actions">
+{% if settings_row.maintenance_mode %}
+<button class="primary" type="submit" name="action" value="disable">غیرفعال‌کردن حالت بروزرسانی</button>
+{% else %}
+<button class="primary" type="submit" name="action" value="enable">فعال‌کردن حالت بروزرسانی</button>
+{% endif %}
+<button class="button" type="submit" name="action" value="save_message">ذخیره فقط پیام</button>
+</div>
+</form>
+</section>
+</main>
+{% include "webui/_footer.html" %}

@@ -1,0 +1,23 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_head.html" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main">
+<div class="lp-wrap ws-wrap">
+<section class="ws-card ws-done" aria-labelledby="ws-title">
+<span class="ws-badge ws-badge--ok">✓ ثبت‌نام انجام شد</span>
+<h1 id="ws-title">{{ seminar.title|default:"سمینار" }}</h1>
+<p class="ws-lead">{% if seminar.is_paid %}ثبت‌نام شما انجام شد و فیش واریزی شما دریافت شد.{% else %}ثبت‌نام شما با موفقیت انجام شد.{% endif %}</p>
+{% if code %}<p class="ws-track">کد پیگیری شما<b dir="ltr">{{ code }}</b></p>
+<p class="helper">این کد را نگه دارید.</p>{% endif %}
+{% if seminar.test and test_token %}<div class="ws-disc" role="note"><b>آزمون این سمینار: {{ seminar.test.title }} — {% if seminar.test_required %}اجباری{% else %}اختیاری{% endif %}</b>
+<span>{% if seminar.test_enabled %}آزمون فعال است و همین حالا می‌توانید آن را انجام دهید.{% else %}آزمون پس از فعال‌سازی توسط مسئول سمینار قابل انجام است. این لینک را نگه دارید و بعد از اطلاع مسئول سمینار از همین لینک وارد شوید.{% endif %}</span>
+<a class="lp-btn lp-btn--grad lp-btn--sm" href="/seminars/test/{{ test_token }}">{% if seminar.test_enabled %}شروع آزمون{% else %}صفحهٔ آزمون{% endif %}</a>
+<span class="helper">اگر لینک را گم کردید، با کد ملی و شماره موبایل ثبت‌نام از <a href="/seminars/test">این صفحه</a> وارد آزمون شوید.</span></div>{% endif %}
+{% if seminar.is_paid %}<div class="ws-disc" role="note"><b>وضعیت: در انتظار تأیید</b><span>پس از بررسی فیش واریزی، مسئول سمینار ثبت‌نام شما را تأیید می‌کند.</span></div>{% endif %}
+{% include "webui/_seminar_info.html" %}
+<a class="lp-btn lp-btn--grad" href="/seminar">بازگشت به سمینارها</a>
+<a class="lp-btn lp-btn--soft" href="/">بازگشت به صفحه اصلی</a>
+</section>
+</div>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

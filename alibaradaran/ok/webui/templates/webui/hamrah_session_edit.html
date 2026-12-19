@@ -1,0 +1,20 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>گزارش جلسه | آکادمی برادران</title><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'hamrah.css' %}"></head><body>
+{% include "webui/_topbar.html" with active="hamrah_sessions" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">فضای کاری مشاور</span><h1>گزارش جلسه</h1><p>ثبت جمع‌بندی، نقاط قوت، چالش‌ها و اهداف جلسهٔ بعد.</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>{{ session.student.user.name }}</h2><p class="muted">{{ session.scheduled_at|to_jalali_day:"time" }} · {{ session.duration_minutes|fa_num }} دقیقه</p></div><span class="tag hm-tag hm-tag--{{ session.status|lower }}">{{ session.get_status_display }}</span></div>
+<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<div class="hm-fields"><label>وضعیت جلسه<select name="status">{% for v, l in status_choices %}<option value="{{ v }}"{% if session.status == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label><label>تاریخ (شمسی)<input name="session_date" value="{{ date_value }}" inputmode="numeric"></label><label>ساعت<input name="session_time" value="{{ time_value }}" inputmode="numeric"></label><label>مدت (دقیقه)<input name="duration_minutes" value="{{ session.duration_minutes }}" inputmode="numeric"></label></div>
+<label>جمع‌بندی جلسه<textarea name="summary" maxlength="{{ text_max }}">{{ session.summary }}</textarea></label>
+<label>نقاط قوت<textarea name="strengths" maxlength="{{ text_max }}">{{ session.strengths }}</textarea></label>
+<label>چالش‌ها و موانع<textarea name="challenges" maxlength="{{ text_max }}">{{ session.challenges }}</textarea></label>
+<label>اهداف جلسهٔ بعد<textarea name="next_goals" maxlength="{{ text_max }}">{{ session.next_goals }}</textarea></label>
+<label>اقدامات پیگیری<textarea name="follow_up_actions" maxlength="{{ text_max }}">{{ session.follow_up_actions }}</textarea></label>
+<label>یادداشت خصوصی مشاور (هرگز به دانش‌آموز نمایش داده نمی‌شود)<textarea name="private_note" maxlength="{{ text_max }}">{{ session.private_note }}</textarea></label>
+<label class="inline" for="share_with_student"><input id="share_with_student" type="checkbox" name="share_with_student"{% if session.share_with_student %} checked{% endif %}> نمایش گزارش (بدون یادداشت خصوصی) به دانش‌آموز</label>
+<div class="actions"><button class="button primary" type="submit">ذخیره</button><a class="button" href="/counselor/sessions">بازگشت</a></div></form>
+<form method="post" action="/counselor/sessions/{{ session.id }}/delete" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit">حذف جلسه</button></form></section>
+</main>
+{% include "webui/_footer.html" %}

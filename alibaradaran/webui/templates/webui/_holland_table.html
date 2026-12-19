@@ -1,0 +1,6 @@
+<section class="panel holland-panel"><div class="panel-head"><div><h2>تیپ‌های شخصیتی هالند</h2></div></div>
+<p class="holland-intro">علایق، صفات شخصیتی و مشاغل مناسب هر تیپ</p>
+<div class="holland-wrap"><table class="holland-table"><thead><tr><th scope="col">تیپ شخصیتی</th><th scope="col">علایق</th><th scope="col">صفات شخصیتی</th><th scope="col">مشاغل مناسب</th></tr></thead><tbody>
+{% for type in holland_types %}<tr class="holland-row holland-row--{{ type.css }}{% if type.is_top %} is-top{% endif %}"><td data-label="تیپ شخصیتی"><div class="holland-type"><span class="holland-letter" aria-hidden="true">{{ type.key }}</span><div><strong>{{ type.name }}</strong>{% if type.is_top %}<span class="holland-top">{% if counselor %}تیپ غالب دانش‌آموز{% else %}تیپ غالب شما{% endif %}</span>{% endif %}</div></div></td><td data-label="علایق">{{ type.interests }}</td><td data-label="صفات شخصیتی"><ul class="holland-chips">{% for trait in type.traits %}<li>{{ trait }}</li>{% endfor %}</ul></td><td data-label="مشاغل مناسب">{{ type.jobs }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if holland_has_top %}<p class="holland-note">{% if counselor %}ردیف‌های مشخص‌شده، تیپ‌هایی هستند که بیشترین نمره را در این آزمون دارند.{% else %}ردیف‌های مشخص‌شده، تیپ‌هایی هستند که بیشترین نمره را در آزمون شما دارند.{% endif %}</p>{% endif %}</section>

@@ -1,0 +1,77 @@
+/* کارت‌های روزِ دانش‌آموز: خانه و «برنامه من» (webui/_student_days.html). پیشوند .sd-
+   هم‌تم با خود سایت: متغیرهای style.css (--panel, --text, --primary…) و کارت‌های شیشه‌ای cd-glass؛ روزها مربع هستند. */
+.sd {
+  --sd-gap: 10px;
+  --sd-t0: #efb300; --sd-t1: #253a80; --sd-t2: #ffc515; --sd-t3: #24387b; --sd-t4: #0ea5e9; --sd-t5: #ffbf00; --sd-t6: #ffc20a; --sd-t7: #64748b;
+  padding: var(--s-4); border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 10px 30px rgba(64, 56, 196, .09), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.sd-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--s-3); }
+.sd-title { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 800; color: var(--text); }
+.sd-nav { display: inline-flex; gap: 6px; }
+.sd-nav-btn { min-width: 36px; height: 36px; padding: 0 10px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary-dark); text-decoration: none; font-weight: 800; transition: box-shadow .2s ease; }
+.sd-nav-btn:hover { box-shadow: var(--sh-2); }
+.sd-nav-btn--text { font-size: .82rem; }
+
+.sd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sd-gap); direction: rtl; }
+/* هر روز یک مربع */
+.sd-card {
+  aspect-ratio: 1 / 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+  padding: 8px 8px 6px; border-radius: var(--r-md);
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  box-shadow: var(--sh-1); scroll-margin-top: 80px;
+}
+.sd-card[hidden] { display: none; }
+.sd-card.is-future { background: var(--panel-soft); }
+.sd-card.is-today { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); }
+.sd-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; }
+.sd-date { display: inline-flex; align-items: center; gap: 5px; font-size: .92rem; font-weight: 800; white-space: nowrap; line-height: 1.4; }
+.sd-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.sd-more { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--muted); text-decoration: none; font-size: 1.1rem; font-weight: 900; line-height: 1; }
+.sd-more:hover { background: var(--primary-soft); color: var(--primary-dark); }
+.sd-tags { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 0; overflow-y: auto; scrollbar-width: none; }
+.sd-tags::-webkit-scrollbar { display: none; }
+.sd-tag {
+  --tone: var(--sd-t7);
+  display: block; padding: 1px 6px; border-radius: var(--r-pill); flex: none;
+  background: color-mix(in srgb, var(--tone) 20%, var(--panel)); border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+  color: var(--text); font-size: .68rem; font-weight: 700; line-height: 1.6; text-align: center; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sd-tag:hover { filter: brightness(.96); }
+.sd-tag.is-done { opacity: .6; }
+.sd-tag.t0 { --tone: var(--sd-t0); } .sd-tag.t1 { --tone: var(--sd-t1); } .sd-tag.t2 { --tone: var(--sd-t2); } .sd-tag.t3 { --tone: var(--sd-t3); }
+.sd-tag.t4 { --tone: var(--sd-t4); } .sd-tag.t5 { --tone: var(--sd-t5); } .sd-tag.t6 { --tone: var(--sd-t6); } .sd-tag.t7 { --tone: var(--sd-t7); }
+.sd-wd { flex: none; margin: 0; padding: 0; text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); white-space: nowrap; line-height: 1.4; }
+.sd a:focus-visible, .sd button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.sd-views { display: flex; justify-content: space-between; gap: 10px; margin-top: var(--s-3); direction: rtl; }
+.sd-vbtn { padding: 7px 18px; border: 1px solid var(--border); border-radius: var(--r-pill); font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer; color: var(--primary-dark); background: var(--primary-soft); }
+.sd-vbtn--week { order: 2; }
+.sd-vbtn--three { order: 1; }
+.sd-vbtn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color:var(--on-primary); box-shadow: 0 0 0 3px var(--primary-ring); }
+
+/* حالت تاریک سایت */
+body:has(.theme-toggle-input:checked) .sd { background: rgba(32, 36, 82, .62); border-color: rgba(255, 255, 255, .08); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+body:has(.theme-toggle-input:checked) .sd-title { color: #eef0ff; }
+body:has(.theme-toggle-input:checked) .sd-nav-btn, body:has(.theme-toggle-input:checked) .sd-vbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); color: #c9c5ff; }
+body:has(.theme-toggle-input:checked) .sd-vbtn[aria-pressed="true"] { background: var(--primary); color:var(--on-primary); }
+body:has(.theme-toggle-input:checked) .sd-card { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .08); color: #eef0ff; box-shadow: none; }
+body:has(.theme-toggle-input:checked) .sd-card.is-future { background: rgba(255, 255, 255, .03); }
+body:has(.theme-toggle-input:checked) .sd-card.is-today { border-color: #8b84ff; }
+body:has(.theme-toggle-input:checked) .sd-tag { color: #eef0ff; background: color-mix(in srgb, var(--tone) 32%, transparent); }
+body:has(.theme-toggle-input:checked) .sd-more:hover { background: rgba(255, 255, 255, .1); }
+
+@media (max-width: 720px) {
+  .sd { padding: var(--s-3); }
+  .sd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sd-card { padding: 6px 6px 5px; border-radius: var(--r-sm); }
+  .sd-date { font-size: .84rem; }
+  .sd-tag { font-size: .64rem; padding: 0 5px; }
+}
+@media (max-width: 400px) {
+  .sd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

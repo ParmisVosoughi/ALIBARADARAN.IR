@@ -1,0 +1,31 @@
+{% load jalali_tags %}{% with s=row.student p=row.progress %}
+<article class="sc2 sc2--{{ row.tone }}">
+<a class="sc2-link" href="/students/{{ s.id }}{% if readonly %}#ws-progress{% endif %}" aria-label="مشاهده پرونده {{ s.user.name }}"></a>
+<div class="sc2-top"><span class="sc2-avatar" aria-hidden="true">{% if row.avatar_url %}<img src="{{ row.avatar_url }}" alt="" loading="lazy" width="60" height="60">{% else %}{{ s.user.name|slice:":1" }}{% endif %}</span>
+{% if p and not plan_off %}<div class="sc2-stats"><span class="sc2-st" title="مطالعهٔ این روز"><i class="sc2-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>{{ p.today.done_label }}</span>
+<span class="sc2-st" title="کارهای انجام‌شدهٔ این روز"><i class="sc2-ico sc2-ico--sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i>{{ p.today.items_done|fa_num }}</span>
+<span class="sc2-pct sc2-pct--{% if p.today.percent >= 70 %}ok{% elif p.today.percent >= 35 %}mid{% else %}low{% endif %}" title="درصد اجرای برنامهٔ این روز">{{ p.today.percent_label }}</span></div>{% endif %}</div>
+{% if row.label %}<span class="sc2-label">{{ row.label }}</span>{% endif %}{% if row.feedback.pending %}<span class="sc2-fb">{{ row.feedback.pending|fa_num }} ایراد در انتظار تأیید</span>{% endif %}
+<b class="sc2-name">{{ s.user.name }}</b>
+{% if not readonly %}<button class="sc2-kebab" type="button" data-sheet="sheet-{{ s.id }}" aria-haspopup="dialog" aria-label="گزینه‌های {{ s.user.name }}"><i></i><i></i><i></i></button>
+{% endif %}</article>
+{% if not readonly %}<dialog class="cd-sheet" id="sheet-{{ s.id }}" aria-labelledby="sheet-t-{{ s.id }}">
+<div class="cds-head"><h3 id="sheet-t-{{ s.id }}">{{ s.user.name }}</h3><button class="cds-x" type="button" data-sheet-close aria-label="بستن">×</button></div>
+<nav class="cds-menu" aria-label="گزینه‌های {{ s.user.name }}">
+<a href="/students/{{ s.id }}">پرونده</a>
+{% if not plan_off %}<a href="/students/{{ s.id }}#ws-plan">برنامه دادن</a><a href="/students/{{ s.id }}?report=1#ws-progress">گزارش</a>{% endif %}
+<a href="/students/{{ s.id }}/exams">تحلیل آزمون</a>
+{% if not plan_off %}<form method="post" action="/counselor/sessions/instant" data-confirm="یک جلسهٔ فوری برای {{ s.user.name }} ثبت شود؟"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="student_id" value="{{ s.id }}"><button type="submit">جلسه فوری</button></form>{% endif %}
+{% if sms_access %}<a href="/sms">گزارش پیامکی به اولیا</a>{% endif %}
+<form method="post" action="/counselor/students/{{ s.id }}/delete" data-confirm="دانش‌آموز «{{ s.user.name }}» برای همیشه حذف شود؟ پرونده، برنامه و آزمون‌هایش پاک می‌شود."><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="cds-danger" type="submit">حذف دانش‌آموز</button></form>
+</nav>
+<details class="cds-edit"><summary>ویرایش نام، پایه و رشته</summary>
+<form method="post" action="/counselor/students/{{ s.id }}/set-info"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">{% if next_page %}<input type="hidden" name="next" value="{{ next_page }}">{% endif %}
+<label>نام و نام خانوادگی<input type="text" name="new_name" value="{{ s.user.name }}" maxlength="150" required></label>
+<label>پایه<select name="grade_level"><option value="">ثبت‌نشده</option>{% for g in grade_choices %}<option value="{{ g }}"{% if s.grade_level == g %} selected{% endif %}>{{ g }}</option>{% endfor %}{% if s.grade_level and s.grade_level not in grade_choices %}<option value="{{ s.grade_level }}" selected>{{ s.grade_level }}</option>{% endif %}</select></label>
+<label>رشته<select name="field_of_study"><option value="">ثبت‌نشده</option>{% for f in field_choices %}<option value="{{ f }}"{% if row.field == f %} selected{% endif %}>{{ f }}</option>{% endfor %}{% if row.field and row.field not in field_choices %}<option value="{{ row.field }}" selected>{{ row.field }}</option>{% endif %}</select></label>
+<button type="submit">ذخیره</button></form></details>
+<div class="cds-chips" aria-label="پیام‌های آماده"><button type="button" data-react="آفرین عزیزم ❤️">آفرین عزیزم ❤️</button><button type="button" data-react="درود به شرفت 👌">درود به شرفت 👌</button><button type="button" data-react="خسته نباشی">خسته نباشی</button><button type="button" data-react="گزارشت عالی بود عزیزم">گزارشت عالی بود عزیزم</button></div>
+<form class="cds-react" method="post" action="/students/{{ s.id }}/react"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><label class="cds-lbl" for="react-{{ s.id }}">واکنش به عملکرد</label><div class="cds-row"><input id="react-{{ s.id }}" name="text" maxlength="200" autocomplete="off" placeholder="پیامت را بنویس…" required><button class="cds-send" type="submit" aria-label="ارسال">←</button></div></form>
+</dialog>{% endif %}
+{% endwith %}

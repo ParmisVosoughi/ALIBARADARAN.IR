@@ -1,0 +1,46 @@
+/* پنل پیامک — فقط روی توکن‌های style.css سوار است (style.css بدون تغییر می‌ماند) */
+.sms-grid{display:grid;gap:var(--s-5,20px);grid-template-columns:1fr;align-items:start;margin-bottom:var(--s-5,20px)}
+@media(min-width:900px){.sms-grid{grid-template-columns:1fr 1fr}}
+.sms-form textarea{width:100%;min-height:150px;resize:vertical;line-height:1.9}
+.sms-meter{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;color:var(--text-2);font-size:13.5px}
+.sms-meter b{color:var(--text-y));font-variant-numeric:tabular-nums}
+.sms-meter .is-over{color:var(--danger)}
+.sms-audience{display:grid;gap:8px;margin-bottom:12px}
+.sms-option{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);cursor:pointer;font-weight:600}
+.sms-option:has(input:checked){border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-ring)}
+.sms-option select{flex:1 1 160px;min-width:0}
+.sms-pick[hidden]{display:none}
+.sms-pick-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sms-pick-tools input[type=search]{flex:1 1 180px;min-width:0}
+.sms-list{display:grid;gap:6px;max-height:340px;overflow:auto;padding:2px}
+.sms-student{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);cursor:pointer}
+.sms-student[hidden]{display:none}
+.sms-student:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.sms-student.is-invalid{opacity:.6;cursor:not-allowed}
+.sms-student input{flex:none}
+.sms-student-main{display:flex;flex-direction:column;min-width:0}
+.sms-student-main b{overflow-wrap:anywhere}
+.sms-submit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:var(--s-5,20px);border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sms-summary{color:var(--text-2);font-weight:600}
+.sms-summary b{color:var(--text-y))}
+.sms-access{display:flex;flex-wrap:wrap;gap:10px 16px}
+.sms-access-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sms-access-who{min-width:0;overflow-wrap:anywhere}
+.sms-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel-alt);line-height:1.9;font:inherit}
+.sms-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 var(--s-4,16px)}
+.sms-stat{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sms-stat span{display:block;color:var(--muted);font-size:13px}
+.sms-stat b{font-size:20px}
+.badge.sms-sent{background:var(--success-soft);color:var(--success)}
+.badge.sms-partial{background:var(--warning-soft);color:var(--warning,var(--text-2))}
+.badge.sms-failed{background:var(--danger-soft);color:var(--danger)}
+.sms-err{color:var(--danger);font-size:12.5px}
+.sms-pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:var(--s-4,16px)}
+@media(max-width:560px){.sms-submit .button,.sms-submit button{width:100%}}
+
+.badge.sms-pending{background:var(--warning-soft);color:var(--warning,var(--text-2))}
+.badge.sms-rejected{background:var(--danger-soft);color:var(--danger)}
+.sms-decide{display:flex;flex-wrap:wrap;gap:var(--s-3,12px);align-items:flex-end}
+.sms-decide form{display:flex;flex-wrap:wrap;gap:var(--s-2,8px);align-items:flex-end}
+.sms-clear{display:flex;justify-content:flex-end;margin-bottom:var(--s-3,12px)}
+.sms-approval-note{border:1px dashed var(--border-strong);border-radius:var(--r-md,12px);padding:var(--s-3,12px)}

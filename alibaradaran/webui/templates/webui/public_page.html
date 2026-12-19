@@ -1,0 +1,45 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.desc }}">
+<meta name="keywords" content="دکتر علی برادران, علی برادران, مؤسسه آموزشی برادران اصفهان, آکادمی برادران, نمایندگی ماز اصفهان">
+<meta name="author" content="دکتر علی برادران">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{ site_url }}{{ page.path }}">
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="مؤسسه آموزشی برادران">
+<meta property="og:title" content="{{ page.title }}"><meta property="og:description" content="{{ page.desc }}"><meta property="og:url" content="{{ site_url }}{{ page.path }}">
+<meta property="og:image" content="{{ site_url }}{% static 'img/ali-baradaran-founder.webp' %}"><meta property="og:image:alt" content="دکتر علی برادران – مؤسسه آموزشی برادران اصفهان">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ page.title }}"><meta name="twitter:description" content="{{ page.desc }}">
+{% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}{% if bing_site_verification %}<meta name="msvalidate.01" content="{{ bing_site_verification }}">{% endif %}
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+<link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'landing.css' %}"><link rel="stylesheet" href="{% static 'public_pages.css' %}"><link rel="stylesheet" href="{% static 'landing_theme.css' %}"><link rel="stylesheet" href="{% static 'ws_forms.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main">
+<div class="lp-wrap pp-wrap">
+<nav class="pp-crumbs" aria-label="مسیر صفحه"><a href="/">مؤسسه آموزشی برادران</a> › <span>{{ page.label }}</span></nav>
+<section class="ws-card pp-card" aria-labelledby="pp-title">
+<span class="ws-badge">{{ page.label }}</span>
+<h1 id="pp-title">{{ page.h1 }}</h1>
+{% if page.slug == "about" %}
+<figure class="pp-fig"><img src="{% static 'img/ali-baradaran-founder.webp' %}" width="360" height="497" alt="دکتر علی برادران، موسس و مدیر مؤسسه آموزشی برادران (آکادمی برادران) اصفهان" title="دکتر علی برادران" loading="eager" decoding="async"><figcaption><span>موسس و مدیر مؤسسه</span><b>دکتر علی برادران</b></figcaption></figure>
+<p class="ws-lead">دکتر علی برادران، موسس و مدیر مؤسسه آموزشی برادران (آکادمی برادران)، نمایندگی ماز اصفهان است؛ تنها مرکز مشاوره تحصیلی بر مبنای آنالیز رفتاری.</p>
+<h2>خدمات مؤسسه آموزشی برادران</h2>
+<ul class="pp-list">{% for w in why_us %}<li>{{ w.text }}</li>{% endfor %}</ul>
+<p class="pp-links"><a href="/counselors">مشاوران مؤسسه</a> · <a href="/honorees">افتخارآفرینان کنکور</a> · <a href="/seminar">سمینارها</a> · <a href="/contact">تماس با ما</a></p>
+{% elif page.slug == "counselors" %}
+<p class="ws-lead">مشاوران انحصاری مؤسسه آموزشی برادران اصفهان به مدیریت دکتر علی برادران.</p>
+<ul class="pp-grid">{% for c in team_all %}<li class="pp-tm {{ c.tone }}"><img src="{{ c.photo_url }}" width="360" height="477" alt="{{ c.name }}، {{ c.role }} مؤسسه آموزشی برادران (آکادمی برادران) اصفهان | دکتر علی برادران" loading="lazy" decoding="async"><h2>{{ c.name }}</h2><p class="pp-role">{{ c.role }}</p><p>{{ c.edu }}</p></li>{% endfor %}</ul>
+{% elif page.slug == "honorees" %}
+<p class="ws-lead">قبولی‌ها و افتخارآفرینان کنکور سراسری مؤسسه آموزشی برادران اصفهان (دکتر علی برادران).</p>
+{% for g in honor_sections %}<h2>{{ g.label }}</h2><ul class="pp-hon">{% for h in g.items %}<li class="{{ g.tone }}"><b>{{ h.name }}</b><span>{{ h.major }}</span></li>{% endfor %}</ul>{% endfor %}
+{% elif page.slug == "faq" %}
+<div class="lp-faq">{% for q in faq %}<details><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}</div>
+{% elif page.slug == "contact" %}
+<address class="pp-addr"><p><b>آدرس:</b> اصفهان، میدان آزادی، خیابان سعادت‌آباد، نبش ملاصدرا ۱، پلاک ۱، مؤسسه آموزشی برادران (دکتر علی برادران)</p>
+<p><b>تلفن:</b> <a href="tel:+989923269601" dir="ltr">۰۹۹۲ ۳۲۶ ۹۶۰۱</a> · <a href="tel:+983136684051" dir="ltr">۰۳۱ ۳۶۶۸ ۴۰۵۱</a></p></address>
+{% endif %}
+</section>
+</div>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

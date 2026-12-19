@@ -1,0 +1,25 @@
+/* بخش‌های مدیریتی مدیر فنی: تب‌های هر بخش + «مدیریت مشاوران» (هم‌سبک پنل پیامک) — فقط روی توکن‌های style.css */
+.hub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s-5,20px)}
+.hub-tab{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);color:var(--text-2);font-weight:600;text-decoration:none}
+.hub-tab:hover{border-color:var(--primary)}
+.hub-tab.is-active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark,var(--text));box-shadow:0 0 0 3px var(--primary-ring)}
+
+.sa-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:var(--s-4,16px)}
+.sa-tools input[type=search]{flex:1 1 220px;min-width:0}
+.sa-grid{display:grid;gap:var(--s-4,16px);grid-template-columns:1fr}
+@media(min-width:900px){.sa-grid{grid-template-columns:1fr 1fr}}
+.sa-card{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sa-card[hidden]{display:none}
+.sa-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sa-who{min-width:0;overflow-wrap:anywhere}
+.sa-who b{display:block}
+.sa-count{white-space:nowrap}
+.sa-perms{display:grid;gap:8px}
+.sa-perm{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);cursor:pointer}
+.sa-perm:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.sa-perm input{flex:none;margin-top:4px}
+.sa-perm-text{display:flex;flex-direction:column;min-width:0}
+.sa-perm-text b{font-weight:700}
+.sa-perm-text small{color:var(--muted);line-height:1.7}
+.sa-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+@media(max-width:560px){.sa-foot .button,.sa-foot button{width:100%}}

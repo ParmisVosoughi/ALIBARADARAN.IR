@@ -1,0 +1,9 @@
+services:
+  web:
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECURE_COOKIES: "0"
+      DEMO_SEED: "1"
+    volumes:
+      - .:/app

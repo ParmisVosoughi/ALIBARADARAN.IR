@@ -1,0 +1,12 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<title>پنل همایش | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'conference/admin.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="scanner" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">اسکنر</span><h1>پنل همایش</h1><p>ثبت‌نامی‌ها را ببینید، با اسکن QR بلیط حضور را ثبت کنید و خروجی اکسل حاضرین بگیرید.</p></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>همایش</th><th>نفرات</th><th>حاضرین</th><th>اقدام</th></tr></thead><tbody>
+{% for it in items %}<tr><td data-label="همایش"><b>{{ it.s.title }}</b></td><td data-label="نفرات">{{ it.total|fa_num }}</td><td data-label="حاضرین">{{ it.done|fa_num }}</td><td data-label="اقدام"><a class="button sm primary" href="/conference/{{ it.s.id }}/registrations">ثبت‌نامی‌ها و حضور</a> <a class="button sm" href="/conference/{{ it.s.id }}/attendance.xlsx">خروجی اکسل حاضرین</a></td></tr>
+{% empty %}<tr><td colspan="4"><div class="empty-state"><h2>همایشی وجود ندارد</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

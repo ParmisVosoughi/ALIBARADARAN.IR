@@ -1,0 +1,52 @@
+/* کارت سه‌بعدی شماره کارت (سمینار / همایش) */
+.pay-card-stage{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;--lift:0px;position:relative;width:100%;max-width:400px;margin:10px auto 16px;perspective:1100px;padding-bottom:26px}
+.pay-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;aspect-ratio:1.586/1;min-height:200px;padding:20px 22px;border-radius:22px;color:#f4f6ff;text-align:left;overflow:hidden;isolation:isolate;
+background:radial-gradient(120% 90% at 0% 0%,#4a63c9 0%,rgba(74,99,201,0) 55%),radial-gradient(90% 80% at 100% 100%,#7b3fb0 0%,rgba(123,63,176,0) 60%),linear-gradient(135deg,#1b2a6b 0%,#233677 45%,#111a45 100%);
+border:1px solid rgba(255,255,255,.18);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(calc(var(--lift)*-1));transition:transform .18s ease-out,box-shadow .25s ease;will-change:transform;
+box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 18px 30px -12px rgba(15,23,70,.55),0 34px 60px -24px rgba(15,23,70,.5)}
+.pay-card-stage.is-active .pay-card{--lift:6px;transition:transform .08s linear,box-shadow .25s ease;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 26px 40px -14px rgba(15,23,70,.6),0 50px 80px -26px rgba(15,23,70,.55)}
+.pay-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.35;mix-blend-mode:overlay;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,rgba(255,255,255,0) 2px 7px)}
+.pay-card-stage .pay-card__shine{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
+.pay-card-stage.is-active .pay-card__shine{opacity:1}
+.pay-card-stage .pay-card__ring{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.05)}
+.pay-card>*{position:relative;z-index:1}
+.pay-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateZ(22px)}
+.pay-card-stage .pay-card__bank{font-size:15px;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pay-card__nfc{opacity:.85}
+.pay-card__chip{transform:translateZ(26px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.pay-card-stage .pay-card__number{font-size:clamp(19px,5.4vw,25px);font-weight:800;letter-spacing:.09em;direction:ltr;user-select:all;transform:translateZ(34px);text-shadow:0 1px 0 rgba(255,255,255,.25),0 3px 8px rgba(0,0,0,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay-card__bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;transform:translateZ(24px)}
+.pay-card__holder{display:grid;gap:2px;min-width:0;text-align:right}
+.pay-card-stage .pay-card__holder small{font-size:10.5px;opacity:.7}
+.pay-card-stage .pay-card__holder b{font-size:14px;font-weight:700;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pay-card-stage .pay-card__copy{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s ease,transform .15s ease,border-color .2s ease}
+.pay-card-stage .pay-card__copy:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+.pay-card__copy:active{transform:scale(.96)}
+.pay-card__copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pay-card-stage .pay-card__copy.is-done{background:#1f9d62;border-color:#7be0ae}
+.pay-card-stage .pay-card__shadow{position:absolute;left:8%;right:8%;bottom:6px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(10,16,50,.5),rgba(10,16,50,0) 70%);filter:blur(6px);transform:translateX(calc(var(--ry)*-1.2)) scaleX(calc(1 - (var(--lift)/60)));opacity:.8;transition:transform .18s ease-out,opacity .25s ease;pointer-events:none}
+.pay-card-stage.is-active .pay-card__shadow{opacity:1}
+.pay-card-stage .pay-card__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes pay-card-float{0%,100%{transform:rotateX(2deg) rotateY(-3deg)}50%{transform:rotateX(-2deg) rotateY(3deg) translateY(-3px)}}
+.pay-card-stage:not(.is-active):not(.is-static) .pay-card{animation:pay-card-float 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pay-card-stage .pay-card{animation:none!important;transition:none}.pay-card__shine{display:none}}
+@media (max-width:420px){.pay-card{padding:16px;min-height:190px}}
+.pay-card-stage .pay-card__copy span{font-size:13px}
+
+/* ریسپانسیو: کارت همیشه داخل کادر والد می‌ماند (حتی داخل grid/flex و روی موبایل‌های کوچک) */
+.pay-card-stage{box-sizing:border-box;min-width:0;max-width:min(400px,100%);justify-self:stretch;align-self:stretch;container-type:inline-size;overflow:visible}
+.pay-card{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+.pay-card-stage .pay-card__number{max-width:100%;overflow:hidden;text-overflow:clip;font-size:clamp(14px,5.4vw,25px);letter-spacing:.06em}
+@supports (width:1cqw){
+.pay-card-stage .pay-card__number{font-size:clamp(13px,calc((100cqw - 44px) / 13.4),25px)}
+}
+.pay-card__top,.pay-card__bottom{min-width:0}
+.pay-card__bank{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:420px){
+.pay-card-stage{margin:8px auto 12px;padding-bottom:20px}
+.pay-card{padding:14px;gap:10px;min-height:0;border-radius:18px}
+.pay-card__chip{width:40px;height:30px}
+.pay-card-stage .pay-card__copy{padding:7px 11px;font-size:12px}
+.pay-card-stage .pay-card__holder b{font-size:13px}
+}
+@media (max-width:340px){.pay-card{padding:12px}.pay-card__nfc{display:none}.pay-card-stage .pay-card__number{letter-spacing:.03em}}

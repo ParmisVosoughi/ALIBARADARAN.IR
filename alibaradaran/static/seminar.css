@@ -1,0 +1,195 @@
+/* سمینارها — فقط روی توکن‌ها و کامپوننت‌های style.css سوار است */
+.sem-steps{display:flex;align-items:center;gap:var(--s-2,8px);margin:0 0 var(--s-5,20px);padding:0;list-style:none}
+.sem-steps li{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--muted);font-weight:700;font-size:13px}
+.sem-steps li::after{content:"";flex:1;height:2px;background:var(--border-strong);border-radius:2px}
+.sem-steps li:last-child{flex:0 0 auto}.sem-steps li:last-child::after{display:none}
+.sem-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel-alt);color:var(--text-2);flex:none}
+.sem-steps li.is-active{color:var(--text-y)}
+.sem-steps li.is-active b,.sem-steps li.is-done b{background:var(--primary);color:var(--on-primary)}
+.sem-steps li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sem-step{display:none}.sem-step.is-active{display:block}
+.sem-grades{display:flex;flex-wrap:wrap;gap:8px}
+.sem-grades .option{flex:0 0 auto;padding:8px 14px;min-height:0}
+.sem-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sem-seg .option{justify-content:center;font-weight:700}
+.sem-seg .option:has(input:checked){background:var(--primary);color:var(--on-primary);border-color:var(--primary-dark)}
+.sem-seg input{position:absolute;opacity:0;pointer-events:none}
+.sem-err{color:var(--danger);font-size:12.5px;font-weight:600}
+.sem-time{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4,16px)}
+.sem-design{display:grid;gap:var(--s-5,20px);grid-template-columns:1fr}
+.sem-fields{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sem-field{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel);cursor:pointer}
+.sem-field.is-selected{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-ring)}
+.sem-field-main{flex:1;min-width:0}.sem-field-main b{display:block;overflow-wrap:anywhere}
+.sem-field-main small{color:var(--muted)}
+.sem-field-acts{display:flex;gap:6px;flex:none}
+.sem-field-acts button{min-height:34px;padding:4px 10px;font-size:13px}
+.sem-add{width:100%;border-style:dashed}
+.sem-poster{display:block;width:100%;max-width:240px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-md,12px);border:1px solid var(--border)}
+.sem-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex:none}
+.sem-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:var(--s-5,20px)}
+.sem-nav .actions{display:flex;flex-wrap:wrap;gap:10px}
+.sem-access{display:flex;flex-wrap:wrap;gap:10px 16px}
+.sem-access form{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sem-row-title{display:flex;align-items:center;gap:12px;min-width:0}
+.sem-inline{display:inline}
+.badge.published{background:var(--success-soft);color:var(--success)}
+@media(min-width:900px){.sem-design{grid-template-columns:1.2fr 1fr;align-items:start}}
+@media(max-width:560px){.sem-steps li span{display:none}.sem-nav .actions,.sem-nav .button,.sem-nav button{width:100%}}
+.sem-fee-toggle{font-weight:700}
+.sem-fee [hidden]{display:none}
+.sem-card-img{display:block;width:100%;max-width:320px;border-radius:var(--r-md,12px);border:1px solid var(--border)}
+.sem-public{max-width:720px;margin-inline:auto}
+.sem-pay{display:grid;gap:10px}
+.sem-pay-card{font-size:22px;font-weight:800;letter-spacing:.08em;text-align:center;padding:14px;border-radius:var(--r-md,12px);background:var(--panel-alt);user-select:all}
+.badge.pending{background:var(--warning-soft,#e7ebf8);color:var(--warning,#1a2c67)}
+.badge.approved{background:var(--success-soft);color:var(--success)}
+.badge.rejected{background:var(--danger-soft,#fde4e4);color:var(--danger)}
+
+/* صفحه‌های عمومی سمینار: هم‌قالب سایر صفحه‌های عمومی (روی .ws-* از public_pages.css و توکن‌های --l-* از landing.css) */
+.ws-wrap .sem-ws-poster { margin: 0 0 var(--s-5, 20px); border-radius: 20px; overflow: hidden; background: var(--l-wash); border: 1px solid var(--l-line); display: grid; place-items: center; }
+.ws-wrap .sem-ws-poster img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; }
+.ws-card .sem-ws-info { margin-bottom: var(--s-5, 20px); }
+.sem-ws-meta { margin: 0; display: grid; gap: 8px; }
+.sem-ws-meta > div { display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; line-height: 1.9; }
+.sem-ws-meta dt { flex: none; min-width: 6em; font-weight: 800; color: var(--text-y); }
+.sem-ws-meta dd { margin: 0; font-weight: 700; color: var(--l-ink); overflow-wrap: anywhere; }
+.ws-card .sem-ws-cardno { font-size: 20px; font-weight: 800; letter-spacing: .08em; user-select: all; }
+.ws-card .sem-ws-pay .sem-card-img { max-width: 100%; }
+.ws-done .sem-ws-info { width: 100%; text-align: start; }
+.ws-form textarea, .ws-form select { width: 100%; }
+
+/* انتخابگر تاریخ شمسی (دکمه‌ها استایل عمومی button سایت را خنثی می‌کنند) */
+.pk-input{cursor:pointer;caret-color:transparent}
+.pk-pop{position:absolute;z-index:1000;width:300px;max-width:calc(100vw - 16px);box-sizing:border-box;background:#fff;border:1px solid var(--border-strong);border-radius:16px;box-shadow:0 16px 40px rgba(29,33,69,.20);padding:14px;direction:rtl}
+.pk-pop[hidden]{display:none}
+.pk-pop button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:inherit;color:var(--text)}
+.pk-pop button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.pk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pk-head b{font-size:15px;color:var(--text)}
+.pk-pop .pk-nav{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--panel-soft);font-size:20px;line-height:1}
+.pk-pop .pk-nav:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.pk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.pk-wd{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.pk-pop .pk-day{height:36px;display:grid;place-items:center;border-radius:10px;font-size:14px;font-weight:600}
+.pk-pop .pk-day:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.pk-pop .pk-day.is-today{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pk-pop .pk-day.is-sel,.pk-pop .pk-day.is-sel:hover{background:var(--primary);color:var(--on-primary)}
+.pk-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.pk-pop .pk-link{padding:4px 8px;border-radius:8px;color:var(--text-y);font-weight:700;font-size:13px}
+.pk-pop .pk-link:hover{background:var(--primary-soft)}
+/* فهرست سمینارهای اضافه‌شده */
+.sem-added{margin-top:var(--s-5,20px)}
+.sem-added-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sem-added-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sem-added-list li.is-current{border-color:var(--primary);background:var(--primary-soft)}
+.sem-added-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sem-added-main b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.sem-added-list li{flex-wrap:wrap}}
+
+.sem-note{display:flex;flex-direction:column;gap:2px;margin:0 0 var(--s-4,16px);padding:12px 14px;border:1px solid var(--primary-ring,#cfcbff);border-radius:var(--r-md,12px);background:var(--primary-soft);color:var(--text-2);font-size:14px}
+.sem-note b{color:var(--text-y)}
+
+.sem-summary{background:#fdecec;border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px 16px;margin:0 0 var(--s-5,20px);font-size:13.5px}
+.sem-summary ul{margin:6px 0 0;padding-inline-start:20px}
+.sem-invalid:is(input,textarea,select){border-color:var(--danger)!important;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+.sem-field.sem-invalid{border-color:var(--danger)}
+.sem-grades.sem-invalid{outline:1px solid var(--danger);border-radius:10px;padding:6px}
+
+/* انتخاب با عکس: سازنده فرم */
+.sem-items{display:grid;gap:10px}
+.sem-items-title{font-weight:800}
+.sem-items-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sem-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:var(--r-md,12px);background:var(--panel)}
+.sem-item input[type=text]{flex:1;min-width:0}
+.sem-item-pic{flex:none;width:64px;height:84px;padding:0;border:1.5px dashed var(--border);border-radius:10px;background:var(--panel);cursor:pointer;display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--muted)}
+.sem-item-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sem-item .danger{min-height:34px;padding:4px 10px;font-size:13px;flex:none}
+/* انتخاب با عکس: صفحهٔ ثبت‌نام */
+.ws-prodset{border:0;margin:0;padding:0;min-width:0}
+.ws-prodset legend{padding:0;margin-bottom:10px;font-weight:800;color:var(--l-ink)}
+.ws-prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ws-prod{position:relative;display:block;cursor:pointer}
+.ws-prod input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ws-prod-card{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:10px;border-radius:16px;border:2px solid var(--l-line);background:var(--l-card);text-align:center;transition:border-color .18s,box-shadow .18s,transform .18s}
+.ws-prod-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--l-wash)}
+.ws-prod-card b{font-size:14px;line-height:1.7;color:var(--l-ink)}
+.ws-prod-tick{position:absolute;inset-block-start:14px;inset-inline-start:14px;width:28px;height:28px;border-radius:50%;display:none;place-items:center;font-style:normal;font-weight:800;color:var(--on-primary);background:var(--l-a,#635af0);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.ws-prod:hover .ws-prod-card{transform:translateY(-2px);border-color:var(--l-a,#635af0)}
+.ws-prod input:checked + .ws-prod-card{border-color:var(--l-a,#635af0);box-shadow:0 0 0 4px color-mix(in srgb,var(--l-a,#635af0) 22%,transparent)}
+.ws-prod input:checked + .ws-prod-card .ws-prod-tick{display:grid}
+.ws-prod input:focus-visible + .ws-prod-card{outline:3px solid var(--l-a,#635af0);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ws-prod-card{transition:none}.ws-prod:hover .ws-prod-card{transform:none}}
+
+/* سؤال چندگزینه‌ای (یک پاسخ / چند پاسخ): صفحهٔ ثبت‌نام */
+.ws-choiceset{border:0;margin:0;padding:0;min-width:0}
+.ws-choiceset legend{padding:0;margin-bottom:10px;font-weight:800;color:var(--l-ink)}
+.ws-choices{display:grid;gap:8px}
+.ws-choice{position:relative;display:block;cursor:pointer}
+.ws-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ws-choice-box{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:2px solid var(--l-line);background:var(--l-card);color:var(--l-ink);line-height:1.7;transition:border-color .18s,box-shadow .18s,background .18s}
+.ws-choice-box::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--l-line);background:var(--l-card);border-radius:50%;transition:border-color .18s,background .18s,box-shadow .18s}
+.ws-choice input[type=checkbox] + .ws-choice-box::before{border-radius:5px}
+.ws-choice:hover .ws-choice-box{border-color:var(--l-a,#635af0)}
+.ws-choice input:checked + .ws-choice-box{border-color:var(--l-a,#635af0);box-shadow:0 0 0 3px color-mix(in srgb,var(--l-a,#635af0) 18%,transparent)}
+.ws-choice input:checked + .ws-choice-box::before{border-color:var(--l-a,#635af0);background:var(--l-a,#635af0);box-shadow:inset 0 0 0 3px var(--l-card)}
+.ws-choice input[type=checkbox]:checked + .ws-choice-box::before{box-shadow:none}
+.ws-choice input:focus-visible + .ws-choice-box{outline:3px solid var(--l-a,#635af0);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ws-choice-box,.ws-choice-box::before{transition:none}}
+
+/* پیامک خودکار */
+.sem-sms-toggle{font-weight:700}
+.sem-sms [hidden]{display:none}
+.sem-sms-event{display:flex;flex-direction:column;gap:var(--s-2,8px);padding:var(--s-3,12px);border:1px solid var(--border-strong);border-radius:var(--r-md,12px)}
+.sem-sms-text textarea{width:100%;min-height:84px}
+.sem-sms code{font-size:12px;padding:1px 6px;border-radius:6px;background:var(--surface-2,rgba(127,127,127,.12))}
+.sem-sms-warn{color:var(--danger,#b42318);font-weight:700}
+
+/* ───── پاسخ‌دهی به فرم: کارت‌های جدا برای هر سؤال، مثل Google Forms ───── */
+.ws-form .gf-q{display:grid;gap:10px;padding:18px 20px;border-radius:14px;border:1px solid var(--l-line);background:var(--l-card);color:var(--l-ink);transition:border-color .18s,box-shadow .18s;min-width:0}
+.ws-form .gf-q:focus-within{border-inline-start:4px solid var(--l-a);box-shadow:0 2px 10px color-mix(in srgb,var(--l-a) 16%,transparent)}
+.ws-form .gf-q.is-err{border-color:var(--danger,#d23b2f);box-shadow:0 0 0 1px var(--danger,#d23b2f)}
+.ws-form .gf-set{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+.ws-form .gf-set legend{display:grid;gap:4px;padding:0;margin-bottom:6px;width:100%}
+.ws-form .gf-lab{display:grid;gap:4px}
+.gf-title{font-weight:700;font-size:16px;line-height:1.9;color:var(--l-ink)}
+.gf-star{color:var(--danger,#d23b2f);margin-inline-start:4px;font-weight:800}
+.gf-help{font-size:13px;line-height:1.8;color:var(--l-ink2);font-weight:400}
+.gf-err{display:block;color:var(--danger,#d23b2f);font-size:13px;font-weight:600}
+.ws-form .gf-input{width:100%;border:0;border-bottom:1.5px solid var(--l-line);border-radius:0;background:transparent;box-shadow:none;padding:8px 2px;font:inherit;color:var(--l-ink);outline:0;transition:border-color .18s,box-shadow .18s}
+.ws-form .gf-input:focus{border-bottom-color:var(--l-a);box-shadow:0 1.5px 0 var(--l-a)}
+.ws-form .gf-input[aria-invalid="true"]{border-bottom-color:var(--danger,#d23b2f)}
+.ws-form textarea.gf-input{resize:vertical;min-height:72px}
+.ws-form .gf-select{border:1.5px solid var(--l-line);border-radius:10px;padding:10px 12px;background:var(--l-card)}
+.gf-clear{justify-self:start;border:0;background:none;padding:2px 0;color:var(--l-ink2);font-size:13px;cursor:pointer;text-decoration:underline}
+.gf-clear:hover{color:var(--danger,#d23b2f)}
+.gf-clear[hidden]{display:none}
+
+/* گزینه‌های چندگزینه‌ای: مثل صفحهٔ آزمون‌های درسی (دایرهٔ شماره‌دار + کادر) */
+.gfc-list{display:grid;gap:8px}
+.gfc{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l-line);border-radius:14px;cursor:pointer;line-height:1.9;color:var(--l-ink);background:var(--l-card)}
+.gfc:hover{border-color:var(--l-a);background:color-mix(in srgb,var(--l-a) 8%,var(--l-card))}
+.gfc input{position:absolute;opacity:0;pointer-events:none}
+.gfc-badge{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--l-ink2);font-weight:700;font-size:13px}
+.gfc--multi .gfc-badge{border-radius:8px}
+.gfc:has(input:checked){border-color:var(--l-a);background:color-mix(in srgb,var(--l-a) 10%,var(--l-card))}
+.gfc input:checked + .gfc-badge{background:var(--l-a);border-color:var(--l-a);color:var(--on-primary)}
+.gfc:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--l-a) 40%,transparent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ws-form .gf-q,.ws-form .gf-input{transition:none}}
+
+.sem-opt{display:grid;gap:8px;padding:10px 12px;border:1px dashed var(--line,rgba(127,127,127,.35));border-radius:14px}
+.sem-opt-sw{font-weight:700}
+.sem-opt:not(:has(.sem-opt-sw input:checked)) .sem-opt-body{display:none}
+.sem-opt:not(:has(.sem-opt-sw input:checked)){opacity:.8}
+
+/* کادر دلیل/توضیح بعد از انتخاب گزینهٔ تعیین‌شده */
+.ws-form .gf-why{display:grid;gap:6px;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px dashed var(--l-a);background:color-mix(in srgb,var(--l-a) 6%,var(--l-card))}
+.ws-form .gf-why[hidden]{display:none}
+.gf-title--sm{font-size:14px}
+.ws-form .gf-why textarea.gf-input{border:1.5px solid var(--l-line);border-radius:10px;padding:8px 10px;background:var(--l-card)}
+.sem-why{display:grid;gap:8px;margin-top:4px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--r-md,12px)}
+.sem-why[hidden]{display:none}
+.sem-why-trig{display:flex;flex-wrap:wrap;gap:8px}
+.sem-why-trig label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;cursor:pointer}
+
+.sem-grade-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.sem-grade-add input{flex:1;min-width:180px}

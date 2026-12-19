@@ -1,0 +1,19 @@
+/* انتخابگر تاریخ شمسی (دکمه‌ها استایل عمومی button سایت را خنثی می‌کنند) */
+.pk-input{cursor:pointer;caret-color:transparent}
+.pk-pop{position:absolute;z-index:1000;width:300px;max-width:calc(100vw - 16px);box-sizing:border-box;background:#fff;border:1px solid var(--border-strong);border-radius:16px;box-shadow:0 16px 40px rgba(29,33,69,.20);padding:14px;direction:rtl}
+.pk-pop[hidden]{display:none}
+.pk-pop button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:inherit;color:var(--text)}
+.pk-pop button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.pk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pk-head b{font-size:15px;color:var(--text)}
+.pk-pop .pk-nav{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--panel-soft);font-size:20px;line-height:1}
+.pk-pop .pk-nav:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.pk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.pk-wd{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.pk-pop .pk-day{height:36px;display:grid;place-items:center;border-radius:10px;font-size:14px;font-weight:600}
+.pk-pop .pk-day:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.pk-pop .pk-day.is-today{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pk-pop .pk-day.is-sel,.pk-pop .pk-day.is-sel:hover{background:var(--primary);color:var(--on-primary)}
+.pk-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.pk-pop .pk-link{padding:4px 8px;border-radius:8px;color:var(--text-y);font-weight:700;font-size:13px}
+.pk-pop .pk-link:hover{background:var(--primary-soft)}

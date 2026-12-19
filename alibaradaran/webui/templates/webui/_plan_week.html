@@ -1,0 +1,29 @@
+{# جدول هفتگی برنامه (شنبه تا جمعه)؛ context: wk, student, can_edit, csrf_token_value #}
+<div class="wk" data-week="{{ wk.start }}">
+<div class="wk-bar">
+<div class="wk-nav"><a class="wk-nav-btn" href="{{ wk.prev_url }}" aria-label="هفتهٔ قبل">›</a><b class="wk-title">{{ wk.title }}</b><a class="wk-nav-btn" href="{{ wk.next_url }}" aria-label="هفتهٔ بعد">‹</a></div>
+<div class="wk-stats"><span class="wk-stat" title="جمع ساعت برنامهٔ این هفته"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>{{ wk.total_label }}</span><span class="wk-stat" title="انجام‌شده از کل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ wk.done_label }} از {{ wk.count_label }}</span>{% if not wk.is_current %}<a class="wk-today" href="{{ wk.today_url }}">این هفته</a>{% endif %}</div>
+</div>
+{% if wk.legend %}<div class="wk-legend" aria-label="راهنمای رنگ درس‌ها">{% for l in wk.legend %}<span class="wk-key"><i class="wk-dot t{{ l.tone }}"></i>{{ l.subject }}</span>{% endfor %}</div>{% endif %}
+<div class="wk-viewbar"><div class="wk-views" role="group" aria-label="نمای جدول"><button type="button" class="wk-vbtn is-active" data-view="table">جدولی</button><button type="button" class="wk-vbtn" data-view="week">هفتگی</button><button type="button" class="wk-vbtn" data-view="three">سه‌روزه</button></div><div class="wk-pager"><button type="button" class="wk-nav-btn wk-pg" data-three="-1" aria-label="روزهای قبل">›</button><button type="button" class="wk-nav-btn wk-pg" data-three="1" aria-label="روزهای بعد">‹</button></div></div>
+<div class="wk-days">
+{% for d in wk.days %}<section class="wk-day{% if d.is_today %} is-today{% endif %}{% if d.is_past %} is-past{% endif %}" id="wk-{{ d.key }}" aria-label="{{ d.name }} {{ d.date }}">
+<header class="wk-dh"><h3><a class="wk-dlink" href="/students/{{ student.id }}/plan/day/{{ d.key }}" title="باز کردن برنامهٔ این روز"><span class="wk-dname">{{ d.name }}</span> <span class="wk-ddate">{{ d.date }}</span></a>{% if d.is_today %}<em class="wk-badge">امروز</em>{% endif %}</h3>
+<div class="wk-dmeta">{% if d.total_label %}<span class="wk-chip" title="جمع ساعت این روز"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>{{ d.total_label }}</span>{% endif %}{% if d.count %}<span class="wk-chip{% if d.done == d.count %} is-ok{% endif %}" title="انجام‌شده از کل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ d.done_label }}/{{ d.count_label }}</span>{% endif %}{% if can_edit %}<button class="wk-moon" type="button" data-plan-add data-kind="night_quiz" data-date="{{ d.jalali }}" data-day="{{ d.name }} {{ d.date }}" aria-label="افزودن کوییز شبانه برای {{ d.name }} {{ d.date }}" title="کوییز شبانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button><button class="wk-plus" type="button" data-plan-add data-date="{{ d.jalali }}" data-day="{{ d.name }} {{ d.date }}" aria-label="افزودن برنامه برای {{ d.name }} {{ d.date }}">+</button>{% endif %}</div></header>
+<div class="wk-row">
+{% for it in d.items %}<article class="wk-card t{{ it.tone }}{% if it.done %} is-done{% endif %}{% if it.is_quiz %} is-quiz{% endif %}">
+<a class="wk-card-link" href="{{ it.url }}" title="{{ it.subject }}{% if it.time %} · {{ it.time }}{% endif %}{% if it.topic %} · {{ it.topic }}{% endif %}">
+{% if it.is_quiz %}<span class="wk-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>کوییز شبانه</span>{% endif %}<b class="wk-subj">{{ it.subject }}</b>{% if it.chapter %}<span class="wk-sub">{{ it.chapter }}</span>{% endif %}
+<span class="wk-dur">{{ it.duration }}</span>{% if it.time %}<span class="wk-time">{{ it.time }}</span>{% endif %}
+{% if it.kind %}<span class="wk-kind">{{ it.kind }}</span>{% endif %}{% if it.tests %}<span class="wk-cnt">{{ it.tests }} تست</span>{% endif %}{% if it.essays %}<span class="wk-cnt">{{ it.essays }} تشریحی</span>{% endif %}
+</a>
+{% if it.note %}<span class="wk-note" title="{{ it.note }}" aria-label="دارای توضیحات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6zM9 11h6M9 15h6"/></svg></span>{% endif %}{% if it.done %}<span class="wk-ok" title="انجام شد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{% endif %}
+{% if can_edit %}<button class="wk-copy" type="button" data-plan-copy data-action="/students/{{ student.id }}/plan/{{ it.id }}/copy" data-subject="{{ it.subject }}" aria-label="کپی {{ it.subject }}" title="کپی به روز دیگر"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>{% endif %}
+{% if can_edit and it.delete_url %}<form method="post" action="{{ it.delete_url }}" class="wk-del-form" data-confirm="این برنامه حذف شود؟"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="week" value="{{ wk.start }}"><button class="wk-del" type="submit" aria-label="حذف {{ it.subject }}" title="حذف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 11v5M13.5 11v5"/></svg></button></form>{% endif %}
+</article>{% endfor %}
+{% if can_edit %}<button class="wk-card wk-add" type="button" data-plan-add data-date="{{ d.jalali }}" data-day="{{ d.name }} {{ d.date }}"><span>افزودن</span><b>+</b></button>{% elif not d.items %}<span class="wk-empty">برنامه‌ای ثبت نشده است.</span>{% endif %}
+</div>
+</section>{% endfor %}
+</div>
+</div>
+{% include "webui/_plan_copy_dialog.html" %}

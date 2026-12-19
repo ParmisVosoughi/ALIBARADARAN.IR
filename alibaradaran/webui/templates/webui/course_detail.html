@@ -1,0 +1,15 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>{{ course.title }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">دوره</span><h1>{{ course.title }}</h1><p>{{ course.description }}</p></div><div class="actions actions--end"><a class="button" href="/courses">همهٔ دوره‌ها</a></div></div>
+<section class="panel crs-me"><div class="crs-level"><span class="crs-lvl-badge">{{ me.number }}</span><div><b>سطح {{ me.number }} · {{ me.name }}</b><span class="meta">{{ me.total|fa_num }} امتیاز</span></div></div><progress class="crs-bar" max="100" value="{{ pct }}"></progress><span class="source-chip">{{ done|fa_num }} از {{ total|fa_num }} مرحله</span></section>
+<ol class="crs-path">{% for s in steps %}<li class="crs-step crs-step--{{ s.state }} crs-side-{{ s.side }}">
+{% if s.state == 'locked' %}<div class="crs-node" aria-label="قفل">🔒</div>{% else %}<a class="crs-node" href="/courses/video/{{ s.video.id }}" aria-label="مرحله {{ s.idx }}">{% if s.state == 'done' %}✓{% else %}{{ s.idx|fa_num }}{% endif %}</a>{% endif %}
+<div class="crs-step-info"><b>{{ s.video.title }}</b><span class="meta">{% if s.state == 'done' %}{% for i in "123" %}{% if forloop.counter <= s.stars %}★{% else %}☆{% endif %}{% endfor %} · نمره {{ s.progress.best_score|fa_num }}٪ · {{ s.progress.points|fa_num }} امتیاز{% elif s.state == 'open' %}آمادهٔ شروع · تا {{ s.video.points|fa_num }} امتیاز{% else %}با قبولی در مرحلهٔ قبل باز می‌شود{% endif %}</span></div></li>
+{% empty %}<li class="muted">این دوره هنوز جلسه‌ای ندارد.</li>{% endfor %}</ol>
+</main>
+
+{% include "webui/_footer.html" %}

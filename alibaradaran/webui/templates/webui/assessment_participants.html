@@ -1,0 +1,16 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>شرکت‌کنندگان آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="library" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">بانک آزمون</span><h1>شرکت‌کنندگان: {{ version.test.title }}</h1><p>افرادی که این آزمون را تکمیل کرده‌اند و مشاور مربوط به هرکدام.</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بازگشت به بانک آزمون</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>تعداد شرکت‌کنندگان: {{ participants|length }}</h2><p class="muted">نسخه {{ version.version }} · کد آزمون {{ version.test.code }}</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>مشاور</th></tr></thead><tbody>
+{% for row in participants %}<tr>
+<td data-label="دانش‌آموز">{{ row.student.user.name|default:row.student.user.email }}</td>
+<td data-label="مشاور">{{ row.counselor|default:"بدون مشاور" }}</td>
+</tr>{% empty %}<tr><td colspan="2"><div class="empty-state"><h2>هنوز کسی این آزمون را تکمیل نکرده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

@@ -1,0 +1,56 @@
+{% if dash %}<div class="pd" id="profile-result" data-kind="{{ profile.kind }}">
+{% if not public_view %}<nav class="pd-crumb" aria-label="مسیر صفحه"><a href="{% if counselor %}/counselor{% else %}/student{% endif %}">{% if counselor %}دانش‌آموزان من{% else %}آزمون‌های روان‌شناختی{% endif %}</a><span aria-hidden="true">‹</span><span>نتیجه آزمون</span><span aria-hidden="true">‹</span><b>{{ profile.test_code }}</b></nav>{% endif %}
+
+<header class="pd-head">
+<div class="pd-title"><span class="pd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><h2>نتیجه آزمون <bdi dir="ltr">{{ profile.test_code }}</bdi></h2><p>{{ profile.title }}</p><span class="pd-status">تکمیل شد</span></div></div>
+</header>
+
+{% if dash.type %}
+<section class="pd-type" aria-labelledby="pd-type-title">
+<div class="pd-type-main"><small>تیپ رفتاری شما در آزمون DISC</small>
+<div class="pd-type-code" dir="ltr" role="img" aria-label="تیپ {{ dash.type.code }}">{% for l in dash.type.letters %}<span class="pd-c-{{ l|lower }}">{{ l }}</span>{% endfor %}</div>
+<h3 id="pd-type-title">{{ dash.type.title }}</h3><p>{{ dash.type.text }}</p>
+<p class="pd-type-note"><b>{{ dash.type.high_note }}</b>{% if dash.type.low_note %} {{ dash.type.low_note }}{% endif %}</p></div>
+<ul class="pd-type-chips" aria-label="نمره هر بُعد">{% for c in dash.type.chips %}<li class="pd-c-{{ c.css }}{% if c.on %} is-on{% endif %}"><span class="pd-type-letter" dir="ltr">{{ c.letter }}</span><b>{{ c.name }}</b><em>{{ c.pct_fa }}٪</em><i class="pd-type-bar" aria-hidden="true"><u class="pr-w-{{ c.pct }}"></u></i>{% if c.on %}<span class="pd-type-tag">{% if c.high %}بالا{% else %}غالب{% endif %}</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="pd-grid pd-top">
+{% if dash.is_disc %}
+<article class="pd-card pd-overall"><h3>نمره کل آزمون</h3>
+<div class="pd-ring"><svg viewBox="0 0 36 36" role="img" aria-label="نمره کل {{ dash.overall_fa }} از ۱۰۰"><circle class="pd-ring-bg" cx="18" cy="18" r="15.915" fill="none" stroke-width="3.2"/><circle class="pd-ring-fg" cx="18" cy="18" r="15.915" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="{{ dash.overall_dash }}" transform="rotate(-90 18 18)"/></svg><div><strong>{{ dash.overall_fa }}</strong><small>از ۱۰۰</small></div></div>
+<span class="pd-pill pd-band-{{ dash.overall_band }}">{{ dash.overall_label }}</span>
+<p class="pd-muted">{{ profile.detail }}</p></article>
+<article class="pd-card"><h3>نمرات ابعاد مختلف</h3><div class="pd-bars">{% for r in dash.rows %}
+<div class="pd-bar pd-c-{{ r.css }}"><div class="pd-bar-top"><span><i class="pd-dot" aria-hidden="true"></i>{{ r.name }}{% if r.is_top %}<em class="pd-badge">{% if profile.is_mixed %}ترکیبی{% else %}غالب{% endif %}</em>{% endif %}</span><b>{{ r.score_fa }} از {{ r.max_fa }} · {{ r.pct_fa }}٪</b></div><div class="pd-track" role="img" aria-label="{{ r.name }}: {{ r.pct }} درصد"><i class="pr-w-{{ r.pct }}"></i></div></div>{% endfor %}</div></article>
+{% else %}
+<article class="pd-card"><h3>چرخهٔ رنگ غالب</h3><div class="pd-donut-wrap">
+<svg class="pd-donut" viewBox="0 0 36 36" role="img" aria-label="سهم هر رنگ"><circle cx="18" cy="18" r="15.915" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="5"/>{% for s in dash.donut %}<circle cx="18" cy="18" r="15.915" fill="none" stroke="{{ s.color }}" stroke-width="5" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}" transform="rotate(-90 18 18)"/>{% endfor %}</svg>
+<div class="pd-dominant">{% if dash.dominant %}<small>رنگ غالب</small><b class="pd-c-{{ dash.dominant.css }}"><i class="pd-dot" aria-hidden="true"></i>{{ dash.dominant.name }}</b><p>{{ dash.dominant.tagline }}</p>{% else %}<small>پروفایل</small><b>ترکیبی / متوازن</b><p>{{ profile.detail }}</p>{% endif %}</div></div></article>
+<article class="pd-card"><h3>درصد توزیع رنگ‌ها</h3><div class="pd-bars">{% for s in dash.donut %}{% for r in dash.rows %}{% if r.key == s.key %}
+<div class="pd-bar pd-c-{{ r.css }}"><div class="pd-bar-top"><span><i class="pd-dot" aria-hidden="true"></i>{{ r.name }}{% if r.is_top %}<em class="pd-badge">{% if profile.is_mixed %}ترکیبی{% else %}غالب{% endif %}</em>{% endif %}</span><b>{{ s.share_fa }}٪ <small>({{ r.score_fa }} از {{ r.max_fa }})</small></b></div><div class="pd-track" role="img" aria-label="{{ r.name }}: {{ s.share }} درصد"><i class="pr-w-{{ s.share }}"></i></div></div>{% endif %}{% endfor %}{% endfor %}</div></article>
+{% endif %}
+</section>
+
+<section class="pd-grid pd-three">
+<article class="pd-card pd-good"><h3><span class="pd-h-ico" aria-hidden="true">★</span>نقاط قوت</h3><ul>{% for s in dash.strengths %}<li>{{ s.text }}</li>{% empty %}<li class="pd-muted">موردی ثبت نشده است.</li>{% endfor %}</ul></article>
+<article class="pd-card pd-warn"><h3><span class="pd-h-ico" aria-hidden="true">!</span>{% if dash.is_disc %}نکات قابل توجه{% else %}زمینه‌های نیازمند توجه{% endif %}</h3><ul>{% for s in dash.attention %}<li>{{ s.text }}</li>{% empty %}<li class="pd-muted">موردی ثبت نشده است.</li>{% endfor %}</ul></article>
+<article class="pd-card pd-rec"><h3><span class="pd-h-ico" aria-hidden="true">✦</span>{% if dash.is_disc %}پیشنهادها{% else %}پیشنهادهای متعادل‌سازی{% endif %}</h3><ul>{% for s in dash.recommendations %}<li><b>{{ s.title }}:</b> {{ s.text }}</li>{% empty %}<li class="pd-muted">موردی ثبت نشده است.</li>{% endfor %}</ul></article>
+</section>
+
+<section class="pd-grid pd-two">
+<article class="pd-card"><h3>ویژگی‌های شخصیتی</h3><ul class="pd-traits">{% for t in dash.characteristics %}<li class="pd-c-{{ t.css }}"><i class="pd-dot" aria-hidden="true"></i><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></li>{% empty %}<li class="pd-muted">موردی ثبت نشده است.</li>{% endfor %}</ul></article>
+{% if dash.is_disc and dash.radar %}<article class="pd-card"><h3>مقایسهٔ نمرات ابعاد</h3>
+<svg class="pd-radar" viewBox="-25 -5 250 210" role="img" aria-label="نمودار راداری چهار بُعد DISC">{% for ring in dash.radar.rings %}<polygon points="{{ ring }}" fill="none" stroke="currentColor" stroke-opacity=".14"/>{% endfor %}{% for a in dash.radar.axes %}<line x1="100" y1="100" x2="{{ a.x2 }}" y2="{{ a.y2 }}" stroke="currentColor" stroke-opacity=".14"/>{% endfor %}<polygon points="{{ dash.radar.points }}" class="pd-radar-area"/>{% for a in dash.radar.axes %}<circle cx="{{ a.dx }}" cy="{{ a.dy }}" r="3.4" fill="{{ a.color }}"/><text x="{{ a.lx }}" y="{{ a.ly }}" text-anchor="middle" class="pd-radar-t">{{ a.label }} · {{ a.pct_fa }}</text>{% endfor %}</svg></article>
+{% else %}<article class="pd-card"><h3>برداشت کلی</h3><p class="pd-lead">{{ profile.headline }}</p><p class="pd-muted">{{ profile.detail }}</p></article>{% endif %}
+</section>
+
+<section class="pd-card pd-sum"><h3><span class="pd-h-ico" aria-hidden="true">☰</span>تفسیر کلی</h3><p>{{ dash.interpretation }}</p></section>
+
+<section class="pd-card pd-sum pd-counselor"><h3><span class="pd-h-ico" aria-hidden="true">✎</span>{% if counselor %}تفسیر و جمع‌بندی مشاور{% else %}جمع‌بندی{% endif %}</h3><p>{{ dash.counselor_summary }}</p>
+{% if counselor %}{% for n in dash.counselor_notes %}<blockquote class="pd-note">{{ n|linebreaksbr }}</blockquote>{% empty %}<p class="pd-muted">یادداشت حرفه‌ای مشاور هنوز ثبت نشده است.</p>{% endfor %}{% endif %}</section>
+
+<section class="pd-card pd-detail"><h3>توضیح هر یک از ابعاد</h3><div class="pd-desc">{% for d in profile.descriptions %}<article class="pd-c-{{ d.css }}{% if d.is_top %} is-top{% endif %}"><header><span class="pd-letter" aria-hidden="true">{{ d.letter }}</span><div><h4>{{ d.name }}</h4><small>{{ d.tagline }}</small></div></header><p>{{ d.summary }}</p><ul class="pd-chips">{% for t in d.traits %}<li>{{ t }}</li>{% endfor %}</ul></article>{% endfor %}</div><p class="pd-note-line">{{ profile.note }}</p></section>
+
+<footer class="pd-actions">{% if public_view %}<a class="pd-btn" href="/">بازگشت به صفحه اصلی</a>{% else %}<a class="pd-btn" href="{% if counselor %}/counselor{% else %}/student{% endif %}">{% if counselor %}بازگشت به پرونده دانش‌آموز{% else %}بازگشت به آزمون‌های روان‌شناختی{% endif %}</a>{% endif %}</footer>
+</div>{% endif %}

@@ -1,0 +1,17 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>آموزش صفحه‌ها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'page_guide.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="guides_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="page-head"><div><span class="eyebrow">مدیریت سایت</span><h1>آموزش صفحه‌ها</h1><p>برای هر صفحه یا بخش سایت چند مرحله متن آموزشی بنویسید. کاربر بار اول که وارد آن صفحه می‌شود راهنما را می‌بیند و بعداً با دکمهٔ «؟» دوباره باز می‌کند.</p></div><div class="actions actions--end"><a class="button primary" href="/guides/new">+ راهنمای جدید</a></div></div>
+<section class="panel"><div class="panel-head"><div><h2>راهنماهای ثبت‌شده ({{ rows|length }})</h2><p class="muted">«دیده‌شده» یعنی چند کاربر نسخهٔ فعلی راهنما را تا آخر دیده‌اند. با «نمایش دوباره» همه دوباره می‌بینند.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>عنوان</th><th>آدرس صفحه</th><th>برای</th><th>مرحله</th><th>دیده‌شده</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-label="عنوان">{{ r.obj.title }}</td><td data-label="آدرس صفحه" dir="ltr">{{ r.obj.path }}</td><td data-label="برای">{{ r.roles }}</td><td data-label="مرحله">{{ r.obj.step_count|fa_num }}</td><td data-label="دیده‌شده">{{ r.obj.seen_count|fa_num }} نفر</td><td data-label="وضعیت">{% if r.obj.is_active %}<span class="badge">فعال</span>{% else %}<span class="badge">غیرفعال</span>{% endif %}{% if not r.obj.auto_show %} <span class="muted">(فقط با دکمهٔ ؟)</span>{% endif %}</td>
+<td data-label="عملیات"><a class="button sm" href="/guides/{{ r.obj.id }}/edit">ویرایش</a>
+<form method="post" action="/guides/{{ r.obj.id }}/toggle" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm" type="submit">{% if r.obj.is_active %}غیرفعال‌سازی{% else %}فعال‌سازی{% endif %}</button></form>
+<form method="post" action="/guides/{{ r.obj.id }}/replay" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm" type="submit" data-confirm="راهنما برای همهٔ کاربران دوباره نمایش داده شود؟">نمایش دوباره</button></form>
+<form method="post" action="/guides/{{ r.obj.id }}/delete" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit" data-confirm="این راهنما حذف شود؟">حذف</button></form></td></tr>{% empty %}<tr><td colspan="7" class="muted">هنوز راهنمایی ساخته نشده است. با «راهنمای جدید» شروع کنید.</td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+<script src="{% static 'js/course_manage.js' %}" defer></script>
+{% include "webui/_footer.html" %}

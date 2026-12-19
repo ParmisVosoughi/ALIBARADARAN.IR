@@ -1,0 +1,15 @@
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff!important;color:#000!important}
+  .topbar,.side-drawer,.drawer-backdrop,.impersonation-bar,.nav-toggle-btn,footer,.site-foot,.page-head .actions,.panel-head .actions,form.actions,.flash,.sort-link::after{display:none!important}
+  .container{max-width:none!important;padding:0!important;margin:0!important}
+  .panel{box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 8px!important;background:#fff!important}
+  .stats{display:flex!important;flex-wrap:wrap;gap:6px}
+  .stat{border:1px solid #999!important;background:#fff!important;box-shadow:none!important;padding:4px 10px!important}
+  .table-wrap{overflow:visible!important;border:0!important}
+  table{width:100%!important;font-size:10px!important;border-collapse:collapse}
+  th,td{border:1px solid #888!important;padding:3px 5px!important;color:#000!important;background:#fff!important}
+  thead{display:table-header-group}
+  tr{page-break-inside:avoid}
+  a{color:#000!important;text-decoration:none!important}
+}

@@ -1,0 +1,48 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>چت{% if mode == 'dm' %} با {{ other.name }}{% endif %} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'chat.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="chat" %}
+<main class="container chat-page">
+<div id="chat-box" class="msgr{% if mode != 'empty' %} has-thread{% endif %}" data-mode="{{ mode }}"{% if mode == 'dm' %} data-send-url="/chat/{{ other.id }}/send" data-poll-url="/chat/{{ other.id }}/poll"{% elif mode == 'support' %} data-send-url="/support/send" data-poll-url="/support/thread" data-role="{{ support_role }}" data-name="{{ request.user.name }}"{% endif %} data-csrf="{{ csrf_token_value }}" data-last="{{ last_id|default:0 }}">
+
+<aside class="msgr-side" aria-label="فهرست گفتگوها">
+<div class="msgr-side-head"><button type="button" class="msgr-icon-btn" id="chat-search-btn" aria-label="جستجو" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><h1>چت</h1></div>
+<div class="msgr-search" id="chat-search" hidden><input type="search" id="chat-search-input" placeholder="جستجو در گفتگوها…" aria-label="جستجو در گفتگوها" autocomplete="off"></div>
+<div class="msgr-tabs" role="tablist" aria-label="دسته‌بندی گفتگوها">
+<button type="button" role="tab" class="is-on" data-tab="all" aria-selected="true">همه{% if all_unread %}<span class="msgr-count">{{ all_unread|fa_num }}</span>{% endif %}</button>
+<button type="button" role="tab" data-tab="personal" aria-selected="false">شخصی{% if personal_unread %}<span class="msgr-count">{{ personal_unread|fa_num }}</span>{% endif %}</button>
+<button type="button" role="tab" data-tab="channel" aria-selected="false">کانال{% if notif_unread %}<span class="msgr-count">{{ notif_unread|fa_num }}</span>{% endif %}</button>
+<button type="button" role="tab" data-tab="group" aria-selected="false">گروه</button>
+</div>
+<ul class="msgr-list" id="chat-list">
+<li data-kind="personal" data-name="پشتیبانی"><a class="msgr-row{% if mode == 'support' %} is-active{% endif %}" href="/chat/support"><span class="msgr-avatar msgr-avatar--support" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M20 19c0 1.5-2 2.5-5 2.5"/></svg></span><span class="msgr-row-main"><b>پشتیبانی</b><span class="msgr-preview">ارتباط با پشتیبانی سایت</span></span></a></li>
+<li data-kind="channel" data-name="اطلاع‌رسانی"><a class="msgr-row{% if mode == 'channel' %} is-active{% endif %}" href="/chat/channel/notifications"><span class="msgr-avatar msgr-avatar--channel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="msgr-row-main"><b>اطلاع‌رسانی</b><span class="msgr-preview">اعلان‌های شما</span></span>{% if notif_unread %}<span class="msgr-count msgr-count--row chat-badge">{{ notif_unread|fa_num }}</span>{% endif %}</a></li>
+{% for r in rows %}<li data-kind="personal" data-name="{{ r.user.name }}"><a class="msgr-row{% if mode == 'dm' and other.id == r.user.id %} is-active{% endif %}" href="/chat/{{ r.user.id }}"><span class="msgr-avatar" aria-hidden="true">{{ r.user.name|slice:":1" }}{% if r.user.is_online %}<i class="msgr-online" title="آنلاین"></i>{% endif %}</span><span class="msgr-row-main"><b>{{ r.user.name }}{% if r.last %}<time>{{ r.last|time_ago }}</time>{% endif %}</b><span class="msgr-preview">{% if r.preview %}{{ r.preview }}{% else %}{{ r.user.get_role_display }}{% endif %}</span></span>{% if r.unread %}<span class="msgr-count msgr-count--row chat-badge">{{ r.unread|fa_num }}</span>{% endif %}</a></li>{% endfor %}
+</ul>
+<p class="msgr-none" id="chat-none" hidden>گفتگویی در این بخش نیست.</p>
+</aside>
+
+<section class="msgr-main" aria-label="گفتگو">
+<header class="msgr-head">
+{% if mode == 'dm' %}<span class="msgr-avatar" aria-hidden="true">{{ other.name|slice:":1" }}</span><span class="msgr-who"><b>{{ other.name }}<i id="chat-dot" class="msgr-online msgr-online--inline{% if other.is_online %} is-online{% endif %}"></i></b><small>{{ other.get_role_display }}</small></span>
+{% elif mode == 'support' %}<span class="msgr-avatar msgr-avatar--support" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M20 19c0 1.5-2 2.5-5 2.5"/></svg></span><span class="msgr-who"><b>پشتیبانی</b><small>پاسخ‌گویی در ساعات کاری</small></span>
+{% elif mode == 'channel' %}<span class="msgr-avatar msgr-avatar--channel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="msgr-who"><b>اطلاع‌رسانی</b><small>کانال فقط‌خواندنی</small></span>
+{% else %}<span class="msgr-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="msgr-who"><b>چت روم</b></span>{% endif %}
+<span class="msgr-head-actions"><a class="msgr-icon-btn msgr-back" href="/chat" aria-label="بازگشت به گفتگوها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><span class="msgr-icon-btn msgr-icon-btn--static" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0M16 5a3.2 3.2 0 0 1 0 6M18 14a6 6 0 0 1 3 5"/></svg></span>{% if mode != 'empty' %}<a class="msgr-icon-btn" href="/chat" aria-label="بستن گفتگو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>{% endif %}</span>
+</header>
+
+{% if mode == 'channel' %}
+<div class="msgr-stream" id="chat-stream">{% for n in channel_items %}<div class="msgr-msg msgr-msg--channel">{% if n.url %}<a href="{{ n.url }}">{% endif %}<b>{{ n.title }}</b>{% if n.subtitle %}<span>{{ n.subtitle }}</span>{% endif %}{% if n.url %}</a>{% endif %}<time>{{ n.at|time_ago }}</time></div>{% empty %}<p class="msgr-empty">اعلان جدیدی ندارید. اعلان‌ها فقط تا یک هفته نگه داشته می‌شوند.</p>{% endfor %}</div>
+<div class="msgr-foot msgr-foot--readonly">این کانال فقط برای اطلاع‌رسانی است.</div>
+{% elif mode == 'empty' %}
+<div class="msgr-stream msgr-stream--empty" id="chat-stream"><p class="msgr-empty"><b>یک گفتگو را انتخاب کنید</b>{% if not rows %}<br>هنوز کسی برای گفتگو ندارید؛ پس از ثبت رابطهٔ مشاور و دانش‌آموز یا مشاور و ناظر، گفتگو فعال می‌شود. در این میان می‌توانید با «پشتیبانی» در ارتباط باشید.{% elif request.user.role == 'STUDENT' %}<br>پیام به مشاور خودتان.{% elif request.user.role == 'SUPERVISOR' %}<br>پیام به مشاوران تحت نظارت شما.{% else %}<br>پیام به دانش‌آموزان و مشاور ناظر خودتان.{% endif %}</p></div>
+{% else %}
+<div class="msgr-stream" id="chat-stream" aria-live="polite">{% for m in messages_json %}<div class="msgr-msg{% if m.mine %} is-mine{% endif %}" data-id="{{ m.id }}">{{ m.body }}<time>{{ m.at|fa_num }}</time></div>{% empty %}<p class="msgr-empty chat-empty">{% if mode == 'support' %}سلام! سوال یا مشکلتان را بنویسید تا پشتیبانی پاسخ دهد.{% else %}هنوز پیامی رد و بدل نشده است. اولین پیام را بفرستید.{% endif %}</p>{% endfor %}</div>
+<div class="msgr-foot">{% if support_closed %}<p class="msgr-closed">این گفتگوی پشتیبانی بسته شده است؛ برای شروع گفتگوی جدید صفحه را دوباره بارگذاری کنید.</p>{% endif %}<div id="chat-error" class="chat-error" role="alert" hidden></div>
+<form id="chat-form" class="msgr-form" autocomplete="off"><textarea id="chat-input" name="message" rows="1" maxlength="{{ max_len }}" placeholder="پیام خود را بنویسید…" aria-label="متن پیام"></textarea><button class="msgr-send" type="submit" aria-label="ارسال" title="ارسال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button></form></div>
+{% endif %}
+</section>
+</div>
+</main>
+<script src="{% static 'js/chat.js' %}" defer></script>
+{% include "webui/_footer.html" %}
+</body></html>

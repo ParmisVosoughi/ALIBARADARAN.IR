@@ -1,0 +1,93 @@
+/* کارت دانش‌آموز (خانهٔ مشاور + «دانش‌آموزان من») و منوی ⋮ — تم همان تم سایت است. */
+.sc2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .sc2-grid--wide { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; } }
+.sc2 {
+  --tone: var(--c-blue);
+  position: relative; display: grid; gap: 0; align-content: start; min-height: 150px; padding: 14px 14px 12px;
+  border-radius: 24px; border: 1px solid color-mix(in srgb, var(--panel) 85%, transparent);
+  background:
+    radial-gradient(210px 130px at 100% 0%, color-mix(in srgb, var(--tone) 20%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--panel), var(--panel-soft));
+  box-shadow: var(--sh-2);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.sc2:hover { transform: translateY(-3px); box-shadow: var(--sh-3); }
+.sc2--orange { --tone: var(--c-orange); }
+.sc2--green { --tone: var(--c-green); }
+.sc2--pink { --tone: var(--c-pink); }
+.sc2-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.sc2-link:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; }
+.sc2-top { display: flex; align-items: flex-start; gap: 10px; }
+.sc2-avatar {
+  flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+  background: var(--tone); color:var(--on,#fff); font-size: 1.5rem; font-weight: 900;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--tone) 38%, transparent), 0 0 0 3px color-mix(in srgb, var(--panel) 90%, transparent);
+}
+.sc2-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc2-stats { flex: 1; min-width: 0; display: grid; gap: 3px; direction: ltr; justify-items: start; text-align: left; padding-top: 0; }
+.sc2-st { display: inline-flex; align-items: center; gap: 6px; min-height: 20px; font-size: .76rem; font-weight: 800; color: var(--text-2); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sc2-ico { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--tone); }
+.sc2-ico--sq { border-radius: 6px; }
+.sc2-ico svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sc2-pct { padding: 2px 12px; border-radius: var(--r-pill); color: #fff; font-size: .82rem; font-weight: 900; font-variant-numeric: tabular-nums; background: var(--danger); }
+.sc2-pct--mid { background: var(--warning); }
+.sc2-pct--ok { background: var(--success); }
+body:has(.theme-toggle-input:checked) .sc2-pct { color: #1b1030; }
+.sc2-label { margin-top: 6px; font-size: .78rem; font-weight: 800; color: color-mix(in srgb, var(--tone) 72%, var(--text)); }
+.sc2-name { margin-top: 2px; padding-inline-end: 30px; font-size: 1.22rem; font-weight: 900; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc2-kebab { position: absolute; z-index: 3; inset-inline-end: 8px; bottom: 10px; display: grid; gap: 4px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc2-kebab i { width: 5px; height: 5px; border-radius: 50%; background: var(--text); display: block; }
+.sc2-kebab:hover, .sc2-kebab:focus-visible { background: color-mix(in srgb, var(--tone) 18%, transparent); }
+@media (max-width: 420px) { .sc2 { padding: 12px 10px 10px; } .sc2-avatar { width: 52px; height: 52px; font-size: 1.3rem; } .sc2-name { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .sc2 { transition: none; } }
+
+/* ---- student card ⋮ → bottom sheet (Risman-style menu) ---- */
+button.cd-kebab { padding: 8px 9px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; display: grid; gap: 3px; }
+button.cd-kebab i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-2); display: block; }
+button.cd-kebab:hover, button.cd-kebab:focus-visible { background: rgba(239,179,0,.12); }
+dialog.cd-sheet { width: min(560px, 100%); max-width: 100%; max-height: 88vh; margin: auto auto 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--panel); color: var(--text); box-shadow: 0 -12px 40px rgba(29, 33, 69, .35); overflow-y: auto; }
+dialog.cd-sheet[open] { animation: cds-up .22s ease-out; }
+dialog.cd-sheet::backdrop { background: rgba(29, 33, 69, .5); backdrop-filter: blur(2px); }
+@keyframes cds-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cds-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 8px; }
+.cds-head h3 { margin: 0; font-size: 1.6rem; font-weight: 900; color: var(--text); }
+.cds-x { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--primary-soft); color: var(--primary-dark); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+.cds-x:hover, .cds-x:focus-visible { background: var(--primary); color:var(--on-primary); }
+.cds-menu { display: grid; padding: 6px 24px 10px; }
+.cds-menu a, .cds-menu button { display: block; width: 100%; padding: 9px 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.08rem; font-weight: 700; text-align: start; text-decoration: none; cursor: pointer; }
+.cds-menu a:hover, .cds-menu button:hover, .cds-menu a:focus-visible, .cds-menu button:focus-visible { color: var(--text-y); }
+.cds-menu form { margin: 0; }
+.cds-menu .cds-danger { color: var(--danger); }
+.cds-menu .cds-danger:hover { color: var(--danger); text-decoration: underline; }
+.cds-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 24px 4px; }
+.cds-chips button { padding: 5px 12px; border: 0; border-radius: var(--r-pill); background: var(--primary-soft); color: var(--primary-dark); font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
+.cds-chips button:hover, .cds-chips button:focus-visible { background: var(--primary); color:var(--on-primary); }
+.cds-react { display: grid; gap: 4px; padding: 10px 24px 26px; }
+.cds-lbl { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.cds-row { display: flex; align-items: center; gap: 12px; }
+.cds-row input { flex: 1; min-width: 0; padding: 8px 2px; border: 0; border-bottom: 2px solid var(--border); border-radius: 0; background: transparent; color: var(--text); font: inherit; }
+.cds-row input:focus { outline: none; border-bottom-color: var(--primary); }
+.cds-send { display: grid; place-items: center; flex: none; width: 52px; height: 36px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--grad-main); color:var(--on-primary); font: inherit; font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; box-shadow: var(--sh-1); }
+@media (min-width: 700px) { dialog.cd-sheet { margin-bottom: 24px; border-radius: 28px; } }
+@media (prefers-reduced-motion: reduce) { dialog.cd-sheet[open] { animation: none; } }
+body:has(dialog.cd-sheet[open]) { overflow: hidden; }
+
+/* انتخاب روز: «سه‌شنبه ۵ آبان ۱۴۰۵» + روز قبل / بعد */
+.sc2-day { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+.sc2-date { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sc2-nav { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-dark); font-size: 1.35rem; font-weight: 900; line-height: 1; text-decoration: none; }
+.sc2-nav:hover, .sc2-nav:focus-visible { background: var(--primary); color:var(--on-primary); }
+.sc2-today { padding: 5px 14px; border-radius: var(--r-pill); background: var(--grad-main); color:var(--on-primary); font-size: .82rem; font-weight: 800; text-decoration: none; }
+.sc2-today:hover { color: #fff; filter: brightness(1.08); }
+.sc2-group { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 10px; font-size: 1.05rem; font-weight: 900; }
+.sc2-fb { margin-top: 2px; padding: 2px 10px; border-radius: var(--r-pill); justify-self: start; background: var(--danger-soft); color: var(--danger); font-size: .72rem; font-weight: 800; }
+.counselor-block .sc2-grid { padding: 6px 0 10px; }
+
+.cds-edit { padding: 2px 24px 8px; }
+.cds-edit > summary { cursor: pointer; padding: 9px 0; list-style: none; color: var(--text); font-size: 1.08rem; font-weight: 700; }
+.cds-edit > summary::-webkit-details-marker { display: none; }
+.cds-edit > summary:hover { color: var(--text-y); }
+.cds-edit form { display: grid; gap: 10px; padding: 4px 0 8px; }
+.cds-edit label { display: grid; gap: 4px; color: var(--muted); font-size: .82rem; font-weight: 700; }
+.cds-edit input, .cds-edit select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--panel-soft); color: var(--text); font: inherit; }
+.cds-edit button[type="submit"] { justify-self: start; padding: 9px 22px; border: 0; border-radius: var(--r-pill); background: var(--grad-main); color:var(--on-primary); font: inherit; font-weight: 800; cursor: pointer; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   ورود - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+   </nav>
+  </header>
+  <main class="container">
+   <section class="auth-card">
+    <h1>
+     ورود به سامانه
+    </h1>
+    <p class="muted">
+     نسخه اجرایی MVP با سه نقش و کنترل دسترسی مستقل
+    </p>
+    <form action="/login" class="stack" method="post">
+     <label>
+      ایمیل
+      <input autocomplete="username" name="email" required="" type="email"/>
+     </label>
+     <label>
+      رمز عبور
+      <input autocomplete="current-password" name="password" required="" type="password"/>
+     </label>
+     <button class="primary" type="submit">
+      ورود
+     </button>
+    </form>
+    <div class="demo-box">
+     <strong>
+      حساب‌های نمایشی
+     </strong>
+     <div>
+      ناظر: supervisor@example.com
+     </div>
+     <div>
+      مشاور: afshari@example.com
+     </div>
+     <div>
+      دانش‌آموز: sarina@example.com
+     </div>
+     <div>
+      رمز همه:
+      <code>
+       Demo123!
+      </code>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+

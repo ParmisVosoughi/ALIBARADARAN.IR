@@ -1,0 +1,13 @@
+{# هدر پرونده به سبک ریسمان؛ context: student, trend, back_href, plan_off #}
+<header class="hero" aria-label="خلاصهٔ دانش‌آموز">
+<div class="hero-cover">
+<div class="hero-top"><a class="hero-back" href="{{ back_href }}" aria-label="بازگشت" title="بازگشت">›</a>
+{% if trend %}<div class="hero-metric" role="radiogroup" aria-label="نمودار"><span class="hero-metric-lbl">نمودار:</span><input class="hm-in" type="radio" name="hm" id="hm-study" checked><label class="hm-pill" for="hm-study">مطالعه</label><input class="hm-in" type="radio" name="hm" id="hm-tests"><label class="hm-pill" for="hm-tests">تست</label><span class="hero-metric-lbl">هفتگی</span></div>{% endif %}</div>
+{% if trend %}<svg class="hc" viewBox="0 0 500 92" role="img" aria-label="نمودار {{ trend.weeks }} هفتهٔ اخیر" preserveAspectRatio="xMidYMid meet">
+<g class="hc-g hc-study"><polyline class="hc-line" points="{{ trend.study.points }}"/>{% for d in trend.study.dots %}<circle class="hc-dot{% if d.current %} is-current{% endif %}" cx="{{ d.x }}" cy="{{ d.y }}" r="3.2"/><text class="hc-val" x="{{ d.x }}" y="{{ d.ty }}" text-anchor="middle">{{ d.label }}</text>{% endfor %}</g>
+<g class="hc-g hc-tests"><polyline class="hc-line" points="{{ trend.tests.points }}"/>{% for d in trend.tests.dots %}<circle class="hc-dot{% if d.current %} is-current{% endif %}" cx="{{ d.x }}" cy="{{ d.y }}" r="3.2"/><text class="hc-val" x="{{ d.x }}" y="{{ d.ty }}" text-anchor="middle">{{ d.label }}</text>{% endfor %}</g>
+{% for l in trend.labels %}<text class="hc-wk{% if l.current %} is-current{% endif %}" x="{{ l.x }}" y="88" text-anchor="middle">{{ l.text }}</text>{% endfor %}</svg>{% endif %}
+</div>
+<div class="hero-id"><span class="hero-avatar" aria-hidden="true">{{ student.user.name|slice:":1" }}</span><div class="hero-name"><h1>{{ student.user.name }}</h1>{% if student.grade_level %}<span class="hero-grade">{{ student.grade_level }}</span>{% endif %}</div></div>
+<nav class="hero-pills" aria-label="میان‌بر"><a class="hero-pill" href="#ws-profile">پرونده</a><a class="hero-pill" href="/students/{{ student.id }}/exams">آزمون‌ها</a>{% if not plan_off %}<a class="hero-pill" href="#ws-progress" data-report-open>گزارشات</a>{% endif %}</nav>
+</header>

@@ -1,0 +1,16 @@
+/* لیست آزمون‌های روان‌شناختی: آیکون کنار متن، عنوان و توضیح */
+.pt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.pt-card{--c:#efb300;position:relative;display:flex;align-items:flex-start;gap:16px;padding:20px;border-radius:22px;background:var(--panel,#fff);border:1px solid var(--border,#e3e6fb);text-align:start;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;--on:#14204d}
+.pt-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--c)}
+.pt-card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 40px -22px var(--c)}
+.pt-c2{--c:#ffc001;--on:#14204d}.pt-c3{--c:#24387b;--on:#ffffff}.pt-c4{--c:#24397d;--on:#ffffff}
+.pt-ico{flex:0 0 auto;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:var(--on,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c));box-shadow:0 10px 22px -10px var(--c)}
+.pt-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pt-body{flex:1;min-width:0;display:grid;gap:8px;text-align:start}
+.pt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pt-head h2{margin:0;font-size:1.12rem;font-weight:800;line-height:1.5}
+.pt-desc{margin:0;color:var(--muted);font-size:.93rem;line-height:1.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pt-meta{margin:0;display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted)}.pt-meta b{color:var(--text)}
+.pt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pt-card.is-done{--c:#ffc515;--on:#14204d}
+@media (max-width:480px){.pt-card{padding:16px;gap:12px}.pt-ico{width:50px;height:50px;border-radius:15px}}

@@ -1,0 +1,19 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>همایش‌ها و سمینارها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="seminars" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{% if is_admin %}مدیریت لندینگ{% else %}فضای کاری مشاور{% endif %}</span><h1>همایش‌ها و سمینارها</h1><p>فرم بسازید، ویرایش و منتشر کنید؛ عنوانش با خودتان است (مثلاً سمینار یا ثبت سفارش جزوات).</p></div><div class="actions actions--end"><a class="button primary" href="/seminars/new?kind=seminar">طراحی فرم سمینار</a><a class="button primary" href="/seminars/new?kind=conference">ایجاد همایش</a></div></div>
+{% if is_admin %}{% include "webui/_tabs_landing.html" with tab="seminars" %}{% endif %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<section class="panel"><div class="panel-head"><div><h2>فهرست فرم‌ها</h2></div><span class="source-chip">{{ seminars|length }} مورد</span></div>
+<div class="table-wrap"><table><thead><tr><th>سمینار</th><th>تاریخ</th><th>نوع</th><th>ظرفیت</th><th>وضعیت</th>{% if is_admin %}<th>ثبت‌کننده</th>{% endif %}<th>اقدام</th></tr></thead><tbody>
+{% for s in seminars %}<tr><td data-label="سمینار"><div class="sem-row-title">{% if s.poster %}<img class="sem-thumb" src="/seminars/{{ s.id }}/poster" alt="" loading="lazy">{% endif %}<div><b>{{ s.title|default:"سمینار" }}</b> <span class="badge {{ s.kind }}">{{ s.get_kind_display }}</span><br><span class="meta">{{ s.speaker }}</span></div></div></td><td data-label="تاریخ"><span class="meta">{{ s.event_date|to_jalali }} · {{ s.start_time|time:"H:i" }}{% if s.end_time %}–{{ s.end_time|time:"H:i" }}{% endif %}</span></td><td data-label="نوع">{{ s.get_mode_display }}</td><td data-label="ظرفیت">{{ s.capacity }}</td><td data-label="وضعیت"><span class="badge {{ s.status }}">{{ s.get_status_display }}</span></td>{% if is_admin %}<td data-label="ثبت‌کننده"><span class="meta">{{ s.created_by.name|default:s.created_by.email }}</span></td>{% endif %}
+<td data-label="اقدام"><a class="button sm" href="{% if s.kind == 'conference' %}/conference/{{ s.id }}/registrations{% else %}/seminars/{{ s.id }}/registrations{% endif %}">ثبت‌نام‌ها ({% if s.kind == 'conference' %}{{ s.conf_count }}{% else %}{{ s.reg_count }}{% endif %})</a>
+<a class="button sm" href="/seminars/{{ s.id }}/edit">ویرایش</a>
+<form method="post" action="/seminars/{{ s.id }}/toggle" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button type="submit" class="button sm">{% if s.status == 'published' %}لغو انتشار{% else %}انتشار{% endif %}</button></form>
+<form method="post" action="/seminars/{{ s.id }}/delete" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button type="submit" class="button sm danger">حذف</button></form></td></tr>
+{% empty %}<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">+</div><h2>هنوز فرمی ثبت نشده است</h2><p>با «طراحی فرم» اولین فرم را بسازید.</p></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}

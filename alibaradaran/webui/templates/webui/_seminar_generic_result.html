@@ -1,0 +1,3 @@
+<section class="panel"><div class="panel-head"><div><h2>{% if generic.staff %}نمره‌های شرکت‌کننده{% else %}نمره‌های شما{% endif %}</h2></div></div>
+{% if generic.total != None %}<div class="score-total"><span>نمره کل</span><strong>{% if generic.total_max %}{{ generic.total }} از {{ generic.total_max }}{% else %}{{ generic.total }}{% endif %}</strong></div>{% endif %}
+<div class="dimension-grid">{% for row in generic.rows %}<div class="dimension"><span>{{ row.name }}</span><strong>{% if row.max %}{{ row.score }} از {{ row.max }}{% else %}{{ row.score }}{% endif %}</strong></div>{% endfor %}</div></section>

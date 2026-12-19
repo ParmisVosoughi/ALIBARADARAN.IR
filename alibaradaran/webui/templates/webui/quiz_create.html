@@ -1,0 +1,38 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>ساخت آزمون درسی | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'pickers.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="quiz_counselor" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="qz-hero"><div><span class="eyebrow qz-eyebrow">پنل مشاور</span><h1>ساخت آزمون درسی</h1><p>در چهار گام ساده؛ سوالات مستقیم از بانک سوال انتخاب می‌شوند.</p></div><a class="button" href="/counselor/quizzes">← بازگشت</a></section>
+{% if not configured %}<div class="qz-note qz-note--gap">اتصال به سرویس آزمون هنوز تنظیم نشده است (QUIZ24_API_KEY و QUIZ24_SCHOOL_ID)؛ ساخت آزمون ممکن نیست.</div>{% endif %}
+{% if errors %}<div class="qz-err" role="alert">{% for e in errors %}<div>• {{ e }}</div>{% endfor %}</div>{% endif %}
+<form method="post" id="qz-form" autocomplete="off" data-grade="{{ form.grade_id }}" data-course="{{ form.course_id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="hidden" name="grade_name" id="grade_name"><input type="hidden" name="course_name" id="course_name"><input type="hidden" name="scope_text" id="scope_text"><input type="hidden" name="chapter_ids" id="chapter_ids"><input type="hidden" name="subject_ids" id="subject_ids"><input type="hidden" name="object_ids" id="object_ids">
+<nav class="qz-steps" aria-label="مراحل"><button type="button" class="qz-step is-on" data-go="0"><i>۱</i><span>مشخصات</span></button><button type="button" class="qz-step" data-go="1"><i>۲</i><span>محتوا</span></button><button type="button" class="qz-step" data-go="2"><i>۳</i><span>سوال‌ها و زمان</span></button><button type="button" class="qz-step" data-go="3"><i>۴</i><span>دانش‌آموزان</span></button></nav>
+
+<section class="qz-pane panel is-on"><div class="panel-head"><div><h2>مشخصات آزمون</h2></div></div><div class="qz-fields">
+<label>عنوان آزمون<input name="title" id="title" maxlength="200" placeholder="مثلاً: آزمون فصل ۳ ریاضی" value="{{ form.title }}" required></label>
+<label>پایه تحصیلی<select name="grade_id" id="grade_id" required><option value="">در حال بارگذاری…</option></select></label>
+<label>درس<select name="course_id" id="course_id" required disabled><option value="">ابتدا پایه را انتخاب کنید</option></select></label></div></section>
+
+<section class="qz-pane panel"><div class="panel-head"><div><h2>فصل و مبحث</h2><p class="muted">اگر چیزی انتخاب نکنید، سوالات از کل درس انتخاب می‌شوند.</p></div><span class="qz-chip qz-chip--teal" id="avail-total">—</span></div><div class="qz-tree" id="tree"><p class="muted">ابتدا پایه و درس را انتخاب کنید.</p></div></section>
+
+<section class="qz-pane panel"><div class="panel-head"><div><h2>تعداد سوال به تفکیک سختی</h2><p class="muted">عدد کنار هر سطح، موجودی بانک سوال برای انتخاب شما است.</p></div></div>
+<div class="qz-levels"><div class="qz-level l1"><h4>آسان</h4><div class="qz-stepper"><button type="button" data-dec="easy">−</button><input name="easy" id="easy" inputmode="numeric" value="{{ form.easy|default:'0' }}"><button type="button" data-inc="easy">＋</button></div><small>موجودی: <b id="max-easy">—</b></small></div>
+<div class="qz-level l2"><h4>متوسط</h4><div class="qz-stepper"><button type="button" data-dec="medium">−</button><input name="medium" id="medium" inputmode="numeric" value="{{ form.medium|default:'0' }}"><button type="button" data-inc="medium">＋</button></div><small>موجودی: <b id="max-medium">—</b></small></div>
+<div class="qz-level l3"><h4>دشوار</h4><div class="qz-stepper"><button type="button" data-dec="hard">−</button><input name="hard" id="hard" inputmode="numeric" value="{{ form.hard|default:'0' }}"><button type="button" data-inc="hard">＋</button></div><small>موجودی: <b id="max-hard">—</b></small></div>
+<div class="qz-level l4"><h4>خیلی دشوار</h4><div class="qz-stepper"><button type="button" data-dec="very_hard">−</button><input name="very_hard" id="very_hard" inputmode="numeric" value="{{ form.very_hard|default:'0' }}"><button type="button" data-inc="very_hard">＋</button></div><small>موجودی: <b id="max-very_hard">—</b></small></div></div>
+<div class="qz-total qz-total--gap"><span>جمع سوال‌ها</span><span id="total">۰</span></div>
+<div class="qz-fields"><label>زمان آزمون (دقیقه)<input name="exam_minutes" id="exam_minutes" inputmode="numeric" value="{{ form.exam_minutes|default:'30' }}"></label>
+<label class="qz-toggle"><input type="checkbox" name="negative" value="1"{% if form.negative %} checked{% endif %}>محاسبهٔ نمرهٔ منفی</label></div>
+<h3 class="qz-h-gap">بازهٔ برگزاری <small class="muted">(اختیاری)</small></h3><div class="qz-fields"><label>تاریخ شروع (شمسی)<input type="text" name="start_date" data-picker="date" placeholder="انتخاب از تقویم" value="{{ form.start_date }}"></label><label>ساعت شروع<input type="time" name="start_time" value="{{ form.start_time }}"></label><label>تاریخ پایان (شمسی)<input type="text" name="end_date" data-picker="date" placeholder="انتخاب از تقویم" value="{{ form.end_date }}"></label><label>ساعت پایان<input type="time" name="end_time" value="{{ form.end_time }}"></label></div></section>
+
+<section class="qz-pane panel"><div class="panel-head"><div><h2>انتخاب دانش‌آموزان</h2><p class="muted">فقط دانش‌آموزان خودتان. قبل از ارسال، خلاصهٔ آزمون را اینجا مرور کنید.</p></div><div class="actions"><input type="search" id="q" placeholder="جست‌وجو…" class="qz-search"><button type="button" class="button sm" id="all">انتخاب همه</button></div></div>
+<dl class="qz-summary" id="qz-summary" aria-live="polite"></dl>
+{% if students %}<div class="qz-people" id="people">{% for s in students %}<label class="qz-person{% if not s.phone_ok %} is-off{% endif %}"><input type="checkbox" name="student_ids" value="{{ s.id }}"{% if not s.phone_ok %} disabled{% elif s.id|stringformat:"s" in chosen_ids %} checked{% endif %}><span>{{ s.user.name }}{% if not s.phone_ok %} <small class="muted">(بدون موبایل معتبر)</small>{% endif %}</span></label>{% endfor %}</div>{% else %}<div class="qz-empty">دانش‌آموزی برای شما ثبت نشده است.</div>{% endif %}</section>
+
+<div class="qz-nav"><button type="button" class="button ghost" id="prev">قبلی</button><span class="qz-chip" id="hint"></span><button type="button" class="button" id="next">بعدی</button><button type="submit" class="button u-hide" id="submit"{% if not configured %} disabled{% endif %}>ساخت و ارسال آزمون</button></div>
+</form>
+<script src="{% static 'js/quiz_create.js' %}" defer></script><script src="{% static 'js/seminar_pickers.js' %}" defer></script>
+</main>
+{% include "webui/_footer.html" %}

@@ -1,0 +1,70 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>نتایج آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="supervisor_manager" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">بانک آزمون</span><h1>نتایج آزمون: {{ version.test.title }}</h1><p>نسخه {{ version.version }} · کد آزمون {{ version.test.code }} · تعداد شرکت‌کنندگان: {{ rows|length }}</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بازگشت به بانک آزمون</a><a class="button" href="/supervisor/manager">پنل مدیریت ناظر</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<section class="panel"><div class="panel-head"><div><h2>{% if not subscales %}نمرات کل آزمون{% else %}نمرات کل و خرده‌مقیاس‌ها{% endif %}</h2><p class="muted">{% if subscales %}نمره کل و نمره هر خرده‌مقیاس جلوی نام هر دانش‌آموز نمایش داده می‌شود. برای مرتب‌سازی روی عنوان هر ستون کلیک کنید.{% else %}برای این آزمون خرده‌مقیاسی ثبت نشده است؛ فقط نمره کل در دسترس است.{% endif %}</p></div>
+<div class="actions"><a class="button sm" href="/supervisor/manager/exams/{{ version.id }}/export.xlsx?{{ export_query }}">دانلود اکسل</a><a class="button sm" href="/supervisor/manager/exams/{{ version.id }}/export.pdf?{{ export_query }}">دانلود PDF</a></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="table-wrap scroll-only"><table><thead><tr>
+<th><a class="sort-link{% if sort == 'name' %} active{% endif %}" href="{{ subscale_sort_links.name.url }}">دانش‌آموز{% if sort == 'name' %} ({% if dir == 'asc' %}صعودی{% else %}نزولی{% endif %}){% endif %}</a></th>
+<th><a class="sort-link{% if sort == 'date' %} active{% endif %}" href="{{ subscale_sort_links.date.url }}">تاریخ ارسال{% if sort == 'date' %} ({% if dir == 'asc' %}صعودی{% else %}نزولی{% endif %}){% endif %}</a></th>
+<th><a class="sort-link{% if sort == 'score' %} active{% endif %}" href="{{ subscale_sort_links.score.url }}">نمره کل{% if sort == 'score' %} ({% if dir == 'asc' %}صعودی{% else %}نزولی{% endif %}){% endif %}</a></th>
+{% for subscale in subscales %}<th><a class="sort-link{% if sort == subscale.code %} active{% endif %}" href="{{ subscale_sort_links|get_item:subscale.code|get_item:'url' }}">{{ subscale.name }}{% if sort == subscale.code %} ({% if dir == 'asc' %}صعودی{% else %}نزولی{% endif %}){% endif %}</a></th>{% endfor %}
+<th>عملیات</th>
+</tr></thead><tbody>
+{% for row in rows %}<tr>
+<td data-label="دانش‌آموز">
+<details class="more more--label" title="ویرایش نام"><summary><b>{{ row.student_name }}</b> ✎</summary>
+<form method="post" action="/supervisor/manager/users/{{ row.attempt.assignment.student.user_id }}/set-name" class="edit-score-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="text" name="new_name" value="{{ row.student_name }}" required>
+<button type="submit" class="primary">ذخیره</button>
+</form></details>
+</td>
+<td data-label="تاریخ ارسال"><span class="meta">{{ row.submitted_at|to_jalali }}</span></td>
+<td data-label="نمره کل">
+<span class="tag">{% if row.score != None %}{{ row.score }}{% if total_max %} از {{ total_max }}{% endif %}{% else %}—{% endif %}</span>
+<details class="more" title="ویرایش نمره کل"><summary aria-label="ویرایش نمره کل">✎</summary>
+<form class="edit-score-form" method="post" action="/supervisor/manager/attempts/{{ row.attempt.id }}/edit-score">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="hidden" name="parameter" value="">
+<input type="hidden" name="return_query" value="{{ export_query }}">
+<input type="number" name="value" value="{{ row.score }}" required>
+<button type="submit" class="primary">ذخیره</button>
+</form>
+</details>
+</td>
+{% for subscale in subscales %}{% with cell=row.subscale_scores|get_item:subscale.code max=subscale_max_by_code|get_item:subscale.code %}<td data-label="{{ subscale.name }}">
+<span class="tag">{% if cell.score != None %}{{ cell.score }}{% if max %} از {{ max }}{% endif %}{% else %}—{% endif %}</span>
+<details class="more" title="ویرایش نمره «{{ subscale.name }}»"><summary aria-label="ویرایش نمره {{ subscale.name }}">✎</summary>
+<form class="edit-score-form" method="post" action="/supervisor/manager/attempts/{{ row.attempt.id }}/edit-score">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="hidden" name="parameter" value="{{ cell.edit_code }}">
+<input type="hidden" name="return_query" value="{{ export_query }}">
+<input type="number" name="value" value="{{ cell.score }}" required>
+<button type="submit" class="primary">ذخیره</button>
+</form>
+</details>
+</td>{% endwith %}{% endfor %}
+<td data-label="عملیات">{% if row.attempt.assignment.student_id in granted_student_ids %}<span class="tag">مجوز فعال است</span>{% else %}<form method="post" action="/students/{{ row.attempt.assignment.student_id }}/assignments/{{ row.attempt.assignment_id }}/grant-retake" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm" type="submit">اعطای مجوز تلاش مجدد</button></form>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="{{ subscales|length|add:4 }}"><div class="empty-state"><h2>هنوز کسی این آزمون را تکمیل نکرده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="panel"><div class="panel-head"><div><h2>دانش‌آموزانی که این آزمون را نداده‌اند</h2><p class="muted">تعداد: {{ missing_students|length }}</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>ایمیل / شماره</th><th></th></tr></thead><tbody>
+{% for student in missing_students %}<tr>
+<td data-label="دانش‌آموز"><b>{{ student.user.name|default:"—" }}</b></td>
+<td data-label="ایمیل / شماره"><span class="meta">{{ student.user.email }}</span></td>
+<td><a class="button sm" href="/students/{{ student.id }}">مشاهده پرونده</a></td>
+</tr>{% empty %}<tr><td colspan="3"><div class="empty-state"><h2>همه‌ی دانش‌آموزان این آزمون را داده‌اند</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

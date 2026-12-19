@@ -1,0 +1,24 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>سابقهٔ پیامک‌ها | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'sms.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="sms" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{% if is_admin %}مدیریت پیامک{% else %}فضای کاری مشاور{% endif %}</span><h1>سابقهٔ پیامک‌ها</h1><p>{% if is_admin %}همهٔ پیامک‌های ارسال‌شده از پنل.{% else %}پیامک‌هایی که شما ارسال کرده‌اید.{% endif %}</p></div><div class="actions actions--end"><a class="button primary" href="/sms">ارسال پیامک جدید</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if is_admin and page.paginator.count %}<div class="sms-clear">
+<input type="checkbox" id="confirm-clear-sms" class="confirm-input" aria-hidden="true">
+<label class="button sm danger confirm-open" for="confirm-clear-sms" role="button" tabindex="0">پاک‌کردن کل تاریخچه</label>
+<div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+<label class="confirm-backdrop" for="confirm-clear-sms" aria-hidden="true"></label>
+<div class="confirm-card"><h2 id="confirm-clear-title">کل تاریخچهٔ پیامک‌ها پاک شود؟</h2>
+<p class="muted">همهٔ ارسال‌های ثبت‌شده و فهرست گیرندگان آن‌ها برای همیشه حذف می‌شود و قابل بازگشت نیست. درخواست‌های در انتظار تأیید نگه داشته می‌شوند.</p>
+<div class="actions actions--end"><label class="button confirm-cancel" for="confirm-clear-sms" role="button" tabindex="0">انصراف</label>
+<form method="post" action="/sms/history/clear"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="danger" type="submit">بله، پاک شود</button></form></div></div></div></div>{% endif %}
+<section class="panel"><div class="panel-head"><div><h2>فهرست ارسال‌ها</h2></div><span class="source-chip">{{ page.paginator.count|fa_num }} ارسال</span></div>
+<div class="table-wrap"><table><thead><tr><th>زمان</th>{% if is_admin %}<th>فرستنده</th>{% endif %}<th>متن</th><th>گیرندگان</th><th>وضعیت</th><th></th></tr></thead><tbody>
+{% for m in page %}<tr><td data-label="زمان"><span class="meta">{{ m.created_at|to_jalali:"time" }}</span></td>{% if is_admin %}<td data-label="فرستنده">{{ m.sender_name }}</td>{% endif %}<td data-label="متن">{{ m.body|truncatechars:80 }}</td><td data-label="گیرندگان">{{ m.sent_count|fa_num }} از {{ m.total_count|fa_num }}</td><td data-label="وضعیت"><span class="badge sms-{{ m.status }}">{{ m.status_label }}</span></td><td><a class="button sm" href="/sms/history/{{ m.id }}">جزئیات</a></td></tr>
+{% empty %}<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">+</div><h2>هنوز پیامکی ارسال نشده است</h2><p>از «ارسال پیامک جدید» شروع کنید.</p></div></td></tr>{% endfor %}
+</tbody></table></div>
+{% if page.has_other_pages %}<div class="sms-pager">{% if page.has_previous %}<a class="button sm" href="?page={{ page.previous_page_number }}">قبلی</a>{% endif %}<span class="meta">صفحهٔ {{ page.number|fa_num }} از {{ page.paginator.num_pages|fa_num }}</span>{% if page.has_next %}<a class="button sm" href="?page={{ page.next_page_number }}">بعدی</a>{% endif %}</div>{% endif %}
+</section>
+</main>
+{% include "webui/_footer.html" %}

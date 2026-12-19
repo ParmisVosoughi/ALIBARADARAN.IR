@@ -1,0 +1,59 @@
+name: psych-assessment-platform
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-psychometric}
+      POSTGRES_USER: ${POSTGRES_USER:-psychometric}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-psychometric} -d ${POSTGRES_DB:-psychometric}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-psychometric}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-psychometric}
+    volumes:
+      - media_data:/app/media
+      - datastore_data:/app/datastore
+      - backup_data:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://127.0.0.1:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  support-poller:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-psychometric}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-psychometric}
+    entrypoint: []
+    command: ["sh", "-c", "while true; do python manage.py poll_bale_replies; sleep 1; done"]
+    volumes:
+      - datastore_data:/app/datastore
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  media_data:
+  datastore_data:
+  backup_data:

@@ -1,0 +1,18 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_staff_head.html" with page_title="نتایج آزمون سمینارها" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">سمینار</span><h1>نتایج آزمون سمینارها</h1><p>نتیجهٔ آزمون هر ثبت‌نام‌کننده را از همین‌جا ببینید.</p></div></div>
+<section class="panel">
+<div class="table-wrap scroll-only"><table><thead><tr><th>سمینار</th><th>تاریخ برگزاری</th><th>آزمون</th><th>ثبت‌نام‌شده</th><th>آزمون را داده</th><th>اقدام</th></tr></thead><tbody>
+{% for s in seminars %}<tr>
+<td data-label="سمینار">{{ s.title|default:"سمینار" }}</td>
+<td data-label="تاریخ برگزاری"><span class="meta">{{ s.event_date|to_jalali }}</span></td>
+<td data-label="آزمون">{{ s.test.title }}</td>
+<td data-label="ثبت‌نام‌شده">{{ s.reg_count }}</td>
+<td data-label="آزمون را داده">{{ s.done_count }}</td>
+<td data-label="اقدام"><a class="button sm primary" href="/seminars/{{ s.id }}/results">مشاهده نتایج</a></td>
+</tr>{% empty %}<tr><td colspan="6"><div class="empty-state"><h2>سمیناری با آزمون پیدا نشد</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

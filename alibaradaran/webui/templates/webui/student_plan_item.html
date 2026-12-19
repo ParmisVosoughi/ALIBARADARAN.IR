@@ -1,0 +1,11 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>گزارش برنامه | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="student_plan" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{{ item.plan_date|to_jalali_day }}</span><h1>{{ item.subject }} · پایه {{ item.grade }}</h1><p>{% if item.chapter %}فصل {{ item.chapter }}{% endif %}{% if item.topic %} · {{ item.topic }}{% endif %}</p></div><div class="actions actions--end"><a class="button" href="{{ back_url }}">بازگشت به تقویم</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>برنامهٔ مشاور برای این روز</h2></div></div>
+<div class="stats"><div class="stat"><span>مدت مطالعه</span><strong>{{ item.duration_label }}</strong></div>{% if item.time_range_label %}<div class="stat"><span>ساعت</span><strong>{{ item.time_range_label }}</strong></div>{% endif %}{% if item.test_count is not None %}<div class="stat"><span>تست</span><strong>{{ item.test_count }}</strong></div>{% endif %}{% if item.essay_count is not None %}<div class="stat"><span>تشریحی</span><strong>{{ item.essay_count }}</strong></div>{% endif %}</div></section>
+<section class="panel"><div class="panel-head"><div><h2>گزارش من</h2><p>چند ساعت خواندی، چند تست و چند تشریحی زدی و چه شد؟</p></div></div>{% include "webui/_plan_items.html" %}</section>
+</main>
+{% include "webui/_footer.html" %}

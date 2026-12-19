@@ -1,0 +1,21 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head>{% include "webui/_seminar_staff_head.html" with page_title="نتایج آزمون سمینار" %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">نتایج آزمون</span><h1>{{ seminar.title|default:"سمینار" }}</h1><p>آزمون: {{ seminar.test.title }} — {{ done }} نفر از {{ total }} ثبت‌نام‌کننده آزمون را داده‌اند.</p></div>
+<div class="actions actions--end">{% if request.user.role == "COUNSELOR" %}<a class="button" href="/seminars/results">بازگشت به نتایج سمینارها</a>{% else %}<a class="button" href="/seminars/{{ seminar.id }}/registrations">بازگشت به ثبت‌نام‌ها</a>{% endif %}</div></div>
+<section class="panel">
+<div class="table-wrap scroll-only"><table><thead><tr><th>ردیف</th><th>کد پیگیری</th>{% if show_ids %}<th>کد ملی</th>{% endif %}<th>موبایل</th>{% for f in fields %}<th>{{ f.label }}</th>{% endfor %}<th>وضعیت آزمون</th><th>نتیجه</th><th>اقدام</th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td data-label="ردیف">{{ forloop.counter }}</td>
+<td data-label="کد پیگیری"><span class="meta" dir="ltr">{{ r.reg.tracking_code }}</span></td>
+{% if show_ids %}<td data-label="کد ملی"><span class="meta" dir="ltr">{{ r.reg.national_id|default:"—" }}</span></td>{% endif %}
+<td data-label="موبایل"><span class="meta" dir="ltr">{{ r.reg.phone|default:"—" }}</span></td>
+{% for c in r.cells %}<td data-label="{{ c.label }}">{{ c.value }}</td>{% endfor %}
+<td data-label="وضعیت آزمون">{% if r.done %}<span class="badge approved">انجام شد</span>{% else %}<span class="meta">انجام نشده</span>{% endif %}</td>
+<td data-label="نتیجه">{{ r.summary|default:"—" }}</td>
+<td data-label="اقدام">{% if r.done %}<a class="button sm primary" href="/seminars/registrations/{{ r.reg.id }}/result">مشاهده نتیجه</a>{% else %}—{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="{{ fields|length|add:6 }}"><div class="empty-state"><h2>ثبت‌نامی پیدا نشد</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

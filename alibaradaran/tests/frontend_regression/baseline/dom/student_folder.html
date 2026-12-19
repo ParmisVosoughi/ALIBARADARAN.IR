@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   پرونده دانش‌آموز - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+    <a href="/counselor">
+     داشبورد مشاور
+    </a>
+    <a href="/assessment-library">
+     بانک آزمون
+    </a>
+   </nav>
+   <div class="userbox">
+    <span>
+     آقای افشاری
+    </span>
+    <span class="role">
+     مشاور
+    </span>
+    <form action="/logout" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <button class="link-button" type="submit">
+      خروج
+     </button>
+    </form>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <div class="eyebrow">
+      پرونده محرمانه دانش‌آموز
+     </div>
+     <h1>
+      سارینا کریمی
+     </h1>
+     <p>
+      مشاور: آقای افشاری · sarina@example.com
+     </p>
+    </div>
+    <form action="/students/1/assign" class="inline-form" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <select name="assessment_id" required="">
+      <option value="">
+       انتخاب آزمون آماده
+      </option>
+      <option value="1">
+       پرسشنامه مهارت تمرکز (سواری، ۱۳۹۴)
+      </option>
+     </select>
+     <button class="primary" type="submit">
+      اختصاص آزمون
+     </button>
+    </form>
+   </div>
+   <div class="notice important">
+    این صفحه تاریخچه پرونده را نشان می‌دهد؛ سامانه نمودار تغییر یا پیشرفت روان‌شناختی تولید نمی‌کند.
+   </div>
+   <section class="panel">
+    <div class="timeline">
+     <article class="timeline-item">
+      <div class="timeline-dot">
+      </div>
+      <div class="timeline-content">
+       <div class="row-between">
+        <div>
+         <h3>
+          پرسشنامه مهارت تمرکز (سواری، ۱۳۹۴)
+         </h3>
+         <div class="meta">
+          تخصیص: 2026-08-06
+         </div>
+        </div>
+        <span class="badge completed">
+         تکمیل‌شده
+        </span>
+       </div>
+       <div class="result-strip">
+        <span>
+         Watcher:
+         <b class="watcher pass">
+          PASS
+         </b>
+        </span>
+        <span>
+         تأیید حرفه‌ای: در انتظار
+        </span>
+        <a href="/attempts/1">
+         مشاهده تحلیل و پاسخ‌ها
+        </a>
+       </div>
+      </div>
+     </article>
+    </div>
+   </section>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+

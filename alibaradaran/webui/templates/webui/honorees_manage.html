@@ -1,0 +1,29 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مدیریت قبولی‌های لندینگ | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="team_manage" %}
+<main class="container">
+{% include "webui/_tabs_landing.html" with tab="honorees" %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="page-head"><div><span class="eyebrow">مدیریت لندینگ</span><h1>قبولی‌های صفحهٔ معرفی</h1><p>افزودن، ویرایش و حذف قبولی‌ها؛ هر قبولی یا در «استوانهٔ چرخان» نمایش داده می‌شود یا در بخش «قبولی‌های دیگر».</p></div><div class="actions actions--end"><a class="button" href="/#honors" target="_blank" rel="noopener">مشاهده لندینگ</a></div></div>
+<section class="panel stack"><h2>{% if honoree %}ویرایش: {{ honoree.name }}{% else %}افزودن قبولی{% endif %}</h2>
+<form method="post" class="stack" action="{% if honoree %}/team/honorees/{{ honoree.id }}/edit{% else %}/team/honorees/new{% endif %}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label>نام و نام خانوادگی *<input type="text" name="name" maxlength="120" value="{{ form.name }}" required>{% if errors.name %}<span class="sem-err">{{ errors.name }}</span>{% endif %}</label>
+<label>رشته و دانشگاه<input type="text" name="major" maxlength="200" value="{{ form.major }}" placeholder="مثلاً: پزشکی اصفهان"></label>
+<label><input type="checkbox" name="in_cylinder"{% if form.in_cylinder %} checked{% endif %}> نمایش در استوانهٔ چرخان <span class="helper">اگر تیک نخورد، در بخش «قبولی‌های دیگر» نمایش داده می‌شود</span></label>
+<div class="actions"><button type="submit" class="button primary">{% if honoree %}ذخیره تغییرات{% else %}افزودن به لندینگ{% endif %}</button>{% if honoree %}<a class="button" href="/team/honorees">انصراف</a>{% endif %}</div></form></section>
+{% if not honoree %}<section class="panel stack"><h2>افزودن گروهی</h2>
+<form method="post" class="stack" action="/team/honorees/bulk"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label>فهرست قبولی‌ها <span class="helper">هر خط یک نفر: نام | رشته و دانشگاه — حداکثر ۳۰۰ خط</span><textarea name="bulk" rows="6" placeholder="سارا احمدی | پزشکی اصفهان&#10;علی رضایی | مهندسی برق شریف">{{ bulk_text }}</textarea></label>
+<label><input type="checkbox" name="in_cylinder" checked> نمایش در استوانهٔ چرخان</label>
+<div class="actions"><button type="submit" class="button primary">افزودن گروهی</button></div></form></section>{% endif %}
+<section class="panel"><div class="panel-head"><div><h2>قبولی‌های فعلی ({{ total }})</h2><p class="muted">استوانه: {{ cyl_count }} نفر · قبولی‌های دیگر: {{ other_count }} نفر. جدیدترین‌ها بالای فهرست‌اند.</p></div></div>
+<form method="get" action="/team/honorees" class="actions"><input type="search" name="q" value="{{ q }}" placeholder="جستجوی نام یا رشته" maxlength="80"><select name="where" aria-label="نمایش در"><option value="">همه</option><option value="cyl"{% if where == 'cyl' %} selected{% endif %}>فقط استوانه</option><option value="other"{% if where == 'other' %} selected{% endif %}>فقط قبولی‌های دیگر</option></select><button class="button" type="submit">فیلتر</button></form>
+<div class="table-wrap"><table><thead><tr><th>نام</th><th>رشته و دانشگاه</th><th>گروه</th><th>نمایش در</th><th>عملیات</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-label="نام">{{ r.obj.name }}</td><td data-label="رشته و دانشگاه">{{ r.obj.major }}</td><td data-label="گروه">{{ r.group }}</td><td data-label="نمایش در">{% if r.obj.in_cylinder %}استوانه{% else %}قبولی‌های دیگر{% endif %}</td>
+<td data-label="عملیات"><a class="button sm" href="/team/honorees/{{ r.obj.id }}/edit">ویرایش</a>
+<form method="post" action="/team/honorees/{{ r.obj.id }}/toggle" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm" type="submit">{% if r.obj.in_cylinder %}انتقال به «دیگر»{% else %}انتقال به استوانه{% endif %}</button></form>
+<form method="post" action="/team/honorees/{{ r.obj.id }}/delete" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit" data-confirm="این قبولی از لندینگ حذف شود؟">حذف</button></form></td></tr>{% empty %}<tr><td colspan="5" class="muted">موردی پیدا نشد.</td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+<script src="{% static 'js/course_manage.js' %}" defer></script>
+{% include "webui/_footer.html" %}

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   لندینگ: تم تیره/روشن + بخش‌های آیکونی جدید. جدا از landing.css و style.css (قفل).
+   تیره = همان پالت نیمه‌شب‌آبی سایت (#0d0f24)، بدون سیاه خالص تا چشم را اذیت نکند.
+   ========================================================================== */
+body.lp:has(.theme-toggle-input:checked) {
+  --l-bg: #0d0f24; --l-wash: #12153a; --l-card: #171a38; --l-ink: #eef0ff; --l-ink2: #adb2dd;
+  --l-line: #2a2f63; --l-a: #9aa4ff; --l-b: #b79cff;
+  --l-grad: linear-gradient(135deg, #5b7cff 0%, #ffbf00 100%);
+  --l-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+body.lp:has(.theme-toggle-input:checked) .t-purple { --tc: #a78bfa; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-green { --tc: #ffd642; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-blue { --tc: #6aa6ff; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-pink { --tc: #ff8aa1; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-yellow { --tc: #b2c0ef; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .t-teal { --tc: #ffd439; ;--on:#14204d}
+body.lp:has(.theme-toggle-input:checked) .lp-orb { opacity: .22; }
+body.lp:has(.theme-toggle-input:checked) .lp-hero { background: radial-gradient(900px 480px at 15% 30%, rgba(255,191,0,.26), transparent 62%), radial-gradient(800px 460px at 90% 0%, rgba(239,179,0,.22), transparent 60%), linear-gradient(180deg, #12153a, #0d0f24); }
+body.lp:has(.theme-toggle-input:checked) .lp-header { background: color-mix(in srgb, #171a38 88%, transparent); }
+body.lp:has(.theme-toggle-input:checked) .lp-founder-frame { box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(154, 164, 255, .25); }
+body.lp:has(.theme-toggle-input:checked) .lp .lp-btn--white,
+body.lp:has(.theme-toggle-input:checked) .lp-btn--white { background: #eef0ff; color: #2d2a8f; }
+body.lp:has(.theme-toggle-input:checked) .lp-dlg { background: var(--l-card); color: var(--l-ink); }
+body.lp:has(.theme-toggle-input:checked) .lp-dlg-x { color: var(--l-ink); }
+body.lp:has(.theme-toggle-input:checked) :is(.lp-tags li, .lp-honor li, .lp-cyl-card, .lp-tm-btn, .lp-fchip) { color: var(--l-ink); }
+
+/* دکمهٔ تم داخل هدر */
+.lp-theme.theme-toggle-btn:not(#_) { width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--l-line); background: var(--l-card); color: #1d3172; font-size: 18px; }
+.lp-theme.theme-toggle-btn:not(#_):hover { border-color: var(--l-a); background: var(--l-wash); }
+body.lp:has(.theme-toggle-input:checked) .lp-theme.theme-toggle-btn:not(#_) { color: #a6b8f2; }
+
+/* هیرو: متن کوتاه + چیپ‌های آیکونی + بافت شبکه‌ای ظریف */
+.lp-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(color-mix(in srgb, var(--l-a) 30%, transparent) 1px, transparent 1.4px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 40%, #000 10%, transparent 70%); }
+.lp-lead { font-size: clamp(16px, 2vw, 19px); font-weight: 600; }
+.lp-chips { list-style: none; margin: 0 0 var(--s-4, 16px); padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 800; color: var(--l-ink);
+  background: color-mix(in srgb, var(--tc) 14%, var(--l-card)); border: 1px solid color-mix(in srgb, var(--tc) 32%, var(--l-line)); }
+.lp-chips svg { width: 18px; height: 18px; fill: none; stroke: var(--tc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* بخش خدمات (جایگزین متن‌های بلند) */
+.lp-svc-sec { background: var(--l-bg); }
+.lp-svc-stats { list-style: none; margin: 0 0 var(--lp-gap, 24px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lp-svc-stats li { text-align: center; padding: 16px 12px; border-radius: 22px; background: color-mix(in srgb, var(--tc) 12%, var(--l-card)); border: 1px solid color-mix(in srgb, var(--tc) 28%, var(--l-line)); box-shadow: var(--l-shadow); }
+.lp-svc-stats b { display: block; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.4; color: var(--tc); }
+.lp-svc-stats span { font-size: 12.5px; font-weight: 700; color: var(--l-ink2); }
+.lp-svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.lp-svc li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 22px 14px 20px; border-radius: 24px; overflow: hidden;
+  background: var(--tile); border: 1px solid var(--l-line); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.lp-svc li::before { content: ""; position: absolute; inset: -40% -20% auto; height: 80%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tc) 28%, transparent), transparent); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.lp-svc li:hover { transform: translateY(-6px); border-color: var(--tc); box-shadow: 0 16px 34px color-mix(in srgb, var(--tc) 24%, transparent); }
+.lp-svc li:hover::before { opacity: 1; }
+.lp-svc .lp-ico { position: relative; width: 58px; height: 58px; margin: 0; }
+.lp-svc .lp-ico svg { width: 28px; height: 28px; }
+.lp-svc b { position: relative; font-size: 14.5px; line-height: 1.7; color: var(--l-ink); }
+@media (max-width: 900px) { .lp-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .lp-svc-stats { grid-template-columns: 1fr; } .lp-svc li { padding: 16px 8px; } }
+
+/* لمس نهایی: درخشش دکمه و حرکت ملایم */
+.lp .lp-btn--grad { position: relative; overflow: hidden; }
+.lp .lp-btn--grad::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); transform: translateX(120%); transition: transform .6s ease; }
+.lp .lp-btn--grad:hover::after { transform: translateX(-120%); }
+@media (prefers-reduced-motion: reduce) { .lp-svc li, .lp-svc li::before, .lp .lp-btn--grad::after { transition: none; } }

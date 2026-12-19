@@ -1,0 +1,23 @@
+{% load static jalali_tags %}{% if seminar.card_number %}<link rel="stylesheet" href="{% static 'pay_card.css' %}">
+<div class="pay-card-stage" data-pay-card-stage>
+<div class="pay-card" data-pay-card data-card="{{ seminar.card_number }}" dir="ltr" role="group" aria-label="کارت بانکی برای واریز">
+<span class="pay-card__shine" aria-hidden="true"></span>
+<span class="pay-card__ring" aria-hidden="true"></span>
+<div class="pay-card__top">
+<span class="pay-card__bank">{% if seminar.card_bank %}{{ seminar.card_bank }}{% else %}کارت بانکی{% endif %}</span>
+<svg class="pay-card__nfc" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg>
+</div>
+<svg class="pay-card__chip" viewBox="0 0 48 36" width="48" height="36" aria-hidden="true"><defs><linearGradient id="payChipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d4aa4f"/><stop offset="1" stop-color="#f1d98a"/></linearGradient></defs><rect x="1" y="1" width="46" height="34" rx="7" fill="url(#payChipG)" stroke="#a9812f" stroke-width="1"/><path d="M1 12h14M1 24h14M33 12h14M33 24h14M15 1v34M33 1v34M15 18h18" stroke="#a9812f" stroke-width="1" fill="none"/></svg>
+<div class="pay-card__number" data-pay-number>{{ seminar.card_number_display|fa_num }}</div>
+<div class="pay-card__bottom">
+<div class="pay-card__holder"><small>صاحب کارت</small><b dir="rtl">{% if seminar.card_holder %}{{ seminar.card_holder }}{% else %}—{% endif %}</b></div>
+<button type="button" class="pay-card__copy" data-pay-copy aria-label="کپی شماره کارت">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+<span data-pay-copy-label>کپی</span>
+</button>
+</div>
+</div>
+<span class="pay-card__shadow" aria-hidden="true"></span>
+<span class="pay-card__sr" role="status" aria-live="polite" data-pay-status></span>
+</div>
+<script src="{% static 'js/pay_card.js' %}" defer></script>{% endif %}

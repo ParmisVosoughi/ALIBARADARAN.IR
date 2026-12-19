@@ -1,0 +1,271 @@
+/* ==========================================================================
+   نتیجه‌ی آزمون MBTI (تیپ شخصیتی + مسیر شغلی)
+   فقط در صفحه‌ی نتیجه‌ی آزمونی با کد MBTI بارگذاری می‌شود و static/style.css را
+   تغییر نمی‌دهد. بدون جاوااسکریپت و بدون style درون‌خطی (سازگار با CSP سایت):
+   انتخاب هر محور با radio + انتخابگر ~ انجام می‌شود و جای نشانگر روی نوار با
+   کلاس‌های .mbti-pos-N (۰ تا ۱۰۰) تعیین می‌شود. رنگ‌ها از متغیرهای طراحی
+   سایت گرفته می‌شوند، پس در تم روشن و تاریک هر دو درست دیده می‌شود.
+   ========================================================================== */
+
+.mbti-scope {
+  --mbti-ei: #3f8fb0;   --mbti-ei-ink: #2b7896;
+  --mbti-sn: #253a7f;   --mbti-sn-ink: #1a2c69;
+  --mbti-tf: #ffc20b;   --mbti-tf-ink: #8c6000;
+  --mbti-jp: #8a5fa3;   --mbti-jp-ink: #6d3fa0;
+}
+body:has(.theme-toggle-input:checked) .mbti-scope {
+  --mbti-ei-ink: #7cc3e0;
+  --mbti-sn-ink: #a6b8f2;
+  --mbti-tf-ink: #ffcf33;
+  --mbti-jp-ink: #c9a5e0;
+}
+
+/* ---- چیدمان کلی: ستون اصلی + کارت کناری ---- */
+.mbti-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: start; margin-bottom: var(--s-5); }
+@media (min-width: 992px) {
+  .mbti-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: var(--s-6); }
+  .mbti-main { grid-column: 1; grid-row: 1; }
+  .mbti-side { grid-column: 2; grid-row: 1; position: sticky; top: 88px; }
+}
+
+/* ---- کارت کناری ---- */
+/* نکته: قاعده‌ی تم تاریک style.css رنگ b و strong را با ویژگی بالاتری ست می‌کند؛ به همین خاطر انتخابگرهای رنگی زیر با .mbti-scope شروع می‌شوند. */
+.mbti-side {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--mbti-ei);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+  padding: var(--s-5);
+}
+.mbti-side-label { display: block; color: var(--muted); font-size: 13px; }
+.mbti-side-name { display: block; margin: 2px 0 4px; color: var(--text); font-size: 26px; font-weight: 800; line-height: 1.5; }
+.mbti-code { display: inline-flex; gap: 2px; font: 800 20px/1.4 "SFMono-Regular", Consolas, monospace; letter-spacing: 2px; }
+.mbti-scope .mbti-code .mbti-code-ei { color: var(--mbti-ei-ink); }
+.mbti-scope .mbti-code .mbti-code-sn { color: var(--mbti-sn-ink); }
+.mbti-scope .mbti-code .mbti-code-tf { color: var(--mbti-tf-ink); }
+.mbti-scope .mbti-code .mbti-code-jp { color: var(--mbti-jp-ink); }
+.mbti-side-title { margin: var(--s-5) 0 var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 700; }
+.mbti-nav { display: flex; flex-direction: column; }
+.mbti-nav a {
+  display: block; padding: 10px 12px; border-radius: var(--r-sm);
+  color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.mbti-nav a:hover, .mbti-nav a:focus-visible { background: var(--panel-alt); }
+.mbti-nav a span { color: var(--muted); margin-inline-end: 4px; }
+.mbti-side-note {
+  margin-top: var(--s-4); padding: var(--s-3); border-radius: var(--r-sm);
+  background: var(--warning-soft); color: var(--text-2); font-size: 13px; line-height: 1.9;
+}
+.mbti-side-note strong { display: block; color: var(--text); }
+
+/* ---- بخش‌ها ---- */
+.mbti-section { margin-bottom: var(--s-7); scroll-margin-top: 88px; }
+.mbti-heading { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4); }
+.mbti-heading h2 { margin: 0; font-size: 26px; line-height: 1.5; }
+.mbti-num {
+  flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border: 2px solid var(--mbti-ei); border-radius: 50%; color: var(--mbti-ei-ink); font-size: 20px; font-weight: 800;
+}
+
+.mbti-card {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (min-width: 768px) { .mbti-card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.mbti-card--flat { display: block; padding: var(--s-5); }
+
+/* ---- radio ها فقط برای انتخاب محور؛ از دید پنهان ولی قابل‌دسترسی با کیبورد ---- */
+.mbti-radio { position: absolute; width: 1px; height: 1px; margin: -1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- نوارها ---- */
+.mbti-bars { padding: var(--s-2) 0; }
+.mbti-bar {
+  display: block; padding: var(--s-4) var(--s-5); cursor: pointer;
+  transition: background var(--fast) var(--ease);
+}
+.mbti-bar:hover { background: var(--panel-soft); }
+.mbti-bar-top { display: block; margin-bottom: 10px; text-align: center; color: var(--text); font-size: 15px; font-weight: 700; }
+.mbti-bar-top b { font-weight: 800; }
+.mbti-scope .mbti-bar--ei .mbti-bar-top b { color: var(--mbti-ei-ink); }
+.mbti-scope .mbti-bar--sn .mbti-bar-top b { color: var(--mbti-sn-ink); }
+.mbti-scope .mbti-bar--tf .mbti-bar-top b { color: var(--mbti-tf-ink); }
+.mbti-scope .mbti-bar--jp .mbti-bar-top b { color: var(--mbti-jp-ink); }
+
+.mbti-track { position: relative; display: block; height: 10px; border-radius: var(--r-pill); direction: ltr; }
+.mbti-track--ei { background: var(--mbti-ei); }
+.mbti-track--sn { background: var(--mbti-sn); }
+.mbti-track--tf { background: var(--mbti-tf); }
+.mbti-track--jp { background: var(--mbti-jp); }
+.mbti-dot {
+  position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  border-radius: 50%; background: #fff; border: 3px solid rgba(16, 26, 46, .28);
+  box-shadow: 0 1px 3px rgba(16, 26, 46, .3);
+}
+.mbti-ends { display: flex; justify-content: space-between; margin-top: 6px; direction: ltr; color: var(--muted); font-size: 12px; font-weight: 600; }
+.mbti-ends span { direction: rtl; unicode-bidi: isolate; }
+
+/* نوار انتخاب‌شده */
+#mbti-dim-1:checked ~ .mbti-card .mbti-bar--ei,
+#mbti-dim-2:checked ~ .mbti-card .mbti-bar--sn,
+#mbti-dim-3:checked ~ .mbti-card .mbti-bar--tf,
+#mbti-dim-4:checked ~ .mbti-card .mbti-bar--jp { background: var(--panel-alt); }
+#mbti-dim-1:focus-visible ~ .mbti-card .mbti-bar--ei,
+#mbti-dim-2:focus-visible ~ .mbti-card .mbti-bar--sn,
+#mbti-dim-3:focus-visible ~ .mbti-card .mbti-bar--tf,
+#mbti-dim-4:focus-visible ~ .mbti-card .mbti-bar--jp { outline: 3px solid var(--primary-ring); outline-offset: -3px; }
+
+/* ---- پنل توضیح محور انتخاب‌شده ---- */
+.mbti-explain-wrap { background: var(--panel-alt); border-top: 1px solid var(--border); }
+@media (min-width: 768px) { .mbti-explain-wrap { border-top: 0; border-inline-start: 1px solid var(--border); } }
+.mbti-explain { display: none; flex-direction: column; align-items: center; padding: var(--s-6) var(--s-5); text-align: center; height: 100%; }
+#mbti-dim-1:checked ~ .mbti-card .mbti-explain--ei,
+#mbti-dim-2:checked ~ .mbti-card .mbti-explain--sn,
+#mbti-dim-3:checked ~ .mbti-card .mbti-explain--tf,
+#mbti-dim-4:checked ~ .mbti-card .mbti-explain--jp { display: flex; }
+.mbti-explain-kicker { color: var(--muted); font-size: 13px; font-weight: 700; }
+.mbti-explain-value { margin-top: 2px; color: var(--text); font-size: 24px; font-weight: 800; line-height: 1.6; }
+.mbti-explain--ei .mbti-pct { color: var(--mbti-ei-ink); }
+.mbti-explain--sn .mbti-pct { color: var(--mbti-sn-ink); }
+.mbti-explain--tf .mbti-pct { color: var(--mbti-tf-ink); }
+.mbti-explain--jp .mbti-pct { color: var(--mbti-jp-ink); }
+.mbti-glyph {
+  display: grid; place-items: center; width: 92px; height: 92px; margin: var(--s-4) 0;
+  border-radius: 50%; background: var(--panel); border: 3px solid currentColor;
+  font: 800 44px/1 "SFMono-Regular", Consolas, monospace;
+}
+.mbti-explain--ei .mbti-glyph { color: var(--mbti-ei); }
+.mbti-explain--sn .mbti-glyph { color: var(--mbti-sn); }
+.mbti-explain--tf .mbti-glyph { color: var(--mbti-tf); }
+.mbti-explain--jp .mbti-glyph { color: var(--mbti-jp); }
+.mbti-explain-text { margin: 0; color: var(--text-2); font-size: 14px; line-height: 2; }
+.mbti-explain-meta { margin: var(--s-3) 0 0; color: var(--muted); font-size: 13px; }
+.mbti-explain-note { margin: var(--s-2) 0 0; color: var(--text-2); font-size: 13px; line-height: 1.9; }
+
+/* ---- کارت تیپ ---- */
+.mbti-type { margin-top: var(--s-4); padding: var(--s-5); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.mbti-type h3 { margin: 0 0 var(--s-2); font-size: 18px; }
+.mbti-type h3 span { color: var(--muted); font-weight: 600; }
+.mbti-type p { margin: 0 0 var(--s-3); line-height: 2; }
+.mbti-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mbti-chips li {
+  padding: 1px 12px; border-radius: var(--r-pill); background: var(--primary-soft);
+  color: var(--primary-dark); font-size: 13px; font-weight: 700; line-height: 1.9;
+}
+
+/* ---- مسیر شغلی ---- */
+.mbti-jobs-intro { margin: 0 0 var(--s-4); color: var(--text-2); }
+.mbti-jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .mbti-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .mbti-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mbti-jobs li {
+  padding: 12px 16px; border-radius: var(--r-md); background: var(--panel-soft);
+  border: 1px solid var(--border); border-inline-start: 5px solid var(--mbti-tf);
+  color: var(--text); font-size: 14px; font-weight: 700; line-height: 1.8;
+}
+.mbti-env { margin: var(--s-4) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--border); color: var(--text-2); line-height: 2; }
+.mbti-env strong { color: var(--text); }
+
+/* ---- جای نشانگر روی نوار (فاصله از چپ نوار، ۰ تا ۱۰۰ درصد) ---- */
+.mbti-pos-0 { left: 0%; }
+.mbti-pos-1 { left: 1%; }
+.mbti-pos-2 { left: 2%; }
+.mbti-pos-3 { left: 3%; }
+.mbti-pos-4 { left: 4%; }
+.mbti-pos-5 { left: 5%; }
+.mbti-pos-6 { left: 6%; }
+.mbti-pos-7 { left: 7%; }
+.mbti-pos-8 { left: 8%; }
+.mbti-pos-9 { left: 9%; }
+.mbti-pos-10 { left: 10%; }
+.mbti-pos-11 { left: 11%; }
+.mbti-pos-12 { left: 12%; }
+.mbti-pos-13 { left: 13%; }
+.mbti-pos-14 { left: 14%; }
+.mbti-pos-15 { left: 15%; }
+.mbti-pos-16 { left: 16%; }
+.mbti-pos-17 { left: 17%; }
+.mbti-pos-18 { left: 18%; }
+.mbti-pos-19 { left: 19%; }
+.mbti-pos-20 { left: 20%; }
+.mbti-pos-21 { left: 21%; }
+.mbti-pos-22 { left: 22%; }
+.mbti-pos-23 { left: 23%; }
+.mbti-pos-24 { left: 24%; }
+.mbti-pos-25 { left: 25%; }
+.mbti-pos-26 { left: 26%; }
+.mbti-pos-27 { left: 27%; }
+.mbti-pos-28 { left: 28%; }
+.mbti-pos-29 { left: 29%; }
+.mbti-pos-30 { left: 30%; }
+.mbti-pos-31 { left: 31%; }
+.mbti-pos-32 { left: 32%; }
+.mbti-pos-33 { left: 33%; }
+.mbti-pos-34 { left: 34%; }
+.mbti-pos-35 { left: 35%; }
+.mbti-pos-36 { left: 36%; }
+.mbti-pos-37 { left: 37%; }
+.mbti-pos-38 { left: 38%; }
+.mbti-pos-39 { left: 39%; }
+.mbti-pos-40 { left: 40%; }
+.mbti-pos-41 { left: 41%; }
+.mbti-pos-42 { left: 42%; }
+.mbti-pos-43 { left: 43%; }
+.mbti-pos-44 { left: 44%; }
+.mbti-pos-45 { left: 45%; }
+.mbti-pos-46 { left: 46%; }
+.mbti-pos-47 { left: 47%; }
+.mbti-pos-48 { left: 48%; }
+.mbti-pos-49 { left: 49%; }
+.mbti-pos-50 { left: 50%; }
+.mbti-pos-51 { left: 51%; }
+.mbti-pos-52 { left: 52%; }
+.mbti-pos-53 { left: 53%; }
+.mbti-pos-54 { left: 54%; }
+.mbti-pos-55 { left: 55%; }
+.mbti-pos-56 { left: 56%; }
+.mbti-pos-57 { left: 57%; }
+.mbti-pos-58 { left: 58%; }
+.mbti-pos-59 { left: 59%; }
+.mbti-pos-60 { left: 60%; }
+.mbti-pos-61 { left: 61%; }
+.mbti-pos-62 { left: 62%; }
+.mbti-pos-63 { left: 63%; }
+.mbti-pos-64 { left: 64%; }
+.mbti-pos-65 { left: 65%; }
+.mbti-pos-66 { left: 66%; }
+.mbti-pos-67 { left: 67%; }
+.mbti-pos-68 { left: 68%; }
+.mbti-pos-69 { left: 69%; }
+.mbti-pos-70 { left: 70%; }
+.mbti-pos-71 { left: 71%; }
+.mbti-pos-72 { left: 72%; }
+.mbti-pos-73 { left: 73%; }
+.mbti-pos-74 { left: 74%; }
+.mbti-pos-75 { left: 75%; }
+.mbti-pos-76 { left: 76%; }
+.mbti-pos-77 { left: 77%; }
+.mbti-pos-78 { left: 78%; }
+.mbti-pos-79 { left: 79%; }
+.mbti-pos-80 { left: 80%; }
+.mbti-pos-81 { left: 81%; }
+.mbti-pos-82 { left: 82%; }
+.mbti-pos-83 { left: 83%; }
+.mbti-pos-84 { left: 84%; }
+.mbti-pos-85 { left: 85%; }
+.mbti-pos-86 { left: 86%; }
+.mbti-pos-87 { left: 87%; }
+.mbti-pos-88 { left: 88%; }
+.mbti-pos-89 { left: 89%; }
+.mbti-pos-90 { left: 90%; }
+.mbti-pos-91 { left: 91%; }
+.mbti-pos-92 { left: 92%; }
+.mbti-pos-93 { left: 93%; }
+.mbti-pos-94 { left: 94%; }
+.mbti-pos-95 { left: 95%; }
+.mbti-pos-96 { left: 96%; }
+.mbti-pos-97 { left: 97%; }
+.mbti-pos-98 { left: 98%; }
+.mbti-pos-99 { left: 99%; }
+.mbti-pos-100 { left: 100%; }

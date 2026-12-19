@@ -1,0 +1,20 @@
+/* تم سراسری: دکمهٔ شناور روشن/تیره (style.css قفل است، اینجا فقط جای دکمه را تنظیم می‌کنیم). */
+.theme-toggle-floating:not(#_) { top: auto; bottom: 88px; inset-inline-end: auto; left: 20px; width: 44px; height: 44px; font-size: 18px; background: var(--panel, #fff); border: 1px solid var(--border-strong, #c9cdf0); color: #1d3172; box-shadow: var(--sh-2, 0 8px 22px rgba(0,0,0,.18)); z-index: 2147482000; }
+.theme-toggle-floating:not(#_):hover { background: var(--primary-soft, #eef); }
+body:has(.theme-toggle-input:checked) .theme-toggle-floating:not(#_) { background: #1c2043; border-color: #3a4080; color: #a6b8f2; }
+@media print { .theme-toggle-floating { display: none !important; } }
+
+/* دکمهٔ تم داخل هدر (همهٔ صفحه‌ها)؛ دکمهٔ شناور فقط وقتی هدر نیست */
+body:has(.topbar, .lp-header) .theme-toggle-floating { display: none !important; }
+.theme-hdr-btn:not(#_) { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px; display: inline-grid; place-items: center; cursor: pointer; margin-inline-start: auto; margin-inline-end: 8px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16); color: #a6b8f2; transition: transform .25s, background .2s; }
+.theme-hdr-btn:not(#_):hover { transform: rotate(-14deg) scale(1.06); background: rgba(255,255,255,.26); }
+.theme-hdr-btn .theme-icon svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.theme-hdr-btn .theme-icon--moon svg { fill: currentColor; stroke: none; }
+.theme-hdr-btn .theme-icon--sun svg { fill: none; }
+.theme-hdr-btn .theme-icon:not(#_) { display: none; }
+.theme-hdr-btn .theme-icon--moon:not(#_) { display: inline-grid; }
+body:has(.theme-toggle-input:checked) .theme-hdr-btn .theme-icon--moon:not(#_) { display: none; }
+body:has(.theme-toggle-input:checked) .theme-hdr-btn .theme-icon--sun:not(#_) { display: inline-grid; }
+.lp-header-act .theme-hdr-btn:not(#_) { margin: 0; background: var(--l-card, #fff); border-color: var(--l-line, #dfe3ff); color: #1d3172; }
+body:has(.theme-toggle-input:checked) .lp-header-act .theme-hdr-btn:not(#_) { color: #a6b8f2; }
+.topbar .theme-hdr-btn + .notif-bell { margin-inline-start: 0; }

@@ -1,0 +1,30 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>ورود به سامانه | نمایندگی ماز اصفهان – آکادمی برادران</title>
+<meta name="description" content="ورود دانش‌آموزان، مشاوران و ناظران آکادمی برادران، نمایندگی ماز اصفهان؛ برنامه مطالعه، پرونده و آزمون‌ها در یک‌جا.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ site_url }}/login">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="آکادمی برادران | نمایندگی ماز اصفهان">
+<meta property="og:title" content="ورود به سامانه | نمایندگی ماز اصفهان – آکادمی برادران">
+<meta property="og:description" content="ورود دانش‌آموزان، مشاوران و ناظران آکادمی برادران، نمایندگی ماز اصفهان؛ برنامه مطالعه، پرونده و آزمون‌ها در یک‌جا.">
+<meta property="og:url" content="{{ site_url }}/login">
+<meta property="og:image" content="{{ site_url }}{% static 'img/logo.png' %}?v=8">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ورود به سامانه | نمایندگی ماز اصفهان – آکادمی برادران">
+<meta name="twitter:description" content="ورود دانش‌آموزان، مشاوران و ناظران آکادمی برادران، نمایندگی ماز اصفهان؛ برنامه مطالعه، پرونده و آزمون‌ها در یک‌جا.">
+<meta name="twitter:image" content="{{ site_url }}{% static 'img/logo.png' %}?v=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"آکادمی برادران","alternateName":["نمایندگی ماز اصفهان","ماز اصفهان"],"url":"{{ site_url }}/","logo":"{{ site_url }}{% static 'img/logo.png' %}?v=8"},{"@type":"WebSite","name":"نمایندگی ماز اصفهان | آکادمی برادران","url":"{{ site_url }}/","inLanguage":"fa-IR"}]}</script>
+<link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+<header class="topbar"><a class="brand" href="/"><img class="brand-logo" src="{% static 'img/logo-sm.webp' %}?v=1" alt="لوگوی مؤسسه آموزشی برادران – دکتر علی برادران | آکادمی برادران، نمایندگی ماز اصفهان"> نمایندگی ماز اصفهان | مؤسسه آموزشی برادران</a><nav aria-label="ناوبری اصلی"></nav>{% include "webui/_theme_btn.html" %}</header>
+<main class="auth-page">
+<section class="auth-hero"><div class="auth-aurora" aria-hidden="true"></div><span class="auth-mark">ارزیابی حرفه‌ای و محرمانه</span><h2>فضای امن مشاوره و پیگیری تحصیلی برای مشاوران و دانش‌آموزان</h2><p>سامانه‌ای با کنترل دسترسی مستقل برای سه نقش؛ نتایج و تحلیل‌ها تنها در اختیار مشاور مجاز قرار می‌گیرد.</p><ul><li>پرونده محرمانه و تاریخچه کامل هر دانش‌آموز</li><li>بانک آزمون با منطق نمره‌گذاری مبتنی بر منبع</li><li>ثبت رخدادهای ممیزی و کنترل‌های امنیتی</li></ul></section>
+<section class="auth-card"><img class="auth-logo" src="{% static 'img/logo-sm.webp' %}?v=1" alt="لوگوی مؤسسه آموزشی برادران – دکتر علی برادران | آکادمی برادران، نمایندگی ماز اصفهان"><span class="auth-mark">ورود امن</span><h1>ورود به سامانه</h1><p class="muted">{% if next %}برای ورود به آزمون، ابتدا با نام کاربری و رمز عبور خود وارد شوید.{% else %}برای ادامه، با حساب سازمانی خود وارد شوید.{% endif %}</p>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<label for="id_email">ایمیل یا شماره موبایل <span class="required" aria-hidden="true">*</span><input id="id_email" name="email" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required {% if not email %}autofocus{% endif %} autocomplete="username" value="{{ email|default:'' }}" placeholder="09xxxxxxxxx یا name@example.com"><span class="helper">دانش‌آموزان با شماره موبایل و سایر کاربران با همان ایمیل ثبت‌شده وارد می‌شوند.</span></label>
+<label for="id_password">رمز عبور <span class="required" aria-hidden="true">*</span><input id="id_password" name="password" type="password" dir="ltr" required autocomplete="current-password" placeholder="••••••••"></label>
+<button class="primary block" type="submit">ورود به سامانه</button></form>
+</section></main>
+{% include "webui/_footer.html" %}

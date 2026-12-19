@@ -1,0 +1,36 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>{% if edit %}ویرایش آزمون{% else %}تنظیمات آزمون{% endif %} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'quiz.css' %}"><link rel="stylesheet" href="{% static 'upload_exam_v2.css' %}"><link rel="stylesheet" href="{% static 'pickers.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="quiz_counselor" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="qz-hero"><div><span class="eyebrow qz-eyebrow">{% if edit %}پنل مشاور · ویرایش آزمون{% else %}پنل مشاور · مرحلهٔ ۳ از ۳{% endif %}</span><h1>{% if edit %}ویرایش آزمون: {{ exam.title }}{% else %}تنظیمات آزمون{% endif %}</h1><p>{{ n_questions|fa_num }} سوال{% if edit %} دارد. عنوان، درس‌ها، کلید پاسخ، زمان و دانش‌آموزان را می‌توانید تغییر دهید؛ نتیجهٔ کسانی که آزمون را داده‌اند بعد از تغییر کلید دوباره محاسبه می‌شود.{% else %} آماده است. مشخص کنید آزمون برای چه کسانی است و چقدر زمان دارند.{% endif %}</p></div></section>
+{% if errors %}<div class="qz-note qz-note--gap" role="alert"><ul class="ue-errs">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+{% if n_void %}<div class="qz-note qz-note--gap">{{ n_void|fa_num }} سوال گزینهٔ درست ندارد و از تصحیح حذف می‌شود. <a href="/counselor/quizzes/upload/{{ exam.id }}/review">بازگشت به بررسی سوال‌ها</a></div>{% endif %}
+<form method="post" class="ue-form" id="ue-setup"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<section class="panel"><div class="panel-head"><div><h2>۱) مشخصات آزمون</h2></div></div><div class="qz-fields">
+<label>عنوان آزمون<input name="title" maxlength="200" required value="{{ form.title }}"></label>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>درس‌های آزمون</h2><p class="muted">اگر آزمون چند درس دارد، با «افزودن درس» هر تعداد درس که لازم است اضافه کنید و تعداد سوال هر درس را بنویسید (به ترتیب سوال‌ها؛ جمع تعداد سوال‌ها باید برابر تعداد کل باشد).</p></div><span class="badge" id="ue-sec-sum" data-total="{{ n_questions }}"></span></div>
+<div class="ue-secs" id="ue-secs">{% for r in sec_rows %}<div class="ue-sec"><label>نام درس<input name="sec_name" maxlength="80" placeholder="مثلاً ریاضی" value="{{ r.name }}"></label><label>تعداد سوال<input name="sec_count" inputmode="numeric" placeholder="۲۰" value="{{ r.count }}"></label><button class="button ghost ue-sec-del" type="button" aria-label="حذف درس">×</button></div>{% endfor %}</div>
+<button class="button ghost" type="button" id="ue-sec-add">+ افزودن درس</button></section>
+{% if edit %}<section class="panel"><div class="panel-head"><div><h2>کلید پاسخ</h2><p class="muted">گزینهٔ درست هر سوال را تغییر دهید؛ «—» یعنی سوال باطل است و از تصحیح حذف می‌شود.</p></div></div>
+<div class="ue-keygrid">{% for q in qs %}<label class="ue-keyq"><span>{{ q.number|fa_num }}</span><select name="q{{ q.number }}_correct"><option value="">—</option>{% for j in choice_range %}<option value="{{ j }}"{% if q.correct == j %} selected{% endif %}>{{ j|fa_num }}</option>{% endfor %}</select></label>{% endfor %}</div></section>{% endif %}
+<section class="panel"><div class="panel-head"><div><h2>۲) زمان آزمون</h2></div></div><div class="qz-fields">
+<label>مدت آزمون — ساعت<input name="hours" inputmode="numeric" value="{{ form.hours }}"></label>
+<label>مدت آزمون — دقیقه<input name="minutes" inputmode="numeric" value="{{ form.minutes }}"></label>
+<label>شروع مجاز (اختیاری)<input type="text" name="start_date" data-picker="date" placeholder="انتخاب از تقویم" value="{{ form.start_date }}"></label>
+<label>ساعت شروع<input type="time" name="start_time" value="{{ form.start_time }}"></label>
+<label>پایان مجاز (اختیاری)<input type="text" name="end_date" data-picker="date" placeholder="انتخاب از تقویم" value="{{ form.end_date }}"></label>
+<label>ساعت پایان<input type="time" name="end_time" value="{{ form.end_time }}"></label></div>
+<p class="muted">بدون بازهٔ شروع/پایان، دانش‌آموز هر زمان بخواهد می‌تواند شروع کند؛ از لحظهٔ شروع، تایمر مدت آزمون می‌شمارد.</p></section>
+<section class="panel"><div class="panel-head"><div><h2>۳) گزینه‌ها</h2></div></div>
+<label class="ue-check"><input type="checkbox" name="negative" value="1"{% if form.negative %} checked{% endif %}> نمرهٔ منفی (هر پاسخ غلط، ۱ ÷ (گزینه‌ها − ۱) نمرهٔ سوال را کم می‌کند؛ مثلاً یک‌سوم برای ۴ گزینه‌ای)</label>
+<label class="ue-check"><input type="checkbox" name="show_answers" value="1"{% if form.show_answers %} checked{% endif %}> بعد از پایان، گزینهٔ درست هر سوال و پاسخ‌نامه به دانش‌آموز نشان داده شود</label></section>
+<section class="panel"><div class="panel-head"><div><h2>۴) آزمون برای چه دانش‌آموزانی؟</h2><p class="muted">می‌توانید آزمون را هم برای دانش‌آموزان خودتان و هم برای دانش‌آموزان مشاوران دیگر انتخاب کنید.{% if edit %} دانش‌آموزی که آزمون را شروع کرده یا داده است حذف نمی‌شود.{% endif %}</p></div></div>
+{% if groups %}<label class="ue-check"><input type="checkbox" name="all_students" value="1" id="ue-all"{% if form.all_students %} checked{% endif %}> همهٔ دانش‌آموزان من</label>
+{% for g in groups %}<div class="ue-group"><label class="ue-check ue-group-head"><input type="checkbox" class="ue-group-all" data-group="{{ g.key }}"> <b>{{ g.label }}</b> <span class="muted">({{ g.students|length|fa_num }} نفر)</span></label>
+<div class="ue-people">{% for s in g.students %}{% with sid=s.id|stringformat:"s" %}<label class="qz-person"><input type="checkbox" name="student_ids" value="{{ s.id }}" data-group="{{ g.key }}"{% if g.mine %} data-mine="1"{% endif %}{% if sid in chosen_ids %} checked{% endif %}{% if sid in locked_ids %} disabled{% endif %}>{% if sid in locked_ids %}<input type="hidden" name="student_ids" value="{{ s.id }}">{% endif %}<span>{{ s.user.name }}</span></label>{% endwith %}{% endfor %}</div></div>{% endfor %}{% else %}<div class="qz-empty"><h2>هنوز دانش‌آموزی ثبت نشده است</h2></div>{% endif %}</section>
+<div class="ue-actions"><button class="button" type="submit">{% if edit %}ذخیرهٔ تغییرات{% else %}ثبت و ارسال آزمون{% endif %}</button>{% if edit %}<a class="button ghost" href="/counselor/quizzes/upload/{{ exam.id }}">← بازگشت به آزمون</a>{% else %}<a class="button ghost" href="/counselor/quizzes/upload/{{ exam.id }}/review">← بازگشت به سوال‌ها</a>{% endif %}</div></form>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/upload_exam_setup.js' %}" defer></script><script src="{% static 'js/upload_exam_sections.js' %}" defer></script><script src="{% static 'js/seminar_pickers.js' %}" defer></script></body></html>

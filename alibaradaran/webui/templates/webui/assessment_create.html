@@ -1,0 +1,26 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>افزودن آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'assessment_builder.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="library_new" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">مدیریت آزمون‌های روان‌شناختی</span><h1>ایجاد آزمون جدید</h1><p>اسم آزمون، نوع جواب‌ها و سؤال‌ها را بنویسید؛ همه‌چیز همین‌جا ساخته می‌شود.</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بازگشت به بانک آزمون</a></div></div>
+{% include "webui/_tabs_assessments.html" with tab="new" %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<form method="post" action="/assessment-library/new" class="stack wiz">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+{% if form.non_field_errors %}<div class="flash error">{{ form.non_field_errors }}</div>{% endif %}
+<section class="panel wiz-step"><div class="wiz-head"><b class="wiz-num">۱</b><div><h2>اسم آزمون</h2><p class="muted">مثلاً «عادت‌های مطالعه» یا «سنجش اضطراب امتحان».</p></div></div>
+<label>{{ form.title.label }}{{ form.title }}{{ form.title.errors }}</label></section>
+<section class="panel wiz-step"><div class="wiz-head"><b class="wiz-num">۲</b><div><h2>دانش‌آموز چطور جواب بدهد؟</h2><p class="muted">یکی را انتخاب کنید؛ امتیاز هر گزینه خودکار تنظیم می‌شود.</p></div></div>
+<div class="wiz-presets">{% for key, title, labels in option_presets %}<label class="wiz-preset"><input type="radio" name="preset" value="{{ key }}"{% if form.preset.value == key or not form.preset.value and forloop.first %} checked{% endif %}><span class="wiz-preset-text"><b>{{ title }}</b><small>{{ labels }}</small></span></label>{% endfor %}</div></section>
+<section class="panel wiz-step"><div class="wiz-head"><b class="wiz-num">۳</b><div><h2>سؤال‌ها</h2><p class="muted">هر سؤال را در یک خط بنویسید، یا فهرست آماده را یکجا کپی و اینجا بچسبانید. شماره‌ها خودکار حذف می‌شود.</p></div></div>
+<label class="sr-only" for="id_bulk_text">{{ form.bulk_text.label }}</label>{{ form.bulk_text }}{{ form.bulk_text.errors }}
+<label>{{ form.instructions.label }}{{ form.instructions }}<span class="helper">اختیاری. مثلاً: «هر جمله را بخوانید و گزینه‌ای را انتخاب کنید که بیشتر شبیه شماست.»</span>{{ form.instructions.errors }}</label>
+<label class="option">{{ form.student_can_view_result }} {{ form.student_can_view_result.label }}</label><span class="helper">{{ form.student_can_view_result.help_text }}</span>{{ form.student_can_view_result.errors }}</section>
+<details class="panel wiz-more"{% if form.code.errors or form.version.errors or form.status.errors %} open{% endif %}><summary>گزینه‌های بیشتر <span class="helper">(معمولاً لازم نیست)</span></summary><div class="stack">
+<label>{{ form.description.label }}{{ form.description }}{{ form.description.errors }}</label>
+<div class="field-row"><label>{{ form.code.label }}{{ form.code }}{{ form.code.errors }}</label><label>{{ form.version.label }}{{ form.version }}{{ form.version.errors }}</label></div>
+<div class="field-row"><label>{{ form.source_pages.label }}{{ form.source_pages }}{{ form.source_pages.errors }}</label><label>{{ form.status.label }}{{ form.status }}{{ form.status.errors }}</label></div></div></details>
+<div class="wiz-actions"><button class="primary" type="submit" name="publish" value="1">ساخت و انتشار آزمون</button><button class="button" type="submit">فقط ذخیره (بعداً منتشر می‌کنم)</button></div>
+<p class="helper">بعد از انتشار، آزمون بلافاصله در فهرست آزمون‌های قابل اختصاص به دانش‌آموزان قرار می‌گیرد و هر زمان بخواهید می‌توانید ویرایشش کنید. سؤال معکوس، بخش‌بندی نمره و تفسیر نتیجه از صفحهٔ ویرایش (بخش «تنظیمات پیشرفته») قابل افزودن است.</p>
+</form></main>
+{% include "webui/_footer.html" %}

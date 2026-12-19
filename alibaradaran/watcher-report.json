@@ -1,0 +1,10 @@
+{
+  "gate": "dependency-free-watcher",
+  "css_sha256": "d06948e664f6e4326f57962a23e43ed46e0871e61ef1896c39f5cc80451ca4a1",
+  "catalog_total": 13,
+  "publishable_total": 4,
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "findings": []
+}

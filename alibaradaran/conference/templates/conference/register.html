@@ -1,0 +1,60 @@
+{% load static jalali_tags seo_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}"><meta name="theme-color" content="#111a45">
+<title>ثبت‌نام همایش {{ seminar.title|default:"همایش" }} | مؤسسه آموزشی برادران – آکادمی برادران اصفهان</title>
+<meta name="description" content="ثبت‌نام و دریافت بلیط همایش «{{ seminar.title|default:"همایش" }}» در مؤسسه آموزشی برادران (آکادمی برادران)، نمایندگی ماز اصفهان. {{ seminar.description|truncatechars:120 }}">
+<meta name="robots" content="{% if closed %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}"><meta name="author" content="دکتر علی برادران">
+<link rel="canonical" href="{{ site_url }}/seminars/{{ seminar.id }}/register">
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="مؤسسه آموزشی برادران | آکادمی برادران – نمایندگی ماز اصفهان">
+<meta property="og:title" content="ثبت‌نام همایش {{ seminar.title|default:"همایش" }} | مؤسسه آموزشی برادران"><meta property="og:url" content="{{ site_url }}/seminars/{{ seminar.id }}/register"><meta property="og:description" content="{{ seminar.description|truncatechars:150 }}">
+<meta property="og:image" content="{% if seminar.poster %}{{ site_url }}/seminars/{{ seminar.id }}/poster{% else %}{{ site_url }}{% static 'img/baradaran-academy-og.jpg' %}{% endif %}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ثبت‌نام همایش {{ seminar.title|default:"همایش" }}"><meta name="twitter:description" content="{{ seminar.description|truncatechars:150 }}">
+<script type="application/ld+json">{% seminar_jsonld site_url seminar closed %}</script>
+<link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'landing.css' %}"><link rel="stylesheet" href="{% static 'public_pages.css' %}"><link rel="stylesheet" href="{% static 'landing_theme.css' %}"><link rel="stylesheet" href="{% static 'ws_forms.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'conference/admin.css' %}"></head><body class="lp ws">{% include "webui/_theme_boot.html" %}
+{% include "webui/_public_header.html" %}
+<main id="main" class="ws-main"><div class="lp-wrap ws-wrap"><section class="ws-card" aria-labelledby="ws-title">
+<span class="ws-badge">ثبت‌نام همایش</span>
+<h1 id="ws-title">{{ seminar.title|default:"همایش" }}</h1>
+<p class="ws-lead">{{ seminar.description }}</p>
+{% if seminar.poster %}<div class="sem-ws-poster"><img src="/seminars/{{ seminar.id }}/poster" alt="بنر همایش {{ seminar.title }}" decoding="async"></div>{% endif %}
+<div class="ws-rules sem-ws-info"><h2>اطلاعات برگزاری</h2><dl class="sem-ws-meta">
+{% if seminar.event_date %}<div><dt>تاریخ</dt><dd>{{ seminar.event_date|to_jalali_day }}</dd></div>{% endif %}
+{% if seminar.start_time %}<div><dt>ساعت</dt><dd>{{ seminar.start_time|time:"H:i"|fa_num }}{% if seminar.end_time %} تا {{ seminar.end_time|time:"H:i"|fa_num }}{% endif %}</dd></div>{% endif %}
+{% if seminar.speaker %}<div><dt>سخنران</dt><dd>{{ seminar.speaker }}</dd></div>{% endif %}
+{% if seminar.location %}<div><dt>مکان</dt><dd>{{ seminar.location }}</dd></div>{% endif %}
+{% if info.address %}<div><dt>آدرس</dt><dd>{{ info.address }}</dd></div>{% endif %}
+{% if info.extra %}<div><dt>توضیحات تکمیلی</dt><dd>{{ info.extra }}</dd></div>{% endif %}
+</dl></div>
+{% if closed %}<div class="ws-disc" role="alert"><b>ثبت‌نام امکان‌پذیر نیست</b><span>{{ closed }}</span><a class="lp-btn lp-btn--soft lp-btn--sm" href="/seminar">بازگشت</a></div>
+{% else %}
+{% if has_errors %}<div class="flash error" role="alert">موارد اجباری را تکمیل کنید</div>{% endif %}
+{% if form_error %}<div class="flash error" role="alert">{{ form_error }}</div>{% endif %}
+<form method="post" action="/seminars/{{ seminar.id }}/register" enctype="multipart/form-data" class="stack ws-form" id="cf-reg-form" data-price-url="/conference/{{ seminar.id }}/price" data-fee="{{ fee }}" novalidate>
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="cf_count"><span>ثبت‌نام برای چند نفر؟ <span class="required" aria-hidden="true">*</span></span><select id="cf_count" name="count" class="gf-input gf-select">{% for n in count_choices %}<option value="{{ n }}"{% if n == count %} selected{% endif %}>{{ n|fa_num }} نفر</option>{% endfor %}</select><small class="helper">برای کل ثبت‌نام یک بلیط و یک فیش (مجموع هزینه همهٔ نفرات) کافی است.</small></label>
+{% for pr in persons %}<fieldset class="cf-person-box" data-person="{{ pr.i }}"{% if pr.i > count %} hidden disabled{% endif %}><legend>نفر {{ pr.i|fa_num }}</legend>
+<label><span>نام و نام خانوادگی <span class="required" aria-hidden="true">*</span></span><input name="full_name_{{ pr.i }}" type="text" maxlength="120" autocomplete="name" value="{{ pr.full_name }}"{% if pr.errors.full_name %} aria-invalid="true"{% endif %}>{% if pr.errors.full_name %}<span class="ws-err">{{ pr.errors.full_name }}</span>{% endif %}</label>
+<label><span>شماره موبایل در دسترس <span class="required" aria-hidden="true">*</span></span><input name="phone_{{ pr.i }}" type="tel" inputmode="numeric" dir="ltr" maxlength="14" placeholder="09xxxxxxxxx" value="{{ pr.phone }}"{% if pr.errors.phone %} aria-invalid="true"{% endif %}>{% if pr.errors.phone %}<span class="ws-err">{{ pr.errors.phone }}</span>{% endif %}</label>
+<label><span>مقطع تحصیلی <span class="required" aria-hidden="true">*</span></span><select name="grade_{{ pr.i }}" class="gf-input gf-select"><option value="">انتخاب کنید</option>{% for g in grades %}<option value="{{ g }}"{% if g == pr.grade %} selected{% endif %}>{{ g }}</option>{% endfor %}</select>{% if pr.errors.grade %}<span class="ws-err">{{ pr.errors.grade }}</span>{% endif %}</label>
+<label><span>رشته تحصیلی <span class="required" aria-hidden="true">*</span></span><select name="field_{{ pr.i }}" class="gf-input gf-select"><option value="">انتخاب کنید</option>{% for f in fields %}<option value="{{ f }}"{% if f == pr.field %} selected{% endif %}>{{ f }}</option>{% endfor %}</select>{% if pr.errors.field %}<span class="ws-err">{{ pr.errors.field }}</span>{% endif %}</label>
+<label><span>شهر محل سکونت <small class="helper">اختیاری</small></span><input name="city_{{ pr.i }}" type="text" maxlength="80" value="{{ pr.city }}"></label>
+<label><span>تعداد همراهان <span class="required" aria-hidden="true">*</span></span><input name="companions_{{ pr.i }}" type="text" inputmode="numeric" dir="ltr" maxlength="2" value="{{ pr.companions }}"><small class="helper">(بدون احتساب دانش‌آموز)</small><small class="helper">حضور حداقل یک نفر از والدین یا سرپرست الزامی است.</small>{% if pr.errors.companions %}<span class="ws-err">{{ pr.errors.companions }}</span>{% endif %}</label>
+{% for f in pr.extra_ctx %}<div class="gf-q{% if f.error %} is-err{% endif %}">
+{% if f.type == "radio" or f.type == "checkbox" %}<fieldset class="gf-set"><legend><span class="gf-title">{{ f.label }}{% if f.required %}<span class="gf-star" aria-hidden="true">*</span>{% endif %}</span>{% if f.help %}<span class="gf-help">{{ f.help }}</span>{% endif %}</legend><div class="gfc-list">{% for o in f.options %}<label class="gfc{% if f.type == "checkbox" %} gfc--multi{% endif %}"><input type="{{ f.type }}" name="{{ f.name }}" value="{{ o }}"{% if o in f.selected %} checked{% endif %}><span class="gfc-badge">{{ forloop.counter|fa_num }}</span><span class="gfc-text">{{ o }}</span></label>{% endfor %}</div>{% if f.error %}<span class="gf-err" role="alert">{{ f.error }}</span>{% endif %}</fieldset>
+{% else %}<label class="gf-lab"><span class="gf-title">{{ f.label }}{% if f.required %}<span class="gf-star" aria-hidden="true">*</span>{% endif %}</span>{% if f.help %}<span class="gf-help">{{ f.help }}</span>{% endif %}
+{% if f.type == "long_text" %}<textarea class="gf-input" name="{{ f.name }}" rows="3" maxlength="1000">{{ f.value }}</textarea>
+{% elif f.type == "select" %}<select class="gf-input gf-select" name="{{ f.name }}"><option value="">انتخاب کنید</option>{% for o in f.options %}<option value="{{ o }}"{% if o == f.value %} selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+{% elif f.type == "phone" or f.type == "number" %}<input class="gf-input" name="{{ f.name }}" type="text" inputmode="numeric" dir="ltr" maxlength="20" value="{{ f.value }}">
+{% else %}<input class="gf-input" name="{{ f.name }}" type="text" maxlength="200" value="{{ f.value }}">{% endif %}
+{% if f.error %}<span class="gf-err" role="alert">{{ f.error }}</span>{% endif %}</label>{% endif %}</div>{% endfor %}
+</fieldset>{% endfor %}
+<label for="cf_code"><span>کد تخفیف <small class="helper">اختیاری</small></span><input id="cf_code" name="discount_code" type="text" dir="ltr" maxlength="80" autocomplete="off" value="{{ code_raw }}"{% if code_error %} aria-invalid="true"{% endif %}>{% if code_error %}<span class="ws-err">{{ code_error }}</span>{% endif %}<span class="helper" id="cf-code-msg"></span></label>
+{% if fee %}<div class="ws-disc cf-price" role="status"><b>هزینه هر نفر: {{ fee|toman }} تومان</b><span id="cf-price-line">مبلغ قابل پرداخت: {{ fee|toman }} تومان</span><span>ابتدا مبلغ کل را به کارت زیر واریز کنید، سپس عکس فیش واریزی را در همین فرم بارگذاری کنید. ثبت‌نام پس از بررسی فیش توسط مسئول همایش تأیید می‌شود و بلیط شما فعال خواهد شد.</span>{% if seminar.card_number %}{% include "webui/_pay_card.html" %}{% elif seminar.card_holder %}<span>به نام <b>{{ seminar.card_holder }}</b></span>{% endif %}</div>
+<label for="cf_receipt" id="cf-receipt-box"><span>عکس فیش واریزی را بارگذاری کنید <span class="required" aria-hidden="true">*</span> <small class="helper">JPG یا PNG، حداکثر ۵ مگابایت</small></span>
+<input id="cf_receipt" type="file" name="receipt" accept="image/jpeg,image/png"{% if receipt_error %} aria-invalid="true"{% endif %}>
+{% if receipt_error %}<span class="ws-err">{{ receipt_error }}</span>{% endif %}</label>{% endif %}
+<button class="primary block ws-submit" type="submit">تکمیل ثبت‌نام</button>
+</form>{% endif %}
+</section></div></main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'conference/register.js' %}"></script>
+</body></html>

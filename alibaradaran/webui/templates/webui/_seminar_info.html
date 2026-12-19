@@ -1,0 +1,12 @@
+{% load jalali_tags %}<div class="ws-rules sem-ws-info">
+<h2>اطلاعات برگزاری</h2>
+<dl class="sem-ws-meta">
+{% if seminar.event_date %}<div><dt>تاریخ</dt><dd>{{ seminar.event_date|to_jalali_day }}</dd></div>{% endif %}
+{% if seminar.start_time %}<div><dt>ساعت</dt><dd>{{ seminar.start_time|time:"H:i"|fa_num }}{% if seminar.end_time %} تا {{ seminar.end_time|time:"H:i"|fa_num }}{% endif %}</dd></div>{% endif %}
+{% if seminar.location %}<div><dt>نحوه برگزاری</dt><dd>{{ seminar.get_mode_display }}</dd></div>{% endif %}
+{% if seminar.speaker %}<div><dt>سخنران</dt><dd>{{ seminar.speaker }}</dd></div>{% endif %}
+{% if seminar.location %}<div><dt>{% if seminar.mode == "in_person" %}محل{% else %}لینک / محل جلسه{% endif %}</dt><dd>{{ seminar.location }}</dd></div>{% endif %}
+{% if grade_names %}<div><dt>پایه‌ها</dt><dd>{{ grade_names|join:"، " }}</dd></div>{% endif %}
+{% if seminar.registration_deadline %}<div><dt>مهلت ثبت‌نام</dt><dd>{{ seminar.registration_deadline|to_jalali_long }}</dd></div>{% endif %}
+</dl>
+</div>

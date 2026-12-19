@@ -1,0 +1,141 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مدیریت کاربران | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'utilities.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="admin_users" %}
+{% if request.session.real_admin_id %}
+<div class="flash info flash--split" role="status">
+  <span>در حال مشاهده پنل کاربر دیگری هستید.</span>
+  <a class="button" href="/impersonation/return">بازگشت به پنل مدیر</a>
+</div>
+{% endif %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">مدیریت سامانه</span><h1>مدیریت کاربران</h1><p>فهرست حساب‌های کاربری سامانه و حذف کامل حساب‌ها توسط مدیر فنی</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="stats">{% for item in role_summary %}<div class="stat"><strong>{{ item.count }}</strong><span>{{ item.label }}</span></div>{% endfor %}</div>
+<section class="panel"><div class="panel-head"><div><h2>ایجاد حساب کاربری</h2><p class="muted">مدیر فنی می‌تواند حساب مشاور، مشاور ناظر یا دانش‌آموز بسازد.</p></div></div>
+<form method="post" action="/users/create" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label for="id_u_role">نقش <span class="required" aria-hidden="true">*</span>
+<select id="id_u_role" name="role" required>
+{% for code, label in creatable_roles %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+</select></label>
+<label for="id_u_name">نام و نام خانوادگی <span class="required" aria-hidden="true">*</span><input id="id_u_name" name="name" required></label>
+<label for="id_u_email">ایمیل یا شماره موبایل ورود <span class="required" aria-hidden="true">*</span><input id="id_u_email" name="email" type="text" required placeholder="برای دانش‌آموز: 09xxxxxxxxx"></label>
+<label for="id_u_password">رمز عبور اولیه <span class="required" aria-hidden="true">*</span><input id="id_u_password" name="password" type="password" minlength="4" required><span class="helper">برای دانش‌آموز رمز ساده (حداقل ۴ کاراکتر) کافی است؛ برای سایر نقش‌ها رمز امن لازم است.</span></label>
+<button class="primary block" type="submit">ایجاد حساب</button></form></section>
+<div class="notice">دسترسی‌های مشاوران (ساخت آزمون، سمینار، پیامک، تأییدکنندهٔ پیامک، حذف برنامه) از بخش «<a href="/staff-access">مدیریت مشاوران</a>» تنظیم می‌شود.</div>
+<section class="panel"><div class="panel-head"><div><h2>حساب‌های کاربری</h2><p class="muted">مدیریت رمز عبور، ورود به‌عنوان کاربر و حذف حساب‌ها</p></div></div>
+<div class="stack mb-sm">
+<label for="admin-user-search">جستجوی نام کاربر
+<input type="text" id="admin-user-search" data-user-search-target="admin-user-table" placeholder="نام یا ایمیل/شماره کاربر را وارد کنید..." autocomplete="off">
+</label>
+</div>
+<div class="table-wrap"><table id="admin-user-table"><thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>مشاور</th><th>آنلاین</th><th>تاریخ ایجاد</th><th>رمز عبور و عملیات</th></tr></thead><tbody>
+{% for account in users %}<tr data-user-name="{{ account.name|default:'' }}" data-user-email="{{ account.email }}">
+<td data-label="نام">
+<details class="more more--label" title="ویرایش نام"><summary>{{ account.name|default:"—" }} ✎</summary>
+<form method="post" action="/users/{{ account.id }}/set-name" class="edit-score-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<input type="text" name="new_name" value="{{ account.name|default:'' }}" required>
+<button type="submit" class="primary">ذخیره</button>
+</form></details>
+</td>
+<td data-label="ایمیل"><span class="meta">{{ account.email }}</span></td>
+<td data-label="نقش"><span class="tag">{{ account.get_role_display }}</span></td>
+<td data-label="مشاور"><span class="meta">{% if account.role == 'STUDENT' %}{% with cname=student_counselor_map|get_item:account.id %}{{ cname|default:"بدون مشاور" }}{% endwith %}{% else %}—{% endif %}</span></td>
+<td data-label="آنلاین">{% if account.is_online %}<span class="badge ready">آنلاین</span>{% else %}<span class="meta">آفلاین</span>{% endif %}</td>
+<td data-label="تاریخ ایجاد"><span class="meta">{{ account.date_joined|to_jalali }}</span></td>
+<td data-label="رمز عبور و عملیات">
+  <div class="pw-manage">
+    {% if account.plain_password %}
+    <input type="checkbox" id="pw-show-{{ account.id }}" class="pw-show-input" aria-hidden="true">
+    {% endif %}
+
+    <div class="pw-value-row">
+      {% if account.plain_password %}
+      <span class="pw-value pw-dots">••••••</span>
+      <span class="pw-value pw-plain">{{ account.plain_password }}</span>
+      {% else %}
+      <span class="pw-value">—</span>
+      {% endif %}
+    </div>
+
+    <form method="post" action="/users/{{ account.id }}/set-password" class="pw-edit-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+      <input type="text" name="new_password" placeholder="رمز جدید" minlength="4" required>
+      <button type="submit" class="button sm primary">ذخیره</button>
+    </form>
+
+    {% if account.role == 'STUDENT' %}
+    <form method="post" action="/users/{{ account.id }}/transfer-counselor" class="pw-edit-form u-row-wrap">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+      <select name="new_counselor_id" required aria-label="مشاور جدید">
+        <option value="">انتقال به مشاور...</option>
+        {% for c in counselors %}<option value="{{ c.id }}">{{ c.name|default:c.email }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="button sm primary">انتقال</button>
+    </form>
+    {% endif %}
+
+    {% if account.role == 'COUNSELOR' or account.role == 'SUPERVISOR' or account.role == 'SUPERVISOR_MANAGER' %}
+    {% if account.id != request.user.id %}
+    <details class="more more--label" title="تغییر نقش"><summary>تغییر نقش ⇄</summary>
+    <form method="post" action="/users/{{ account.id }}/set-role" class="pw-edit-form u-row-wrap">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+      <select name="new_role" required aria-label="نقش جدید">
+        <option value="">نقش جدید...</option>
+        {% for code, label in staff_roles %}{% if code != account.role %}<option value="{{ code }}">{{ label }}</option>{% endif %}{% endfor %}
+      </select>
+      {% if account.role == 'COUNSELOR' %}
+      <select name="new_counselor_id" aria-label="مشاور جایگزین">
+        <option value="">انتقال دانش‌آموزان به مشاور...</option>
+        {% for c in counselors %}{% if c.id != account.id %}<option value="{{ c.id }}">{{ c.name|default:c.email }}</option>{% endif %}{% endfor %}
+      </select>
+      {% endif %}
+      <button type="submit" class="button sm primary">تغییر نقش</button>
+      <span class="helper">{% if account.role == 'COUNSELOR' %}اگر مشاور دانش‌آموز دارد، انتخاب مشاور جایگزین الزامی است. {% endif %}پیوندهای مشاور/ناظر این حساب پایان می‌یابد؛ سابقه‌ها حفظ می‌شود.</span>
+    </form></details>
+    {% endif %}
+    {% endif %}
+
+    
+
+    
+
+    <div class="pw-btn-row">
+      {% if account.plain_password %}
+      <label class="button sm pw-eye-label" for="pw-show-{{ account.id }}" title="نمایش / پنهان‌سازی رمز عبور" aria-label="نمایش رمز عبور">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </label>
+      {% endif %}
+      {% if account.id == request.user.id %}
+      <span class="muted">حساب شما</span>
+      {% else %}
+      <a class="button sm" href="/users/{{ account.id }}/login-as">ورود به‌عنوان کاربر</a>
+      <input type="checkbox" id="confirm-delete-{{ account.id }}" class="confirm-input" aria-hidden="true">
+      <label class="button sm danger confirm-open" for="confirm-delete-{{ account.id }}" role="button" tabindex="0">حذف</label>
+      <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title-{{ account.id }}">
+        <label class="confirm-backdrop" for="confirm-delete-{{ account.id }}" aria-hidden="true"></label>
+        <div class="confirm-card">
+          <h2 id="confirm-title-{{ account.id }}">آیا از حذف این کاربر مطمئن هستید؟</h2>
+          <p class="muted">این عملیات قابل بازگشت نیست و کاربر دیگر نمی‌تواند وارد سامانه شود.</p>
+          <dl class="confirm-details">
+            <dt>کاربر:</dt><dd>{{ account.name|default:account.email }}</dd>
+            <dt>ایمیل:</dt><dd>{{ account.email }}</dd>
+            <dt>نقش:</dt><dd>{{ account.get_role_display }}</dd>
+          </dl>
+          <div class="actions actions--end">
+            <label class="button confirm-cancel" for="confirm-delete-{{ account.id }}" role="button" tabindex="0">انصراف</label>
+            <form method="post" action="/users/{{ account.id }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="danger" type="submit">حذف</button></form>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</td>
+</tr>{% empty %}<tr><td colspan="7"><div class="empty-state"><h2>کاربری ثبت نشده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+</main>
+{% include "webui/_footer.html" %}
+<script src="{% static 'js/user_search.js' %}"></script>
+</body></html>

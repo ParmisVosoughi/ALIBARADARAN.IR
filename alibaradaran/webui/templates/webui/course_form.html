@@ -1,0 +1,21 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>دوره | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">دوره‌ها</span><h1>{% if course %}ویرایش دوره{% else %}افزودن دوره جدید{% endif %}</h1></div><div class="actions actions--end"><a class="button" href="/courses/manage">بازگشت</a></div></div>
+<form method="post" enctype="multipart/form-data" class="panel stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label>عنوان دوره *<input type="text" name="title" maxlength="200" value="{{ form.title }}" required>{% if errors.title %}<span class="sem-err">{{ errors.title }}</span>{% endif %}</label>
+<label>توضیحات<textarea name="description" rows="4" maxlength="1500">{{ form.description }}</textarea></label>
+<label>تصویر دوره <span class="helper">JPG یا PNG، حداکثر ۵ مگابایت</span>{% if course and course.cover %}<img class="sem-poster" src="/courses/{{ course.id }}/cover" alt="">{% endif %}<input type="file" name="cover" accept="image/jpeg,image/png">{% if errors.cover %}<span class="sem-err">{{ errors.cover }}</span>{% endif %}</label>
+<label class="option"><input type="checkbox" name="is_published"{% if form.is_published %} checked{% endif %}> منتشر شود (دانش‌آموزان ببینند)</label>
+<div class="actions"><button type="submit" class="button primary">ذخیره</button></div></form>
+{% if course %}<section class="panel"><div class="panel-head"><div><h2>جلسه‌های دوره</h2><p class="muted">ترتیب جلسه‌ها = ترتیب باز شدن برای دانش‌آموز.</p></div><a class="button primary" href="/courses/manage/{{ course.id }}/videos/new">افزودن جلسه (ویدیو + آزمون)</a></div>
+<ol class="crs-vlist">{% for v in videos %}<li><span class="crs-vnum">{{ v.position|fa_num }}</span><div><b>{{ v.title }}</b><span class="meta">{{ v.questions|length|fa_num }} سوال · {{ v.points|fa_num }} امتیاز · قبولی {{ v.pass_percent|fa_num }}٪</span></div>
+<div class="crs-vact"><form method="post" action="/courses/manage/videos/{{ v.id }}/move" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="dir" value="up"><button class="button sm" type="submit" aria-label="بالا">↑</button></form><form method="post" action="/courses/manage/videos/{{ v.id }}/move" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="dir" value="down"><button class="button sm" type="submit" aria-label="پایین">↓</button></form>
+<a class="button sm" href="/courses/manage/videos/{{ v.id }}/edit">ویرایش</a><form method="post" action="/courses/manage/videos/{{ v.id }}/delete" class="sem-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit" data-confirm="این جلسه حذف شود؟">حذف</button></form></div></li>
+{% empty %}<li class="muted">هنوز جلسه‌ای اضافه نشده است.</li>{% endfor %}</ol></section>{% endif %}
+</main>
+<script src="{% static 'js/course_manage.js' %}" defer></script>
+{% include "webui/_footer.html" %}

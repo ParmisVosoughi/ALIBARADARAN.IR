@@ -1,0 +1,15 @@
+{% load static %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>نتیجه آزمون | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}">{% if holland_types %}<link rel="stylesheet" href="{% static 'holland_table.css' %}">{% endif %}{% if mbti %}<link rel="stylesheet" href="{% static 'mbti_result.css' %}">{% endif %}{% if profile %}<link rel="stylesheet" href="{% static 'profile_result.css' %}"><link rel="stylesheet" href="{% static 'profile_dashboard.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="student" %}
+<main class="container">
+{% if not dash %}<div class="page-head"><div><span class="eyebrow">نتیجه شما</span><h1>نتیجه {{ test_title }}</h1><p>این نتیجه بر اساس پاسخ‌هایی که ثبت کردید محاسبه شده است.</p></div><div class="status-stack"><a class="button" href="/student">بازگشت به آزمون‌های روان‌شناختی</a></div></div>{% endif %}
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+{% if mbti %}{% include "webui/_mbti_result.html" with counselor=False %}{% elif profile %}{% include "webui/_profile_result.html" with counselor=False %}{% else %}<section class="panel"><div class="panel-head"><div><h2>نمره‌های شما</h2></div></div>
+{% if result.total_score != None %}<div class="score-total"><span>نمره کل</span><strong>{% if score_max_total %}{{ result.total_score }} از {{ score_max_total }}{% else %}{{ result.total_score }}{% endif %}</strong></div>{% endif %}
+<div class="dimension-grid">{% for row in subscale_rows %}<div class="dimension"><span>{{ row.name }}</span><strong>{% if row.max %}{{ row.score }} از {{ row.max }}{% else %}{{ row.score }}{% endif %}</strong></div>{% endfor %}</div>
+{% if result.classification %}<h3>طبقه‌بندی</h3><p>{{ result.classification }}</p>{% endif %}
+<h3>تفسیر</h3><p>{{ result.interpretation_text|default:"برای این آزمون تفسیر بیشتری ارائه نشده است." }}</p></section>{% endif %}
+{% if holland_types %}{% include "webui/_holland_table.html" with counselor=False %}{% endif %}
+</main>
+{% include "webui/_footer.html" %}

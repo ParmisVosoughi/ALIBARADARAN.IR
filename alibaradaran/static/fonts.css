@@ -1,0 +1,8 @@
+/* وزیرمتن (Vazirmatn) — فونت متغیر، خودمیزبان؛ مجوز OFL */
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font:"Vazirmatn","Vazir","IRANSansX","Segoe UI",Tahoma,sans-serif}
+html{font-feature-settings:"kern","liga"}
+h1,h2,h3,h4,.lp-btn,.button,.primary{font-family:var(--font)}
+h1,h2{font-weight:800;letter-spacing:-.01em}
+h3,h4{font-weight:700}
+button,input,select,textarea{font-family:inherit}

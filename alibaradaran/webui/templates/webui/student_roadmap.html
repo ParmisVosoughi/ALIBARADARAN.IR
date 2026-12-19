@@ -1,0 +1,10 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>مسیر من | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'psych_roadmap.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="student" %}
+<main class="container rm rm-student">
+<div class="page-head"><div><h1>مسیر من</h1></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if not road.ready %}<section class="rm-none"><div class="empty-icon" aria-hidden="true">○</div><h2>آزمون‌ها را نداده‌اید</h2><a class="primary button" href="/student">رفتن به آزمون‌ها</a></section>
+{% else %}{% include "webui/_rm_path.html" with mode="student" %}{% endif %}
+</main>
+{% include "webui/_footer.html" %}

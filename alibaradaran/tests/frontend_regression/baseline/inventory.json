@@ -1,0 +1,100 @@
+{
+  "captured_at": "2026-08-06T09:13:00+03:30",
+  "source_repository": "https://github.com/ParmisVosoughi/psych_assessment_platform",
+  "source_branch": "main",
+  "css_sha256": "d06948e664f6e4326f57962a23e43ed46e0871e61ef1896c39f5cc80451ca4a1",
+  "routes": {
+    "login": "/login",
+    "student": "/student",
+    "take_assessment": "/student/assignment/1/take",
+    "counselor": "/counselor",
+    "student_folder": "/students/1",
+    "attempt_detail": "/attempts/1",
+    "supervisor": "/supervisor",
+    "assessment_library": "/assessment-library",
+    "error_403": "/forbidden-baseline"
+  },
+  "forms": {
+    "login": {
+      "method": "POST",
+      "action": "/login",
+      "fields": [
+        "email",
+        "password"
+      ]
+    },
+    "logout": {
+      "method": "POST",
+      "action": "/logout",
+      "fields": [
+        "csrf_token"
+      ]
+    },
+    "take_assessment": {
+      "method": "POST",
+      "action": "/student/assignment/<id>/take",
+      "fields": [
+        "csrf_token",
+        "q_<item-id>"
+      ]
+    },
+    "create_student": {
+      "method": "POST",
+      "action": "/counselor/students/create",
+      "fields": [
+        "csrf_token",
+        "name",
+        "email",
+        "password"
+      ]
+    },
+    "create_counselor": {
+      "method": "POST",
+      "action": "/supervisor/counselors/create",
+      "fields": [
+        "csrf_token",
+        "name",
+        "email",
+        "password"
+      ]
+    },
+    "assign": {
+      "method": "POST",
+      "action": "/students/<id>/assign",
+      "fields": [
+        "csrf_token",
+        "assessment_id"
+      ]
+    },
+    "attempt_review": {
+      "method": "POST",
+      "action": "/attempts/<id>",
+      "fields": [
+        "csrf_token",
+        "note",
+        "approve"
+      ]
+    }
+  },
+  "pages": [
+    "assessment_library",
+    "attempt_detail",
+    "counselor",
+    "error_403",
+    "login",
+    "student",
+    "student_folder",
+    "supervisor",
+    "take_assessment"
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>پنل مدیریت ناظر | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'student_cards.css' %}">
+<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="supervisor_manager" %}
+{% if request.session.real_admin_id %}
+<div class="flash info flash--split" role="status">
+  <span>در حال مشاهده پنل کاربر دیگری هستید.</span>
+  <a class="button" href="/impersonation/return">بازگشت به پنل مدیریت ناظر</a>
+</div>
+{% endif %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">نظارت سازمانی</span><h1>پنل مدیریت ناظر</h1><p>دید سلسله‌مراتبی مشاوران و دانش‌آموزان، و دسترسی به بانک آزمون</p></div><div class="actions actions--end"><a class="button" href="/supervisor/manager/users">حساب‌های کاربری</a><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="stats">{% for item in role_summary %}<div class="stat"><strong>{{ item.count }}</strong><span>{{ item.label }}</span></div>{% endfor %}</div>
+
+<section class="panel"><div class="panel-head"><div><h2>نتایج آزمون‌ها</h2><p class="muted">برای هر آزمون، نمرات دانش‌آموزان را بر اساس نمره کل یا هر خرده‌مقیاس مرتب کنید و ببینید چه کسانی هنوز آزمون را نداده‌اند.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>آزمون</th><th>نسخه</th><th>تعداد شرکت‌کننده</th><th></th></tr></thead><tbody>
+{% for item in exam_versions_overview %}<tr>
+<td data-label="آزمون"><b>{{ item.version.test.title }}</b></td>
+<td data-label="نسخه"><span class="meta">{{ item.version.version }}</span></td>
+<td data-label="تعداد شرکت‌کننده"><span class="tag">{{ item.participant_count }}</span></td>
+<td><a class="button sm" href="/supervisor/manager/exams/{{ item.version.id }}">مشاهده و مرتب‌سازی نمرات</a></td>
+</tr>{% empty %}<tr><td colspan="4"><div class="empty-state"><h2>هنوز آزمونی برای دانش‌آموزان این سازمان ثبت نشده است</h2></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="panel"><div class="panel-head"><div><h2>مشاوران و دانش‌آموزان زیرمجموعه</h2><p class="muted">برای دیدن دانش‌آموزان هر مشاور روی «اطلاعات بیشتر» کلیک کنید.</p></div></div>
+{% for row in counselors_overview %}<details class="counselor-block"><summary><div class="hier-row"><span>{{ row.counselor.name }} <span class="meta">— ناظر: {{ row.supervisor.name|default:"بدون ناظر" }}</span></span><span>{{ row.student_count }} دانش‌آموز · اطلاعات بیشتر</span></div></summary><div class="sc2-grid">{% for row in row.cards %}{% include "webui/_student_card.html" with readonly=True %}{% empty %}<span class="muted">دانش‌آموزی ثبت نشده است.</span>{% endfor %}</div></details>{% empty %}<div class="empty-state"><h2>هنوز مشاوری ثبت نشده است</h2></div>{% endfor %}
+</section>
+
+<section class="panel"><div class="panel-head"><div><h2>مشاوران ناظر و مشاوران زیرمجموعه هرکدام</h2><p class="muted">هر مشاور ناظر و فهرست مشاورانی که زیر نظر او هستند.</p></div></div>
+{% for row in supervisors_overview %}<details class="counselor-block"><summary><div class="hier-row"><span>{{ row.supervisor.name }}</span><span>{{ row.counselors|length }} مشاور · اطلاعات بیشتر</span></div></summary><div class="student-links">{% for counselor in row.counselors %}<span class="tag">{{ counselor.name }}</span>{% empty %}<span class="muted">مشاوری تحت نظارت ثبت نشده است.</span>{% endfor %}</div></details>{% empty %}<div class="empty-state"><h2>هنوز مشاور ناظری ثبت نشده است</h2></div>{% endfor %}
+</section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

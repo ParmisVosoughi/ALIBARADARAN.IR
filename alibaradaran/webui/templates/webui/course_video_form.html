@@ -1,0 +1,23 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>جلسه | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="courses_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+
+<div class="page-head"><div><span class="eyebrow">{{ course.title }}</span><h1>{% if video %}ویرایش جلسه{% else %}افزودن جلسه جدید{% endif %}</h1></div><div class="actions actions--end"><a class="button" href="/courses/manage/{{ course.id }}/edit">بازگشت</a></div></div>
+<form method="post" enctype="multipart/form-data" class="stack" id="crs-vform" data-max-bytes="{{ video_max_bytes }}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="questions_json" id="questions_json" value="{{ questions_json }}">
+<section class="panel stack"><h2>ویدیو</h2>
+<label>عنوان جلسه *<input type="text" name="title" maxlength="200" value="{{ form.title }}" required>{% if errors.title %}<span class="sem-err">{{ errors.title }}</span>{% endif %}</label>
+<label>توضیحات<textarea name="description" rows="3" maxlength="1000">{{ form.description }}</textarea></label>
+<label>فایل ویدیو {% if not video %}*{% endif %} <span class="helper">هر فرمت ویدیویی، حداکثر ۵۰۰ مگابایت{% if video %} — برای تعویض، فایل جدید انتخاب کنید{% endif %}</span><input type="file" name="video" id="crs-file" accept="video/*"{% if not video %} required{% endif %}>{% if errors.video %}<span class="sem-err">{{ errors.video }}</span>{% endif %}</label>
+<div class="field-row"><label>امتیاز کامل این جلسه<input type="text" name="points" inputmode="numeric" value="{{ form.points }}"></label><label>حداقل نمرهٔ قبولی (٪)<input type="text" name="pass_percent" inputmode="numeric" value="{{ form.pass_percent }}"></label></div>
+<label>مدت ویدیو (ثانیه) <span class="helper">برای MP4 خودکار تشخیص داده می‌شود؛ برای کنترل «ویدیو را کامل دیده» استفاده می‌شود</span><input type="text" name="duration_seconds" inputmode="numeric" value="{{ form.duration_seconds }}"></label></section>
+<section class="panel stack"><div class="panel-head"><div><h2>آزمون پایان جلسه</h2><p class="muted">دانش‌آموز با قبولی در این آزمون، جلسهٔ بعد را باز می‌کند. بدون سوال، با دیدن ویدیو جلسه تمام می‌شود.</p></div></div>
+{% if errors.questions %}<span class="sem-err">{{ errors.questions }}</span>{% endif %}
+<div id="crs-qlist" class="stack"></div><button type="button" class="button" id="crs-qadd">+ افزودن سوال</button></section>
+<div class="crs-up" id="crs-up" hidden role="status" aria-live="polite"><div class="crs-up-row"><progress id="crs-up-bar" max="100" value="0"></progress><span class="crs-up-pct" id="crs-up-pct">۰٪</span></div><p class="crs-up-info muted" id="crs-up-info"></p><div><button type="button" class="button" id="crs-up-cancel">لغو آپلود</button></div></div>
+<div class="actions"><button type="submit" class="button primary">ذخیره جلسه</button></div></form>
+</main>
+<script src="{% static 'js/course_quiz_builder.js' %}" defer></script>
+<script src="{% static 'js/course_upload_progress.js' %}" defer></script>
+{% include "webui/_footer.html" %}

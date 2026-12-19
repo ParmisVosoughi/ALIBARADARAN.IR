@@ -1,0 +1,80 @@
+# Page-by-page visual review log
+
+- **PDF page 1:** فهرست و نگاشت 12 بخش/13 ابزار
+- **PDF page 2:** فرم تمرکز، 13 سؤال و 5 گزینه
+- **PDF page 3:** نمره‌گذاری تمرکز و دو بعد
+- **PDF page 4:** جلد عادت‌های مطالعه
+- **PDF page 5:** مقدمه و هدف عادت‌ها
+- **PDF page 6:** تعریف حوزه‌های عادت‌ها
+- **PDF page 7:** ادامه حوزه‌ها
+- **PDF page 8:** جدول خرده‌مقیاس‌ها؛ فقدان سؤال 39
+- **PDF page 9:** کلید معکوس و نمره کل عادت‌ها
+- **PDF page 10:** روایی/اعتبار
+- **PDF page 11:** هنجار جنسیتی دانشگاهی
+- **PDF page 12:** جلد فرم عادت‌ها
+- **PDF page 13:** دستور و سؤال 1-9
+- **PDF page 14:** سؤال 10-32
+- **PDF page 15:** سؤال 33-45
+- **PDF page 16:** پاسخ‌نامه
+- **PDF page 17:** فرم استرس 1-4 و گزینه‌های الف-د
+- **PDF page 18:** استرس 5-11
+- **PDF page 19:** استرس 12-14
+- **PDF page 20:** خرده‌مقیاس و scoring استرس
+- **PDF page 21:** ادامه scoring استرس
+- **PDF page 22:** cutoff پنج
+- **PDF page 23:** فریدمن معرفی پنج‌گزینه‌ای در برابر فرم چهارگزینه‌ای
+- **PDF page 24:** فریدمن 5-13
+- **PDF page 25:** فریدمن 14-21
+- **PDF page 26:** فریدمن 22-23 و کلید
+- **PDF page 27:** فریدمن subscale/direction
+- **PDF page 28:** پایایی
+- **PDF page 29:** Burnout form 1-2 و 7 ستون
+- **PDF page 30:** Burnout 3-6
+- **PDF page 31:** Burnout 7-10
+- **PDF page 32:** Burnout 11-14
+- **PDF page 33:** Burnout 15 و معرفی
+- **PDF page 34:** تعریف مفهومی
+- **PDF page 35:** تناقض 5-point text با 7-option table و mapping
+- **PDF page 36:** reverse efficiency
+- **PDF page 37:** overlapping cutoffs
+- **PDF page 38:** Harter معرفی
+- **PDF page 39:** Harter option scoring
+- **PDF page 40:** demographics
+- **PDF page 41:** Harter items 1-4
+- **PDF page 42:** 5-9
+- **PDF page 43:** 10-14
+- **PDF page 44:** 15-18
+- **PDF page 45:** 19-23
+- **PDF page 46:** 24-28
+- **PDF page 47:** 29-33
+- **PDF page 48:** reverse key Harter
+- **PDF page 49:** تحلیل عمومی بدون mapping معتبر
+- **PDF page 50:** overlapping total bands
+- **PDF page 51:** reliability
+- **PDF page 52:** Tuckman intro 16 items/4 options
+- **PDF page 53:** Tuckman source details
+- **PDF page 54:** Tuckman scoring
+- **PDF page 55:** Tuckman items 1-9
+- **PDF page 56:** Tuckman items 10-16
+- **PDF page 57:** Solomon items 1-4/5 options
+- **PDF page 58:** Solomon 5-10
+- **PDF page 59:** Solomon 11-16
+- **PDF page 60:** Solomon 17-22
+- **PDF page 61:** SMART items 1-18
+- **PDF page 62:** SMART items 19-20 and bands
+- **PDF page 63:** Jinks items 1-22
+- **PDF page 64:** Jinks 23-30 and incomplete key
+- **PDF page 65:** Hill 1-9
+- **PDF page 66:** Hill 10-21
+- **PDF page 67:** Hill 22-32
+- **PDF page 68:** Hill 33-44
+- **PDF page 69:** Hill 45-58
+- **PDF page 70:** Hill six-factor map covering 58
+- **PDF page 71:** validity
+- **PDF page 72:** Hill scoring and overlapping bands
+- **PDF page 73:** RSS form 11 items
+- **PDF page 74:** RSS options/subscales
+- **PDF page 75:** RSS references
+- **PDF page 76:** CD-RISC form 1-13/5 options
+- **PDF page 77:** CD-RISC 14-25
+- **PDF page 78:** CD-RISC 0-5 conflict

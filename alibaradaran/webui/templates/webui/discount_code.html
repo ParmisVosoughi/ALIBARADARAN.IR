@@ -1,0 +1,16 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<title>کد تخفیف من | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'conference/admin.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="discount_code" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">داشبورد</span><h1>کدهای تخفیف من</h1><p>کد پیش‌فرض شما از نامتان ساخته شده و ۱۰۰٪ است؛ می‌توانید درصد و متن هر کد را ویرایش کنید و کدهای جدید اضافه کنید.</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel"><div class="panel-head"><div><h2>کدهای شما</h2></div><span class="source-chip">{{ codes|length|fa_num }} کد</span></div>
+<ul class="cf-codes">{% for c in codes %}<li class="cf-code-row"><form method="post" action="/discount-code/{{ c.id }}/edit" class="cf-code-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<label>کد<input type="text" name="code" value="{{ c.code }}" dir="ltr" maxlength="40" required></label><label>درصد تخفیف<input type="text" name="percent" value="{{ c.percent }}" dir="ltr" inputmode="numeric" maxlength="3" required></label>
+<button class="button sm primary" type="submit">ذخیره</button>{% if c.is_default %}<span class="badge approved">پیش‌فرض</span>{% endif %}</form>
+{% if not c.is_default %}<form method="post" action="/discount-code/{{ c.id }}/delete"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="button sm danger" type="submit">حذف</button></form>{% endif %}</li>{% endfor %}</ul></section>
+<section class="panel"><div class="panel-head"><div><h2>افزودن کد جدید</h2></div></div>
+<form method="post" action="/discount-code/add" class="cf-code-form"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><label>کد<input type="text" name="code" dir="ltr" maxlength="40" placeholder="مثال: NOWRUZ" required></label><label>درصد تخفیف<input type="text" name="percent" value="100" dir="ltr" inputmode="numeric" maxlength="3" required></label><button class="button primary" type="submit">افزودن</button></form></section>
+</main>
+{% include "webui/_footer.html" %}
+</body></html>

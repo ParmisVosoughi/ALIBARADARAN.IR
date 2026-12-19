@@ -1,0 +1,15 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>برنامهٔ {{ day.name }} {{ day.date }} · {{ student.user.name }} | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="counselor" %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{{ student.user.name }}</span><h1>{{ day.name }} {{ day.date }}{% if day.is_today %} <em class="wk-badge">امروز</em>{% endif %}</h1><p>برنامهٔ این روز با جزئیات{% if day.total_label %} · جمع: {{ day.total_label }} ساعت{% endif %}{% if day.count %} · انجام‌شده: {{ day.done_label }} از {{ day.count_label }}{% endif %}</p></div><div class="actions actions--end"><a class="button" href="{{ back_url }}">بازگشت به جدول هفته</a></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<section class="panel ws-section">
+<div class="wk-daynav"><a class="wk-nav-btn" href="{{ prev_url }}" aria-label="روز قبل">›</a><nav class="wk-strip" aria-label="روزهای این هفته">{% for d in wk.days %}<a class="wk-strip-day{% if d.key == day_key %} is-active{% endif %}{% if d.is_today %} is-today{% endif %}" href="/students/{{ student.id }}/plan/day/{{ d.key }}"><b>{{ d.name }}</b><small>{{ d.date }}</small>{% if d.count %}<i>{{ d.count_label }}</i>{% endif %}</a>{% endfor %}</nav><a class="wk-nav-btn" href="{{ next_url }}" aria-label="روز بعد">‹</a></div>
+{% if can_edit %}<div class="actions wk-dayact"><button class="button primary" type="button" data-plan-add data-date="{{ plan_date_jalali }}" data-day="{{ day.name }} {{ day.date }}">+ افزودن برنامه</button><button class="button" type="button" data-plan-add data-kind="night_quiz" data-date="{{ plan_date_jalali }}" data-day="{{ day.name }} {{ day.date }}">+ کوییز شبانه</button></div>{% endif %}
+{% include "webui/_plan_items.html" %}
+</section>
+</main>
+{% include "webui/_plan_add_dialog.html" %}
+{% include "webui/_plan_copy_dialog.html" %}
+{% include "webui/_footer.html" %}

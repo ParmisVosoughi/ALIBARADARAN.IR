@@ -1,0 +1,31 @@
+{$DOMAIN:localhost} {
+    encode zstd gzip
+    reverse_proxy web:8000 {
+        lb_try_duration 10s
+        lb_try_interval 500ms
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 120s
+            keepalive 60s
+        }
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "same-origin"
+    }
+    # وقتی برنامه در حال ری‌استارت/به‌روزرسانی است، به‌جای صفحهٔ خام خطا این صفحه نمایش داده می‌شود
+    handle_errors {
+        @down expression {err.status_code} in [502, 503, 504]
+        handle @down {
+            header Content-Type "text/html; charset=utf-8"
+            header Cache-Control "no-store"
+            header Retry-After "10"
+            respond <<HTML
+            <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="10"><title>در حال به‌روزرسانی</title>
+            <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f6fc;font-family:Vazirmatn,Tahoma,sans-serif;color:#1b2438;line-height:1.9;padding:20px}main{max-width:480px;background:#fff;border:1px solid #dbe3f3;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 12px 40px rgba(20,40,90,.12)}h1{font-size:1.3rem;margin:0 0 8px}p{margin:6px 0;color:#5b6783}b{color:#2563eb}</style></head>
+            <body><main><h1>سامانه لحظاتی در دسترس نیست</h1><p>سرور در حال راه‌اندازی یا به‌روزرسانی است؛ اطلاعات شما حفظ شده است.</p><p>این صفحه <b>هر ۱۰ ثانیه</b> خودکار دوباره تلاش می‌کند.</p><p>اگر وی‌پی‌ان روشن است خاموش کنید؛ اگر مشکل ادامه یافت با ۰۳۱۳۶۶۸۴۰۵۱ تماس بگیرید.</p></main></body></html>
+            HTML 503
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07080f">
+<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><title>وضعیت ثبت‌نام همایش {{ s.title }} | آکادمی برادران</title>
+<link rel="stylesheet" href="{% static 'fonts.css' %}"><link rel="stylesheet" href="{% static 'conference/ticket.css' %}">{% if reg.status == "pending" %}<meta http-equiv="refresh" content="20">{% endif %}
+</head>
+<body class="cf-body">
+<div class="cf-bar"><a class="cf-back" href="/seminar" aria-label="بازگشت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><h1>وضعیت ثبت‌نام</h1><span class="cf-bar-gap"></span></div>
+<main class="cf-main">
+<article class="cf-status cf-status--{{ reg.status }}" role="status">
+{% if reg.status == "rejected" %}<h2>ثبت‌نام تأیید نشد</h2><p>فیش واریزی شما تأیید نشد. لطفاً با مسئول همایش تماس بگیرید یا دوباره ثبت‌نام کنید.</p>
+{% else %}<h2>در انتظار تأیید</h2><p>ثبت‌نام و فیش واریزی شما دریافت شد. پس از بررسی فیش توسط مسئول همایش، بلیط (همراه با QR) در همین صفحه فعال می‌شود. این لینک را نگه دارید و بعداً دوباره باز کنید.</p>{% endif %}
+<dl class="cf-dl cf-status-dl">
+<div><dt>همایش:</dt><dd>{{ s.title }}</dd></div>
+<div><dt>شماره پیگیری:</dt><dd dir="ltr">{{ reg.reg_number }}</dd></div>
+<div><dt>این فیش برای:</dt><dd>{{ order_size|fa_num }} نفر</dd></div>
+<div><dt>مبلغ کل:</dt><dd>{% if order_total %}{{ order_total|toman }} تومان{% else %}رایگان{% endif %}</dd></div>
+</dl>
+<ul class="cf-status-people">{% for p in people %}<li>{{ p.full_name }} <i>· {{ p.grade }} · {{ p.field }}</i></li>{% endfor %}</ul>
+{% if reg.status == "rejected" %}<a class="cf-btn cf-btn--gold" href="/seminars/{{ s.id }}/register">ثبت‌نام دوباره</a>{% endif %}
+</article>
+</main>
+</body></html>

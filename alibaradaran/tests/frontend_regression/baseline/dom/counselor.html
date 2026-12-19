@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   داشبورد مشاور - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+    <a href="/counselor">
+     داشبورد مشاور
+    </a>
+    <a href="/assessment-library">
+     بانک آزمون
+    </a>
+   </nav>
+   <div class="userbox">
+    <span>
+     آقای افشاری
+    </span>
+    <span class="role">
+     مشاور
+    </span>
+    <form action="/logout" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <button class="link-button" type="submit">
+      خروج
+     </button>
+    </form>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <h1>
+      داشبورد مشاور
+     </h1>
+     <p>
+      مدیریت دانش‌آموزان، تخصیص آزمون و بررسی حرفه‌ای نتایج
+     </p>
+    </div>
+   </div>
+   <div class="stats">
+    <div class="stat">
+     <strong>
+      2
+     </strong>
+     <span>
+      دانش‌آموز
+     </span>
+    </div>
+    <div class="stat">
+     <strong>
+      1
+     </strong>
+     <span>
+      آزمون در انتظار
+     </span>
+    </div>
+    <div class="stat">
+     <strong>
+      1
+     </strong>
+     <span>
+      آزمون تکمیل‌شده
+     </span>
+    </div>
+    <div class="stat">
+     <strong>
+      0
+     </strong>
+     <span>
+      پرچم Watcher
+     </span>
+    </div>
+   </div>
+   <div class="two-col">
+    <section class="panel">
+     <h2>
+      دانش‌آموزان من
+     </h2>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          نام
+         </th>
+         <th>
+          ایمیل
+         </th>
+         <th>
+          پرونده
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          سارینا کریمی
+         </td>
+         <td>
+          sarina@example.com
+         </td>
+         <td>
+          <a href="/students/1">
+           مشاهده پرونده
+          </a>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          محمد احمدی
+         </td>
+         <td>
+          mohammad@example.com
+         </td>
+         <td>
+          <a href="/students/2">
+           مشاهده پرونده
+          </a>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <section class="panel">
+     <h2>
+      ایجاد دانش‌آموز
+     </h2>
+     <form action="/counselor/students/create" class="stack" method="post">
+      <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+      <label>
+       نام و نام خانوادگی
+       <input name="name" required=""/>
+      </label>
+      <label>
+       ایمیل ورود
+       <input name="email" required="" type="email"/>
+      </label>
+      <label>
+       رمز عبور اولیه
+       <input minlength="8" name="password" required="" type="password"/>
+      </label>
+      <button class="primary" type="submit">
+       ایجاد حساب
+      </button>
+     </form>
+    </section>
+   </div>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+

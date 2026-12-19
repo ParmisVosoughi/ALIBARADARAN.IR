@@ -1,0 +1,7 @@
+{# پنجرهٔ کپی برنامه؛ context: can_edit, student, wk, csrf_token_value, day_key (اختیاری) #}
+{% if can_edit %}<dialog class="pd" id="copy-dialog" aria-labelledby="copy-dialog-title"><div class="pd-head"><h3 id="copy-dialog-title">کپی برنامه <span id="copy-dialog-subject" class="pd-day"></span></h3><button class="pd-close" type="button" data-plan-close aria-label="بستن">×</button></div>
+<div class="pd-body"><form method="post" action="" id="copy-form" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><input type="hidden" name="week" value="{{ wk.start }}">{% if day_key %}<input type="hidden" name="day" value="{{ day_key }}">{% endif %}
+<p class="muted">روزهایی را که می‌خواهید این درس در آن‌ها هم تکرار شود انتخاب کنید. کپی بدون گزارش و به‌صورت «انجام‌نشده» ثبت می‌شود.</p>
+<fieldset class="cp-days"><legend>روزهای این هفته</legend>{% for d in wk.days %}<label class="cp-day" for="cp_{{ d.key }}"><input type="checkbox" id="cp_{{ d.key }}" name="dates" value="{{ d.jalali }}"><span>{{ d.name }} <small>{{ d.date }}</small></span></label>{% endfor %}</fieldset>
+<label for="cp_extra">تاریخ دیگر (اختیاری، شمسی)<input id="cp_extra" name="extra_date" inputmode="numeric" placeholder="۱۴۰۵/۰۷/۰۶"></label>
+<button class="primary block" type="submit">کپی برنامه</button></form></div></dialog>{% endif %}

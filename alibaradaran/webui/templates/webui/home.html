@@ -1,0 +1,73 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}"><link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}"><link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>خانه | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'study_plan.css' %}">{% if is_student %}<link rel="stylesheet" href="{% static 'counselor_dash.css' %}"><link rel="stylesheet" href="{% static 'student_home.css' %}"><link rel="stylesheet" href="{% static 'student_days.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'ui_pro.css' %}"></head><body{% if is_student %} class="cd-body"{% endif %}>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="home" hide_bell=is_student %}
+{% if is_student %}
+<main class="cd rh-page">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="cd-grid">
+
+<!-- ░░ ستون راست: تقویم برنامه ░░ -->
+{% if not plan_off and cal %}<section class="cd-students" aria-label="تقویم برنامه">
+{% include "webui/_student_days.html" with mode="home" %}
+</section>{% endif %}
+
+<!-- ░░ ستون چپ: داشبورد ░░ -->
+<section class="cd-dash" aria-labelledby="cd-dash-title">
+<header class="cd-sec-head"><h1 id="cd-dash-title">داشبورد</h1><button class="cd-bell" type="button" data-notif-open aria-haspopup="dialog" aria-label="اعلان‌ها{% if notif_unread %} ({{ notif_unread }} خوانده‌نشده){% endif %}" title="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>{% if notif_unread %}<span class="notif-badge">{% if notif_unread > 9 %}۹+{% else %}{{ notif_unread|fa_num }}{% endif %}</span>{% endif %}</button></header>
+
+{% if not plan_off %}<a class="cd-hero cd-hero--link" href="/student/plan"><span class="cd-hero-t">ثبت گزارش مطالعه</span><span class="cd-hero-s">{% if today_pending %}{{ today_pending|length|fa_num }} مورد از برنامهٔ امروز هنوز انجام نشده است{% else %}برای دیدن برنامهٔ کامل و ثبت گزارش کلیک کنید{% endif %}</span></a>
+{% else %}<a class="cd-hero cd-hero--link" href="/student/quizzes"><span class="cd-hero-t">آزمون‌های درسی</span><span class="cd-hero-s">{% if pending_exams %}{{ pending_exams|fa_num }} آزمون در انتظار پاسخ شماست{% else %}برای دیدن آزمون‌ها کلیک کنید{% endif %}</span></a>{% endif %}
+
+{% if not plan_off %}
+<section class="cd-glass rh-today" aria-labelledby="cd-today-t">
+<header class="cd-glass-head"><h3 id="cd-today-t">برنامهٔ امروز</h3><span class="rh-today-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>{{ home_today_done|default:"۰" }}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>{{ home_today_clock|default:"۰۰:۰۰" }}</span><a class="rh-link" href="/student/plan">جزئیات</a></header>
+{% for c in home_cards %}<div class="rh-task t{{ c.tone }}{% if c.done %} is-done{% endif %}"><div class="rh-task-main"><div class="rh-pills"><span class="rh-pill">{{ c.clock }}</span>{% if c.tests %}<span class="rh-pill">{{ c.tests_label }} تست</span>{% endif %}</div><a class="rh-task-title" href="/student/plan/{{ c.id }}" data-day="{{ home_today_key }}">{{ c.title }}</a></div>{% if c.done %}<span class="rh-btn is-done">انجام شد ✓</span>{% else %}<a class="rh-btn" href="/student/plan/{{ c.id }}">انجام شد؟</a>{% endif %}</div>{% empty %}<p class="rh-empty">برای امروز برنامه‌ای ثبت نشده است.</p>{% endfor %}
+</section>
+
+<div class="cd-tiles-row">
+{% if progress %}<section class="cd-glass cd-tubes" aria-label="خلاصهٔ پیشرفت">
+<div class="cd-tubes-row">
+<div class="cd-tube-col"><span class="cd-tube cd-tube--a {{ progress.today.percent|pct5 }}"><i></i></span><small>امروز</small><b>{{ progress.today.percent|fa_num }}٪</b></div>
+<div class="cd-tube-col"><span class="cd-tube cd-tube--b {{ progress.week.percent|pct5 }}"><i></i></span><small>این هفته</small><b>{{ progress.week.percent|fa_num }}٪</b></div>
+<div class="cd-tube-col"><span class="cd-tube cd-tube--c {{ progress.overall.percent|pct5 }}"><i></i></span><small>کل برنامه</small><b>{{ progress.overall.percent|fa_num }}٪</b></div>
+</div>
+{% if home_stats %}<div class="cd-tubes-foot"><span class="cd-big">{{ home_stats.week_study }}</span><span class="cd-lbl">مطالعهٔ این هفته</span></div>{% endif %}</section>{% endif %}
+{% if home_stats %}<section class="cd-glass cd-top" aria-labelledby="cd-month-t"><header class="cd-glass-head"><h3 id="cd-month-t">آمار ماه جاری</h3><small>ثبت‌شده</small></header>
+<ul class="cd-top-list">
+<li><div class="rh-statrow"><b>مطالعه در ماه</b><span class="cd-chip cd-chip--time">{{ home_stats.month_study }}</span></div><span class="cd-tube cd-tube--h {{ home_stats.month_study_cls }}"><i></i></span></li>
+<li><div class="rh-statrow"><b>تست در ماه</b><span class="cd-chip cd-chip--ok">{{ home_stats.month_tests }}</span></div><span class="cd-tube cd-tube--h {{ home_stats.month_tests_cls }}"><i></i></span></li>
+<li><div class="rh-statrow"><b>تست این هفته</b><span class="cd-chip cd-chip--mid">{{ home_stats.week_tests }}</span></div></li>
+</ul></section>{% endif %}
+</div>
+{% endif %}
+
+<header class="cd-sec-head cd-sec-head--tools"><h2>ابزارها</h2></header>
+<nav class="cd-tools" aria-label="ابزارها">
+<a class="cd-tool cd-tool--2" href="/student/quizzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 17h7"/></svg><span>آزمون‌های درسی</span></a>
+{% if not plan_off %}<a class="cd-tool cd-tool--3" href="/student/plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>ثبت گزارش</span></a>{% endif %}
+<a class="cd-tool cd-tool--1" href="/student"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg><span>آزمون‌های روان‌شناختی</span></a>
+</nav>
+
+<section class="cd-glass rh-chrono" data-chrono aria-label="کرونومتر"><div class="rh-chrono-time" aria-live="off"><span data-ch="h">00</span><span data-ch="m">00'</span><span data-ch="s">00"</span></div><div class="rh-chrono-foot"><b>کرونومتر</b><span class="rh-chrono-ctl"><button type="button" class="rh-mini" data-ch-toggle aria-label="شروع / توقف">▶</button><button type="button" class="rh-mini" data-ch-reset aria-label="صفر کردن">↺</button></span></div></section>
+</section>
+
+</div>
+{% for d in home_days %}<dialog class="rh-sheet" data-sheet="{{ d.key }}" aria-label="برنامهٔ {{ d.label }}">
+<header class="rh-sh-head"><div><h2>{{ d.label }}{% if d.is_today %} <span class="rh-sh-today">امروز</span>{% endif %}</h2><p>{{ d.done_count }} از {{ d.total }} مورد انجام شده</p></div><button type="button" class="rh-sh-x" data-sheet-close aria-label="بستن">✕</button></header>
+<div class="rh-sh-sum"><div><span>برنامه‌ریزی‌شده</span><b>{{ d.planned }}</b></div><div><span>انجام‌شده</span><b>{{ d.done }}</b></div></div>
+<h3 class="rh-sh-title">برنامهٔ درسی</h3>
+<ul class="rh-sh-list">{% for r in d.rows %}<li class="rh-sh-row t{{ r.tone }}{% if r.done %} is-done{% endif %}"><span class="rh-sh-check" aria-hidden="true">{% if r.done %}✓{% endif %}</span><div class="rh-sh-body"><b><i class="rh-sh-dot"></i>{{ r.title }}{% if r.quiz %} <em>{{ r.quiz }}</em>{% endif %}</b>{% if r.sub %}<span>{{ r.sub }}</span>{% endif %}<span class="rh-sh-meta">{{ r.duration }}{% if r.time %} · {{ r.time }}{% endif %}{% if r.counts %} · {{ r.counts }}{% endif %}</span>{% if r.note %}<p class="rh-sh-note">{{ r.note }}</p>{% endif %}</div><a class="rh-sh-go{% if not r.done %} is-primary{% endif %}" href="/student/plan/{{ r.id }}">{% if r.done %}گزارش{% else %}ثبت گزارش{% endif %}</a></li>{% endfor %}</ul>
+<footer class="rh-sh-foot"><a class="button" href="/student/plan">برنامهٔ کامل</a></footer>
+</dialog>{% endfor %}
+</main>
+<script src="{% static 'js/student_home.js' %}" defer></script>{% if is_student and not plan_off %}<script src="{% static 'js/student_report_modal.js' %}" defer></script>{% endif %}{% if is_student and not plan_off and cal %}<script src="{% static 'js/student_days.js' %}" defer></script>{% endif %}
+{% else %}
+<main class="container">
+<div class="page-head"><div><span class="eyebrow">{{ request.user.get_role_display }}</span><h1>خانه</h1><p>سلام {{ request.user.name }}، خوش آمدید.</p></div></div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="home-split"><div class="home-main">
+<div class="grid cards-3 home-cards">{% for link in links %}<article class="card"><div class="card-title-row"><h2>{{ link.title }}</h2></div><p class="muted">{{ link.text }}</p><div class="actions"><a class="button" href="{{ link.url }}">باز کردن</a></div></article>{% endfor %}</div>
+</div></div>
+</main>
+{% endif %}
+{% include "webui/_footer.html" %}

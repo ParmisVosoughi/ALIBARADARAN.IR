@@ -1,0 +1,10 @@
+{
+  "name": "psych-assessment-platform-frozen-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frozen server-rendered frontend contract; no frontend framework is used.",
+  "scripts": {
+    "frontend:check": "python scripts/compare_frontend_regression.py",
+    "frontend:capture": "python scripts/capture_django_regression.py"
+  }
+}

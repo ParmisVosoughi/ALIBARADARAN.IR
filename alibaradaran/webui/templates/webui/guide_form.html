@@ -1,0 +1,33 @@
+{% load static jalali_tags %}<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any"><link rel="manifest" href="{% static 'site.webmanifest' %}">
+<title>راهنمای صفحه | آکادمی برادران</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'seminar.css' %}"><link rel="stylesheet" href="{% static 'courses.css' %}"><link rel="stylesheet" href="{% static 'ui_pro.css' %}"><link rel="stylesheet" href="{% static 'page_guide.css' %}"></head><body>{% include "webui/_theme_boot.html" %}
+{% include "webui/_topbar.html" with active="guides_manage" %}
+<main class="container">
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<div class="page-head"><div><span class="eyebrow">مدیریت سایت · آموزش صفحه‌ها</span><h1>{% if guide %}ویرایش راهنما{% else %}راهنمای جدید{% endif %}</h1><p>صفحه‌ای را که می‌خواهید آموزش بدهید انتخاب کنید و مرحله‌به‌مرحله بنویسید کاربر چه کار کند.</p></div><div class="actions actions--end"><a class="button" href="/guides">بازگشت به فهرست</a></div></div>
+<form method="post" class="stack" id="gf-form" action="{% if guide %}/guides/{{ guide.id }}/edit{% else %}/guides/new{% endif %}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+<section class="panel stack"><h2>۱) کجا نمایش داده شود؟</h2>
+<label>عنوان راهنما *<input type="text" name="title" maxlength="200" value="{{ form.title }}" placeholder="مثلاً: ساخت آزمون از روی فایل" required>{% if errors.title %}<span class="sem-err">{{ errors.title }}</span>{% endif %}</label>
+<label>آدرس صفحه *<input type="text" name="path" maxlength="200" value="{{ form.path }}" list="gf-pages" dir="ltr" placeholder="/counselor/quizzes" required><span class="helper">از فهرست پیشنهادی انتخاب کنید یا آدرس را بنویسید. «*» یعنی هر تکه؛ مثلاً /counselor/quizzes/upload/*/edit برای ویرایش هر آزمون.</span>{% if errors.path %}<span class="sem-err">{{ errors.path }}</span>{% endif %}</label>
+<datalist id="gf-pages">{% for p, label in pages %}<option value="{{ p }}">{{ label }}</option>{% endfor %}</datalist>
+<fieldset class="gf-roles"><legend>برای چه کاربرانی؟ <span class="helper">اگر هیچ‌کدام انتخاب نشود، برای همهٔ کاربران نمایش داده می‌شود.</span></legend>{% for value, label in role_choices %}<label class="ue-check"><input type="checkbox" name="roles" value="{{ value }}"{% if value in form.roles %} checked{% endif %}> {{ label }}</label>{% endfor %}</fieldset>
+<label class="ue-check"><input type="checkbox" name="auto_show"{% if form.auto_show %} checked{% endif %}> بار اول ورود، خودکار نمایش داده شود <span class="helper">اگر خاموش باشد، فقط با دکمهٔ «؟» باز می‌شود.</span></label>
+<label class="ue-check"><input type="checkbox" name="is_active"{% if form.is_active %} checked{% endif %}> فعال باشد</label>
+{% if guide %}<label class="ue-check"><input type="checkbox" name="replay"> بعد از ذخیره، برای همهٔ کاربران دوباره نمایش داده شود</label>{% endif %}
+</section>
+<section class="panel stack"><div class="panel-head"><div><h2>۲) مرحله‌های آموزش</h2><p class="muted">هر مرحله یک عنوان کوتاه و یک متن دارد (هر خطِ شروع‌شده با «-» به‌صورت فهرست نمایش داده می‌شود). اگر می‌خواهید کادر آموزش دقیقاً کنار یک دکمه یا آیکون باز شود، «انتخاب از روی صفحه» را بزنید؛ صفحه در یک پنجرهٔ جدید باز می‌شود و کافی است روی همان دکمه یا آیکون کلیک کنید. اگر چیزی انتخاب نشود، کادر وسط صفحه نمایش داده می‌شود.</p></div></div>
+{% if errors.steps %}<span class="sem-err">{{ errors.steps }}</span>{% endif %}
+<div id="gf-steps" class="gf-steps">{% for s in form.steps %}<div class="gf-row"><div class="gf-row-head"><b class="gf-num"></b><span class="gf-tools"><button type="button" class="button sm" data-gf="up" aria-label="بالا">↑</button><button type="button" class="button sm" data-gf="down" aria-label="پایین">↓</button><button type="button" class="button sm danger" data-gf="del" aria-label="حذف مرحله">حذف</button></span></div>
+<label>عنوان مرحله<input type="text" name="step_title" maxlength="120" value="{{ s.title }}" placeholder="مثلاً: ابتدا فایل را انتخاب کنید"></label>
+<label>متن آموزش<textarea name="step_body" rows="4" maxlength="3000" placeholder="توضیح بدهید کاربر چه کار کند…">{{ s.body }}</textarea></label>
+<div class="gf-target"><label>دکمه یا آیکونِ مرتبط با این مرحله (اختیاری)<input type="text" name="step_target" maxlength="200" value="{{ s.target }}" dir="ltr" placeholder="با دکمهٔ روبه‌رو انتخاب کنید"></label><button type="button" class="button sm" data-gf="pick">انتخاب از روی صفحه</button></div></div>{% endfor %}</div>
+<template id="gf-tpl"><div class="gf-row"><div class="gf-row-head"><b class="gf-num"></b><span class="gf-tools"><button type="button" class="button sm" data-gf="up" aria-label="بالا">↑</button><button type="button" class="button sm" data-gf="down" aria-label="پایین">↓</button><button type="button" class="button sm danger" data-gf="del" aria-label="حذف مرحله">حذف</button></span></div>
+<label>عنوان مرحله<input type="text" name="step_title" maxlength="120" placeholder="مثلاً: ابتدا فایل را انتخاب کنید"></label>
+<label>متن آموزش<textarea name="step_body" rows="4" maxlength="3000" placeholder="توضیح بدهید کاربر چه کار کند…"></textarea></label>
+<div class="gf-target"><label>دکمه یا آیکونِ مرتبط با این مرحله (اختیاری)<input type="text" name="step_target" maxlength="200" dir="ltr" placeholder="با دکمهٔ روبه‌رو انتخاب کنید"></label><button type="button" class="button sm" data-gf="pick">انتخاب از روی صفحه</button></div></div></template>
+<div class="actions"><button type="button" class="button" id="gf-add">+ افزودن مرحله</button></div>
+</section>
+<div class="actions"><button type="submit" class="button primary">{% if guide %}ذخیره تغییرات{% else %}ذخیرهٔ راهنما{% endif %}</button><a class="button ghost" href="/guides">انصراف</a></div>
+</form>
+</main>
+<script src="{% static 'js/guide_form.js' %}" defer></script>
+{% include "webui/_footer.html" %}

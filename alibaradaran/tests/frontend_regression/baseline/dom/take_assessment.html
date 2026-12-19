@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   انجام آزمون - سامانه ارزیابی روان‌شناختی
+  </title>
+  <link href="../../../../static/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a class="brand" href="/">
+    سامانه ارزیابی روان‌شناختی
+   </a>
+   <nav>
+    <a href="/student">
+     آزمون‌های من
+    </a>
+   </nav>
+   <div class="userbox">
+    <span>
+     سارینا کریمی
+    </span>
+    <span class="role">
+     دانش‌آموز
+    </span>
+    <form action="/logout" method="post">
+     <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+     <button class="link-button" type="submit">
+      خروج
+     </button>
+    </form>
+   </div>
+  </header>
+  <main class="container">
+   <div class="page-head">
+    <div>
+     <div class="eyebrow">
+      آزمون اختصاص‌یافته
+     </div>
+     <h1>
+      پرسشنامه مهارت تمرکز (سواری، ۱۳۹۴)
+     </h1>
+     <p>
+      به تمام سؤال‌ها پاسخ دهید.
+     </p>
+    </div>
+   </div>
+   <form action="/student/assignment/1/take" class="assessment-form" method="post">
+    <input name="csrf_token" type="hidden" value="<CSRF_TOKEN>"/>
+    <fieldset class="question-card">
+     <legend>
+      <span>
+       1
+      </span>
+      وقتی می‌بینم در طول یک گفت‌وگو حواسم پرت می‌شود، فوراً توجهم را به گوینده برمی‌گردانم.
+     </legend>
+     <div class="options">
+      <label class="option">
+       <input name="q_1" required="" type="radio" value="1"/>
+       <span>
+        کاملاً مخالفم
+       </span>
+      </label>
+      <label class="option">
+       <input name="q_1" required="" type="radio" value="2"/>
+       <span>
+        مخالفم
+       </span>
+      </label>
+      <label class="option">
+       <input name="q_1" required="" type="radio" value="3"/>
+       <span>
+        نظری ندارم
+       </span>
+      </label>
+      <label class="option">
+       <input name="q_1" required="" type="radio" value="4"/>
+       <span>
+        موافقم
+       </span>
+      </label>
+      <label class="option">
+       <input name="q_1" required="" type="radio" value="5"/>
+       <span>
+        کاملاً موافقم
+       </span>
+      </label>
+     </div>
+    </fieldset>
+    <div class="sticky-actions">
+     <span class="muted">
+      ۱ سؤال نمونه از قرارداد پایه
+     </span>
+     <button class="primary" type="submit">
+      ثبت نهایی پاسخ‌ها
+     </button>
+    </div>
+   </form>
+  </main>
+  <footer>
+   نتایج آزمون‌ها فقط در اختیار مشاوران مجاز است و برای دانش‌آموز نمایش داده نمی‌شود.
+  </footer>
+ </body>
+</html>
+
