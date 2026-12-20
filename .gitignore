@@ -1,0 +1,17 @@
+# Runtime data and secrets must never be shipped in a source archive.
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+staticfiles/
+alibaradaran/media/*
+!alibaradaran/media/.gitkeep
+alibaradaran/datastore/
