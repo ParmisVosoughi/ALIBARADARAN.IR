@@ -1,0 +1,11 @@
+<div class="actions" aria-label="دانلود گزارش‌ها">
+<a class="button sm" href="{% url 'student_export' 'students' 'pdf' %}">PDF فهرست دانش‌آموزان</a>
+<a class="button sm" href="{% url 'student_export' 'students' 'xlsx' %}">اکسل فهرست دانش‌آموزان</a>
+{% if request.user.role != 'TECH_ADMIN' or request.user.result_content_permission %}
+<a class="button sm" href="{% url 'student_export' 'results' 'pdf' %}">PDF نتایج آزمون‌های روان‌شناختی</a>
+<a class="button sm" href="{% url 'student_export' 'results' 'xlsx' %}">اکسل نتایج آزمون‌های روان‌شناختی</a>
+{% endif %}
+{% if request.user.role == 'COUNSELOR' %}
+<a class="button sm" href="{% url 'student_export' 'academic' 'pdf' %}">PDF نتایج آزمون‌های درسی من</a>
+<a class="button sm" href="{% url 'student_export' 'academic' 'xlsx' %}">اکسل نتایج آزمون‌های درسی من</a>
+{% endif %}</div>

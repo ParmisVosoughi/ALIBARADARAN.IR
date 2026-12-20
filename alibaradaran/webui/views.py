@@ -1835,7 +1835,7 @@ def _exam_results_rows(version: TestVersion, org, subscales, sort: str, directio
         TestAttempt.objects.filter(
             assignment__test_version=version,
             assignment__student__organization=org,
-            submitted_at__isnull=False,
+            submitted_at__isnull=False, reopened_at__isnull=True,
         )
         .select_related("assignment__student__user", "score_result")
         .prefetch_related("score_result__subscale_results")
@@ -1843,6 +1843,15 @@ def _exam_results_rows(version: TestVersion, org, subscales, sort: str, directio
     if student_ids is not None:
         attempts = attempts.filter(assignment__student_id__in=student_ids)
 
+    attempts = list(attempts)
+    student_ids_in_results = {attempt.assignment.student_id for attempt in attempts}
+    counselor_by_student = {
+        rel.student_id: rel.counselor
+        for rel in CounselorStudentRelation.objects.filter(
+            organization=org, student_id__in=student_ids_in_results,
+            status="ACTIVE", valid_to__isnull=True,
+        ).select_related("counselor")
+    }
     rows = []
     for attempt in attempts:
         result = getattr(attempt, "score_result", None)
@@ -1875,7 +1884,7 @@ def _exam_results_rows(version: TestVersion, org, subscales, sort: str, directio
             }
         student = attempt.assignment.student
         student_user = student.user
-        counselor = active_counselor(student)
+        counselor = counselor_by_student.get(student.id)
         rows.append({
             "attempt": attempt,
             "student_name": student_user.name or student_user.email,
@@ -2022,7 +2031,7 @@ def supervisor_exam_results_export_xlsx(request: HttpRequest, version_id: int):
     """Download the currently sorted results table (same rows the supervisor
     manager is looking at) as an Excel workbook.
 
-    Column order: full name, phone number (masked), counselor name, total
+    Column order: full name, phone number, counselor name, total
     score, then one column per subscale.
     """
     _require_role(request, User.Role.SUPERVISOR_MANAGER)

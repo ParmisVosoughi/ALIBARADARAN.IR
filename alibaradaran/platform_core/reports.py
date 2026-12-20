@@ -7,14 +7,6 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 
-def _mask_phone(phone: str) -> str:
-    """Mask a phone number for export, e.g. 09131234567 -> 0913****4567."""
-    value = (phone or "").strip()
-    if len(value) < 8:
-        return value or "—"
-    return f"{value[:4]}****{value[-4:]}"
-
-
 def _score_header(label: str, maximum) -> str:
     """Build a column header that carries the "از N" (out of N) info.
 
@@ -49,7 +41,7 @@ def build_exam_results_xlsx(*, exam_title: str, total_max, subscale_columns: lis
     """Build an .xlsx export of an exam-results table (the same rows shown
     on the supervisor-manager results page, in the same order).
 
-    Column order: نام و نام خانوادگی، شماره تماس (masked), مشاور,
+    Column order: نام و نام خانوادگی، شماره تماس, مشاور,
     نمره کل, then one column per subscale (``subscale_columns``, each a
     dict of ``code``/``label``/``max``).
     """
@@ -65,18 +57,20 @@ def build_exam_results_xlsx(*, exam_title: str, total_max, subscale_columns: lis
     header_fill = PatternFill(start_color="FF2455C9", end_color="FF2455C9", fill_type="solid")
     header_font = Font(color="FFFFFFFF", bold=True)
     for col_index, header in enumerate(headers, start=1):
-        cell = sheet.cell(row=1, column=col_index, value=header)
+        cell = sheet.cell(row=1, column=col_index)
+        _text_cell(cell, header)
         cell.font = header_font
         cell.fill = header_fill
         cell.alignment = Alignment(horizontal="center", vertical="center")
 
+    row_alignment = Alignment(horizontal="center")
     for row_index, row in enumerate(rows, start=2):
         total_score = row["score"]
 
         sheet.cell(row=row_index, column=1, value=row_index - 1)
-        sheet.cell(row=row_index, column=2, value=row["student_name"])
-        sheet.cell(row=row_index, column=3, value=_mask_phone(row.get("student_phone")))
-        sheet.cell(row=row_index, column=4, value=row.get("counselor_name") or "—")
+        _text_cell(sheet.cell(row=row_index, column=2), row["student_name"])
+        _text_cell(sheet.cell(row=row_index, column=3), row.get("student_phone") or "—")
+        _text_cell(sheet.cell(row=row_index, column=4), row.get("counselor_name") or "—")
         _write_score_cell(sheet.cell(row=row_index, column=5), total_score)
 
         subscale_scores = row.get("subscale_scores", {})
@@ -86,7 +80,7 @@ def build_exam_results_xlsx(*, exam_title: str, total_max, subscale_columns: lis
             _write_score_cell(sheet.cell(row=row_index, column=6 + offset), score)
 
         for col_index in range(1, column_count + 1):
-            sheet.cell(row=row_index, column=col_index).alignment = Alignment(horizontal="center")
+            sheet.cell(row=row_index, column=col_index).alignment = row_alignment
 
     widths = [8, 30, 18, 22, 16] + [18] * len(subscale_columns)
     for col_index, width in enumerate(widths, start=1):
@@ -140,7 +134,8 @@ def build_seminar_xlsx(*, title: str, labels: list, summary: dict, rows: list, i
     count = len(headers)
     fill = PatternFill(start_color="FF2455C9", end_color="FF2455C9", fill_type="solid")
     for col, header in enumerate(headers, start=1):
-        cell = sheet.cell(row=3, column=col, value=header)
+        cell = sheet.cell(row=3, column=col)
+        _text_cell(cell, header)
         cell.font = Font(color="FFFFFFFF", bold=True)
         cell.fill = fill
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)

@@ -378,6 +378,7 @@ def performance_export(request: HttpRequest):
     audit(request, "performance.export", "User", metadata={"days": days, "rows": len(rows)})
     response = HttpResponse(content_type="text/csv; charset=utf-8")
     response["Content-Disposition"] = f'attachment; filename="counselor-performance-{days}d.csv"'
+    response["Cache-Control"] = "no-store, private"
     response.write("\ufeff")
     writer = csv.writer(response)
     writer.writerow(["مشاور", "تعداد دانش‌آموز", "ثبت به‌موقع برنامه ٪", "ثبت گزارش جلسات ٪", "ثبت به‌موقع گزارش ٪", "پیشرفت دانش‌آموزان ٪", "امتیاز کل", "وضعیت", "گزارش‌های معوق"])

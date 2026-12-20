@@ -279,7 +279,7 @@ def attendance_export(request: HttpRequest, seminar_id: int):
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
     from platform_core.downloads import download_response
-    from platform_core.reports import _jalali_stamp
+    from platform_core.reports import _jalali_stamp, _text_cell
 
     seminar = get_object_or_404(Seminar, pk=seminar_id, kind=Seminar.Kind.CONFERENCE)
     if not can_manage(request.user, seminar):
@@ -300,6 +300,7 @@ def attendance_export(request: HttpRequest, seminar_id: int):
     head = ["ردیف", "شماره ثبت‌نام", "نام", "موبایل", "مقطع", "رشته", "شهر", "همراهان", "وضعیت حضور", "زمان حضور", "ثبت‌کننده"] + labels
     ws.append(head)
     for c in ws[1]:
+        _text_cell(c, c.value)
         c.font = Font(bold=True, color="FFFFFF")
         c.fill = PatternFill("solid", fgColor="1F3B8C")
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
@@ -307,9 +308,11 @@ def attendance_export(request: HttpRequest, seminar_id: int):
         ans = {str(a.get("label", "")).strip(): a.get("value", "") for a in (r.extra_answers or [])}
         ws.append([i, r.reg_number, r.full_name, r.phone, r.grade, r.field, r.city or "—", r.companions, "حاضر",
                    _jalali_stamp(r.checked_in_at), r.checked_in_by.name if r.checked_in_by else "—"] + [ans.get(l, "") or "—" for l in labels])
+    alignment = Alignment(horizontal="center", vertical="center")
     for row in ws.iter_rows(min_row=2):
         for c in row:
-            c.alignment = Alignment(horizontal="center", vertical="center")
+            _text_cell(c, c.value)
+            c.alignment = alignment
             if c.column in (2, 4):
                 c.number_format = "@"
                 c.value = str(c.value)
