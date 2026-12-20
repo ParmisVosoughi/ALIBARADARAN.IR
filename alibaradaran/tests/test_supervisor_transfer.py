@@ -61,3 +61,31 @@ def test_access_and_validation(client, world):
     w["dest"].save()
     assert client.post(url, data(w)).status_code == 404
     assert SupervisorCounselorRelation.objects.filter(counselor=w["c"], status="ACTIVE", supervisor=w["sup"]).exists()
+
+
+def test_admin_inline_transfer_and_return(client, world):
+    w = world
+    client.force_login(w["tech"])
+    response = client.get(reverse("admin_users"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    counselor_row = html.split(f'data-user-email="{w["c"].email}"', 1)[1].split('</tr>', 1)[0]
+    student_row = html.split(f'data-user-email="{w["student"].email}"', 1)[1].split('</tr>', 1)[0]
+    assert counselor_row.index('تغییر نقش ⇄') < counselor_row.index('انتقال به مشاور ناظر...')
+    assert f'name="source" value="{w["sup"].id}"' in counselor_row
+    assert f'<option value="{w["dest"].id}">' in counselor_row
+    assert f'<option value="{w["sup"].id}">' not in counselor_row
+    assert f'<option value="{w["foreign"].id}">' not in counselor_row
+    assert 'انتقال به مشاور...' in student_row and 'انتقال به مشاور ناظر...' not in student_row
+    assert 'انتقال مشاور به ناظر دیگر</a>' not in html
+    response = client.post(reverse("transfer_counselor_supervisor"), {**data(w), "return_to": "admin_users"})
+    assert response.url == reverse("admin_users")
+    assert SupervisorCounselorRelation.objects.filter(counselor=w["c"], supervisor=w["dest"], status="ACTIVE").exists()
+    assert client.post(reverse("transfer_counselor_supervisor"), {**data(w), "return_to": "admin_users"}).url == reverse("admin_users")
+
+
+def test_inline_transfer_does_not_change_other_roles_redirect(client, world):
+    w = world
+    client.force_login(w["sup"])
+    response = client.post(reverse("transfer_counselor_supervisor"), {**data(w), "return_to": "admin_users"})
+    assert response.url == reverse("transfer_counselor_supervisor")

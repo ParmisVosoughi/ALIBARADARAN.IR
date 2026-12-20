@@ -10,7 +10,6 @@
 {% endif %}
 <main class="container">
 <div class="page-head"><div><span class="eyebrow">مدیریت سامانه</span><h1>مدیریت کاربران</h1><p>فهرست حساب‌های کاربری سامانه و حذف کامل حساب‌ها توسط مدیر فنی</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
-<div class="actions"><a class="button" href="{% url 'transfer_counselor_supervisor' %}">انتقال مشاور به ناظر دیگر</a></div>
 {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
 <div class="stats">{% for item in role_summary %}<div class="stat"><strong>{{ item.count }}</strong><span>{{ item.label }}</span></div>{% endfor %}</div>
 <section class="panel"><div class="panel-head"><div><h2>ایجاد حساب کاربری</h2><p class="muted">مدیر فنی می‌تواند حساب مشاور، مشاور ناظر یا دانش‌آموز بسازد.</p></div></div>
@@ -98,9 +97,26 @@
     {% endif %}
     {% endif %}
 
-    
-
-    
+    {% if account.role == 'COUNSELOR' %}
+    {% with relation=counselor_supervisor_map|get_item:account.id %}
+    {% if relation %}
+    <form method="post" action="{% url 'transfer_counselor_supervisor' %}" class="pw-edit-form u-row-wrap">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+      <input type="hidden" name="counselor" value="{{ account.id }}">
+      <input type="hidden" name="source" value="{{ relation.supervisor_id }}">
+      <input type="hidden" name="return_to" value="admin_users">
+      <select name="destination" required aria-label="ناظر جدید برای {{ account.name|default:account.email }}">
+        <option value="">انتقال به مشاور ناظر...</option>
+        {% for supervisor in transfer_supervisors %}{% if supervisor.id != relation.supervisor_id %}<option value="{{ supervisor.id }}">{{ supervisor.name|default:supervisor.email }}</option>{% endif %}{% endfor %}
+      </select>
+      <button type="submit" class="button sm primary">انتقال</button>
+      <span class="helper">ناظر فعلی: {{ relation.supervisor.name|default:relation.supervisor.email }}</span>
+    </form>
+    {% elif account.organization_id == request.user.organization_id and account.is_active and not account.is_disabled %}
+    <span class="helper">این مشاور ناظر فعالی برای انتقال ندارد.</span>
+    {% endif %}
+    {% endwith %}
+    {% endif %}
 
     <div class="pw-btn-row">
       {% if account.plain_password %}
