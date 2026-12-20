@@ -42,6 +42,7 @@ urlpatterns = [
     path("counselor/students/<int:student_id>/set-name", views.counselor_student_set_name, name="counselor_student_set_name"),
     path("counselor/students/<int:student_id>/set-info", views.counselor_student_set_info, name="counselor_student_set_info"),
     path("counselor/students/<int:student_id>/delete", views.counselor_student_delete, name="counselor_student_delete"),
+    path("supervisor/counselors/transfer", views.transfer_counselor_supervisor, name="transfer_counselor_supervisor"),
     path("supervisor", views.supervisor_dashboard, name="supervisor_dashboard"),
     path("supervisor/counselors/create", views.create_counselor, name="create_counselor"),
     path("supervisor/exams/<int:version_id>/export.xlsx", views.supervisor_own_exam_results_export_xlsx, name="supervisor_own_exam_results_export_xlsx"),

@@ -1038,6 +1038,62 @@ def counselor_student_delete(request: HttpRequest, student_id: int):
     return redirect("counselor_dashboard")
 
 
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def transfer_counselor_supervisor(request: HttpRequest):
+    """Transfer an existing supervision relationship within the organization."""
+    _require_role(request, User.Role.TECH_ADMIN, User.Role.SUPERVISOR_MANAGER, User.Role.SUPERVISOR)
+    organization = request.user.organization
+    if organization is None:
+        raise PermissionDenied("Organization required")
+    if request.method == "POST":
+        try:
+            counselor_id = int(request.POST.get("counselor", ""))
+            source_id = int(request.POST.get("source", ""))
+            destination_id = int(request.POST.get("destination", ""))
+        except (ValueError, TypeError):
+            messages.error(request, "اطلاعات انتقال معتبر نیست.")
+            return redirect("transfer_counselor_supervisor")
+        with transaction.atomic():
+            counselor = get_object_or_404(User.objects.select_for_update(), pk=counselor_id,
+                organization=organization, role=User.Role.COUNSELOR, is_active=True, is_disabled=False)
+            destination = get_object_or_404(User, pk=destination_id, organization=organization,
+                role=User.Role.SUPERVISOR, is_active=True, is_disabled=False)
+            relation = SupervisorCounselorRelation.objects.select_for_update().filter(
+                organization=organization, counselor=counselor, status="ACTIVE", valid_to__isnull=True).first()
+            if not relation or relation.supervisor_id != source_id:
+                messages.error(request, "ناظر فعلی تغییر کرده است؛ دوباره تلاش کنید.")
+                return redirect("transfer_counselor_supervisor")
+            if request.user.role == User.Role.SUPERVISOR and relation.supervisor_id != request.user.id:
+                raise PermissionDenied("Only your own counselors can be transferred")
+            if relation.supervisor_id == destination.id:
+                messages.error(request, "ناظر مقصد باید با ناظر فعلی متفاوت باشد.")
+                return redirect("transfer_counselor_supervisor")
+            now = timezone.now()
+            relation.status = SupervisorCounselorRelation.Status.ENDED
+            relation.valid_to = now
+            relation.save(update_fields=["status", "valid_to", "updated_at"])
+            new_relation = SupervisorCounselorRelation.objects.create(
+                organization=organization, counselor=counselor, supervisor=destination,
+                created_by=request.user, valid_from=now)
+            audit(request, "counselor.supervisor_transfer", "SupervisorCounselorRelation", new_relation,
+                {"counselor_id": counselor.id, "previous_supervisor_id": source_id, "new_supervisor_id": destination.id})
+        messages.success(request, "انتقال مشاور با موفقیت انجام شد.")
+        return redirect("transfer_counselor_supervisor")
+    relations = SupervisorCounselorRelation.objects.filter(
+        organization=organization, status="ACTIVE", valid_to__isnull=True,
+        counselor__role=User.Role.COUNSELOR, counselor__is_active=True, counselor__is_disabled=False,
+    ).select_related("counselor", "supervisor").order_by("counselor__name")
+    if request.user.role == User.Role.SUPERVISOR:
+        relations = relations.filter(supervisor=request.user)
+    supervisors = User.objects.filter(organization=organization, role=User.Role.SUPERVISOR,
+        is_active=True, is_disabled=False).order_by("name", "email")
+    return render(request, "webui/transfer_counselor_supervisor.html", {
+        "relations": relations, "supervisors": supervisors,
+    })
+
+
 @login_required
 def supervisor_dashboard(request: HttpRequest):
     _require_role(request, User.Role.SUPERVISOR)

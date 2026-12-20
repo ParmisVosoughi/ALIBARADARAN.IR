@@ -10,6 +10,7 @@
 {% endif %}
 <main class="container">
 <div class="page-head"><div><span class="eyebrow">مدیریت سامانه</span><h1>مدیریت کاربران</h1><p>فهرست حساب‌های کاربری سامانه و حذف کامل حساب‌ها توسط مدیر فنی</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
+<div class="actions"><a class="button" href="{% url 'transfer_counselor_supervisor' %}">انتقال مشاور به ناظر دیگر</a></div>
 {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
 <div class="stats">{% for item in role_summary %}<div class="stat"><strong>{{ item.count }}</strong><span>{{ item.label }}</span></div>{% endfor %}</div>
 <section class="panel"><div class="panel-head"><div><h2>ایجاد حساب کاربری</h2><p class="muted">مدیر فنی می‌تواند حساب مشاور، مشاور ناظر یا دانش‌آموز بسازد.</p></div></div>
