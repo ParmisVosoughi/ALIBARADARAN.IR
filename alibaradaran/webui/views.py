@@ -1048,13 +1048,16 @@ def transfer_counselor_supervisor(request: HttpRequest):
     if organization is None:
         raise PermissionDenied("Organization required")
     if request.method == "POST":
+        return_view = ("admin_users" if request.user.role == User.Role.TECH_ADMIN
+                       and request.POST.get("return_to") == "admin_users"
+                       else "transfer_counselor_supervisor")
         try:
             counselor_id = int(request.POST.get("counselor", ""))
             source_id = int(request.POST.get("source", ""))
             destination_id = int(request.POST.get("destination", ""))
         except (ValueError, TypeError):
             messages.error(request, "اطلاعات انتقال معتبر نیست.")
-            return redirect("transfer_counselor_supervisor")
+            return redirect(return_view)
         with transaction.atomic():
             counselor = get_object_or_404(User.objects.select_for_update(), pk=counselor_id,
                 organization=organization, role=User.Role.COUNSELOR, is_active=True, is_disabled=False)
@@ -1064,12 +1067,12 @@ def transfer_counselor_supervisor(request: HttpRequest):
                 organization=organization, counselor=counselor, status="ACTIVE", valid_to__isnull=True).first()
             if not relation or relation.supervisor_id != source_id:
                 messages.error(request, "ناظر فعلی تغییر کرده است؛ دوباره تلاش کنید.")
-                return redirect("transfer_counselor_supervisor")
+                return redirect(return_view)
             if request.user.role == User.Role.SUPERVISOR and relation.supervisor_id != request.user.id:
                 raise PermissionDenied("Only your own counselors can be transferred")
             if relation.supervisor_id == destination.id:
                 messages.error(request, "ناظر مقصد باید با ناظر فعلی متفاوت باشد.")
-                return redirect("transfer_counselor_supervisor")
+                return redirect(return_view)
             now = timezone.now()
             relation.status = SupervisorCounselorRelation.Status.ENDED
             relation.valid_to = now
@@ -1080,7 +1083,7 @@ def transfer_counselor_supervisor(request: HttpRequest):
             audit(request, "counselor.supervisor_transfer", "SupervisorCounselorRelation", new_relation,
                 {"counselor_id": counselor.id, "previous_supervisor_id": source_id, "new_supervisor_id": destination.id})
         messages.success(request, "انتقال مشاور با موفقیت انجام شد.")
-        return redirect("transfer_counselor_supervisor")
+        return redirect(return_view)
     relations = SupervisorCounselorRelation.objects.filter(
         organization=organization, status="ACTIVE", valid_to__isnull=True,
         counselor__role=User.Role.COUNSELOR, counselor__is_active=True, counselor__is_disabled=False,
@@ -1224,12 +1227,23 @@ def admin_users(request: HttpRequest):
     plan_disabled_ids = set(UserProfile.objects.filter(plan_disabled=True).values_list("user_id", flat=True))
     panel_by_user = dict(UserProfile.objects.exclude(panel="").values_list("user_id", "panel"))
     counselors = list(User.objects.filter(role=User.Role.COUNSELOR, is_disabled=False).order_by("name", "email"))
+    supervisor_links = SupervisorCounselorRelation.objects.filter(
+        organization=request.user.organization, status=SupervisorCounselorRelation.Status.ACTIVE,
+        valid_to__isnull=True, counselor__organization=request.user.organization,
+        counselor__role=User.Role.COUNSELOR, counselor__is_active=True, counselor__is_disabled=False,
+    ).select_related("supervisor") if request.user.organization_id else SupervisorCounselorRelation.objects.none()
+    counselor_supervisor_map = {link.counselor_id: link for link in supervisor_links}
+    transfer_supervisors = User.objects.filter(
+        organization=request.user.organization, role=User.Role.SUPERVISOR,
+        is_active=True, is_disabled=False,
+    ).order_by("name", "email") if request.user.organization_id else User.objects.none()
     return render(request, "webui/admin_users.html", {
         "users": users, "plan_disabled_ids": plan_disabled_ids, "counselors": counselors,
         "creatable_roles": ADMIN_CREATABLE_ROLES,
         "staff_roles": [(r, r.label) for r in (User.Role.COUNSELOR, User.Role.SUPERVISOR, User.Role.SUPERVISOR_MANAGER)],
         "panel_choices": list(panels.PANELS.items()), "panel_by_user": panel_by_user,
         "student_counselor_map": student_counselor_map,
+        "counselor_supervisor_map": counselor_supervisor_map, "transfer_supervisors": transfer_supervisors,
         "role_summary": role_summary,
     })
 
