@@ -4,6 +4,7 @@
 <main class="container">
 <div class="page-head"><div><span class="eyebrow">نظارت سازمانی</span><h1>داشبورد مشاور ناظر</h1><p>دید سلسله‌مراتبی روی مشاوران و پرونده دانش‌آموزان زیرمجموعه</p></div><div class="actions actions--end"><a class="button" href="/assessment-library">بانک آزمون</a></div></div>
 <div class="actions"><a class="button" href="{% url 'transfer_counselor_supervisor' %}">انتقال مشاور به ناظر دیگر</a></div>
+{% include "webui/_student_export_links.html" %}
 {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
 <section class="panel"><div class="panel-head"><div><h2>نتایج آزمون‌ها</h2><p class="muted">برای هر آزمون، فایل اکسل یا PDF نتایج دانش‌آموزانِ مشاوران زیرمجموعه شما را دانلود کنید.</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>آزمون</th><th>نسخه</th><th>تعداد شرکت‌کننده</th><th></th></tr></thead><tbody>

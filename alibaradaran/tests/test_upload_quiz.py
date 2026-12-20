@@ -501,3 +501,33 @@ def test_group_report_pdf_and_answer_sheet_upload(client, w):
     client.force_login(w["u1"])
     d = client.get(f"/student/exams/{a.id}/file/{f.id}?dl=1")
     assert d.status_code == 200 and "attachment" in d["Content-Disposition"]
+
+
+def test_group_pdf_rejects_empty_or_invalid_selection(client, w):
+    exam, a = _completed(client, w)
+    client.force_login(w["c1"])
+    base = f"/counselor/quizzes/upload/{exam.id}/group.pdf"
+    assert client.get(base + "?selection=1").status_code == 302
+    assert client.get(base + "?ids=invalid").status_code == 302
+    assert client.get(base + f"?selection=1&ids={a.id}").content.startswith(b"%PDF-")
+    assert client.get(base).content.startswith(b"%PDF-")
+
+
+def test_group_pdf_uses_single_leaderboard_query(client, w, monkeypatch):
+    from webui import upload_quiz
+    exam, a = _completed(client, w, student_ids=[w["p1"].id, w["p2"].id])
+    b = UploadedExamAssignment.objects.get(exam=exam, student=w["p2"])
+    b.answers, b.status = {"1": 1, "2": 4, "3": 3, "4": 2}, "COMPLETED"
+    for field, value in grade(exam, b.answers).items():
+        setattr(b, field, value)
+    b.save()
+    calls = []
+    original = upload_quiz._leaderboard
+    def counted(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(upload_quiz, "_leaderboard", counted)
+    client.force_login(w["c1"])
+    response = client.get(f"/counselor/quizzes/upload/{exam.id}/group.pdf")
+    assert response.status_code == 200 and response.content.startswith(b"%PDF-")
+    assert len(calls) == 1

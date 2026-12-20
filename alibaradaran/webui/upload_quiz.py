@@ -748,7 +748,7 @@ def _leaderboard(exam, me_id):
     for i, r in enumerate(rows, start=1):
         if r.score != prev:
             rank, prev = i, r.score
-        board.append({"rank": rank, "name": r.student.user.name, "score": r.score, "me": r.student_id == me_id})
+        board.append({"rank": rank, "name": r.student.user.name, "score": r.score, "me": r.student_id == me_id, "student_id": r.student_id})
     return board
 
 
@@ -806,24 +806,27 @@ def student_exam_page(request: HttpRequest, assignment_id: int, name: str):
 
 
 # ------------------------------------------------------------ خروجی PDF (دانش‌آموز و مشاور)
-def _student_report(exam: UploadedExam, a: UploadedExamAssignment, *, show_key: bool) -> dict:
+def _student_report(exam: UploadedExam, a: UploadedExamAssignment, *, show_key: bool, questions=None, ranking=None) -> dict:
     """پارامترهای کارنامهٔ PDF یک دانش‌آموز (همان داده‌های صفحهٔ کارنامه)."""
     key = list(exam.answer_key or [])
     rows = []
-    for q in exam.questions.all():
+    for q in ((questions if questions is not None else exam.questions.all()) if show_key else []):
         k = key[q.number - 1] if q.number - 1 < len(key) else 0
-        v = _int(a.answers.get(str(q.number)), 0)
+        v = _int((a.answers or {}).get(str(q.number)), 0)
         sec = _sec_of(exam, q.number)
         rows.append({"n": q.number, "lesson": sec["name"] if sec else "", "chosen": v, "key": k,
                      "state": "void" if not k else "blank" if not v else "ok" if v == k else "bad"})
-    board = _leaderboard(exam, a.student_id)
-    mine = next((r for r in board if r["me"]), None)
+    if ranking is None:
+        board = _leaderboard(exam, a.student_id)
+        ranking = ({r["student_id"]: r["rank"] for r in board}, len(board))
+    rank_by_student, board_size = ranking
+    rank = rank_by_student.get(a.student_id)
     finished = timezone.localtime(a.completed_at) if a.completed_at else None
     return dict(
         exam_title=exam.title or f"آزمون {exam.id}", student_name=a.student.user.name,
         finished_at=str(to_jalali_day(finished, "time")) if finished else "",
         correct=a.correct_count, wrong=a.wrong_count, blank=a.blank_count, percent=a.score,
-        rank=(mine["rank"], len(board)) if mine else None,
+        rank=(rank, board_size) if rank is not None else None,
         sections=exam_sections.stats(exam, a.answers or {}), rows=rows, show_key=show_key,
     )
 
@@ -929,7 +932,7 @@ def exam_group_pdf(request: HttpRequest, exam_id: int):
         return redirect(f"/counselor/quizzes/upload/{exam.id}/review")
     qs = exam.assignments.select_related("student__user").filter(status="COMPLETED").order_by("student__user__name")
     ids = [int(i) for i in request.GET.getlist("ids") if i.isdigit()]
-    if ids:
+    if "ids" in request.GET or request.GET.get("selection") == "1":
         qs = qs.filter(pk__in=ids)
     rows = list(qs)
     if not rows:
@@ -938,8 +941,11 @@ def exam_group_pdf(request: HttpRequest, exam_id: int):
     from pypdf import PdfWriter
     writer = PdfWriter()
     try:
+        questions = list(exam.questions.all())
+        board = _leaderboard(exam, None)
+        ranking = ({r["student_id"]: r["rank"] for r in board}, len(board))
         for a in rows:
-            buf = build_student_exam_pdf(**_student_report(exam, a, show_key=True))
+            buf = build_student_exam_pdf(**_student_report(exam, a, show_key=True, questions=questions, ranking=ranking))
             buf.seek(0)
             writer.append(io.BytesIO(buf.read()))
     except PdfUnavailable as exc:

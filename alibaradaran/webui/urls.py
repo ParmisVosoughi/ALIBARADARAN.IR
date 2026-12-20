@@ -14,6 +14,7 @@ from . import upload_quiz
 from . import public_pages
 from . import roadmap_views
 from . import guide_views
+from . import student_exports
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -33,6 +34,7 @@ urlpatterns = [
     path("support/thread", support_chat.thread, name="support_thread"),
     path("support/reset", support_chat.reset, name="support_reset"),
     path("support/bale-webhook/<str:secret>", support_chat.bale_webhook, name="support_bale_webhook"),
+    path("reports/<str:report>.<str:file_format>", student_exports.student_export, name="student_export"),
     path("student", views.student_dashboard, name="student_dashboard"),
     path("student/assignment/<int:assignment_id>/take", views.take_assessment, name="take_assessment"),
     path("student/attempts/<int:attempt_id>/result", views.student_result, name="student_result"),

@@ -3,6 +3,7 @@
 {% include "webui/_topbar.html" with active="counselor" %}
 <main class="container">
 <div class="page-head"><div><span class="eyebrow">فضای کاری مشاور</span><h1>دانش‌آموزان من</h1><p>{% if plan_off %}با «مشاهده پرونده» وارد پروندهٔ دانش‌آموز و آزمون‌هایش می‌شوید.{% else %}ساعات مطالعهٔ هر دانش‌آموز را ببینید؛ با «مشاهده پرونده» به برنامهٔ او می‌روید و از همان‌جا وارد آزمون‌هایش می‌شوید.{% endif %}</p></div></div>
+{% include "webui/_student_export_links.html" %}
 {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
 <div class="two-col">
 <section class="panel"><div class="panel-head"><div><h2>فهرست دانش‌آموزان</h2>{% if not plan_off %}<p class="muted">ساعت مطالعه = مدت‌زمانِ مواردی که دانش‌آموز «انجام دادم» زده است.</p>{% endif %}</div><span class="source-chip">{{ rows|length }} دانش‌آموز</span></div>
